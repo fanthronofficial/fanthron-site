@@ -1,0 +1,23 @@
+# Fanthron – fanthron.de
+
+Statische Website auf Cloudflare Pages. Kein Build-Schritt bei Cloudflare: `public/` wird fertig eingecheckt.
+
+## Aufbau
+
+| Ordner | Inhalt |
+|---|---|
+| `artifact/` | 1:1-Export des Prototyps (Claude-Artifact „Fanthron – Top 5 erraten“). Nicht von Hand ändern. |
+| `legal/` | Impressum und Datenschutz. Werden erst veröffentlicht, wenn keine `[Platzhalter]` mehr drin sind. |
+| `tools/build.py` | Baut `public/` aus `artifact/` + `legal/` (Titel, Footer mit Disclaimer, Impressum-/Datenschutz-Links, Statistik-Adresse). |
+| `tools/_headers` | Cache- und Sicherheits-Header, `noindex` für *.pages.dev. |
+| `functions/api/stats.js` | Anonyme Opt-in-Statistik (Datenschutz 4a), speichert in D1 `fanthron-stats`. Aktiv erst mit Rechtstexten. |
+| `tools/stats.sql` | Auswertungen (Spiele/Besuch, Teilen-Quote, D1/D7). |
+| `public/` | Ergebnis, das Cloudflare ausliefert. |
+
+## Neue Prototyp-Version veröffentlichen
+
+1. Alle Dateien des Artifacts nach `artifact/` exportieren (gleiche Pfade).
+2. `python3 tools/build.py`
+3. Commit + Push auf `main` → Cloudflare veröffentlicht automatisch in ca. 1 Minute.
+
+Bei Änderungen an Schriften oder Icons in `artifact/sw.js` die `VERSION` erhöhen.

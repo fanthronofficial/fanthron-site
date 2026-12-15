@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fanthron – Wie gut kennst du Fußball?</title>
+<meta name="description" content="Wie gut kennst du Fußball? Errate die Top 5 der Rekordlisten, spiel das Quiz oder bau die bessere Mannschaft. Jeden Tag eine neue Liste – kostenlos im Browser.">
+<!-- Link-Vorschau (WhatsApp, Instagram, X, Facebook …) – Bild-URL muss absolut sein -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fanthron">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://fanthron.de/">
+<meta property="og:title" content="Fanthron – Wie gut kennst du Fußball?">
+<meta property="og:description" content="Errate die Top 5 der Rekordlisten, spiel das Quiz oder bau die bessere Mannschaft. Jeden Tag eine neue Liste.">
+<meta property="og:image" content="https://fanthron.de/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fanthron: Wie gut kennst du Fußball? Tagesliste Top 5 auf einer Anzeigetafel.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fanthron – Wie gut kennst du Fußball?">
+<meta name="twitter:description" content="Errate die Top 5 der Rekordlisten, spiel das Quiz oder bau die bessere Mannschaft.">
+<meta name="twitter:image" content="https://fanthron.de/og.png">
+<link rel="canonical" href="https://fanthron.de/">
+<!-- Zum Startbildschirm hinzufügen -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#eef3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07150d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Fanthron">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- Schriften liegen selbst auf der Seite (schneller, keine Verbindung zu Google) -->
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* Archivo + Inter, SIL Open Font License */
+@font-face {font-family: 'Archivo';font-style: normal;font-weight: 500 900;font-stretch: 62% 125%;font-display: swap;src: url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Archivo';font-style: normal;font-weight: 500 900;font-stretch: 62% 125%;font-display: swap;src: url(fonts/archivo-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Inter';font-style: normal;font-weight: 400;font-display: swap;src: url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Inter';font-style: normal;font-weight: 400;font-display: swap;src: url(fonts/inter-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Inter';font-style: normal;font-weight: 600;font-display: swap;src: url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Inter';font-style: normal;font-weight: 600;font-display: swap;src: url(fonts/inter-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+</style>
+<style>
+/* VOICE: Flutlicht, Stadion, Wettkampf – laut, aber sauber.
+   IDEA: die Anzeigetafel im Stadion, auf der fünf Plätze aufleuchten.
+   PICTURE: die Tafel selbst mit fünf Zeilen, Werte sichtbar, Namen verdeckt.
+   COLOUR+TYPE: Rasengrün-Nacht, Flutlicht-Gelb als Akzent, Rot für Fehler; Archivo breit + Inter.
+   LAYOUT: eine Spalte; Startseite mit Auswahl, dann Tafel, Eingabe, Ergebnis. */
+:root{color-scheme:light dark;--bg:light-dark(#eef3ec,#07150d);--panel:light-dark(#0d2a19,#0b2216);--ink:light-dark(#0b1a11,#e9f2ea);--soft:light-dark(#4a5d50,#93a99a);--lite:#f4ff5f;--red:#ff4d4d;--line:light-dark(#cfdccf,#1d3a28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Archivo,Impact,sans-serif;font-stretch:112%}
+button,input{font:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.themeb{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;padding:0}
+.themeb:hover{border-color:var(--ink)}
+.themeb:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+</style>
+<script>/* Tag-/Nachtmodus: gespeicherte Wahl sofort setzen, sonst Geräteeinstellung */try{const t=localStorage.getItem('fanthron.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+<style>
+.legalfoot{max-width:720px;margin:0 auto;padding:0 16px 40px;font-size:13px;line-height:1.5;color:var(--soft)}
+.legalfoot p{margin:0 0 8px}
+.legalfoot nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+.legalfoot a{color:var(--soft);text-decoration:underline;display:inline-block;padding:8px 0;min-height:40px;box-sizing:border-box}
+.legalfoot a:hover{color:var(--ink)}
+.legalfoot a:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,40px) 16px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:20px;letter-spacing:.5px;background:none;border:0;color:var(--ink);padding:0;cursor:pointer}
+.brand b{color:#1f7a3f}:root[data-theme=dark] .brand b{color:var(--lite)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand b{color:var(--lite)}}
+.proto{font-size:13px;color:var(--soft)}
+.topr{display:flex;align-items:center;gap:12px;margin-left:auto}
+@media(max-width:360px){.brand{font-size:17px;font-stretch:112%}.topr{gap:6px!important}.themeb{width:40px;height:40px}.fire{padding:4px 10px;font-size:18px}}
+@media(max-width:420px){.topr{gap:8px}.proto{display:none}button.play{font-size:21px;font-stretch:112%;padding-inline:10px}}
+.fire{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid #ff9600;background:light-dark(#fff4e5,#ff96001f);color:light-dark(#b35a00,#ffb547);font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:20px;line-height:1;cursor:pointer}
+.fire .fl{font-size:20px;line-height:1}
+.fire.off{border-color:var(--line);background:transparent;color:var(--soft)}.fire.off .fl{filter:grayscale(1);opacity:.55}
+.fire.bump{animation:pop .6s ease}
+.fire:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:14px 0 8px;font-weight:900;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:2px 0 8px}
+.tab{flex:none;scroll-snap-align:start;white-space:nowrap;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--tc,var(--ink));cursor:pointer;font-weight:600}
+.tab[aria-pressed=true]{background:light-dark(#fff,#ffffff14);border-color:var(--ink);font-weight:800}
+.tab.day{--tc:light-dark(#0b1a11,#f4ff5f)}
+.tab:focus-visible,.btn:focus-visible,input:focus-visible,.brand:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+.q{color:var(--soft);margin:0 0 14px}
+.lbl{font-weight:700;font-size:14px;margin:18px 0 8px}
+/* Startseite */
+.how{font-size:17px;max-width:56ch;margin:0 0 6px}
+.streak{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:16px 0 4px;padding:12px 14px;border-radius:14px;background:var(--panel);color:#e9f2ea}
+.streak .num{font-size:30px;font-weight:900;color:var(--lite);line-height:1}
+.streak small{display:block;font-size:13px;color:#ffffffa0}
+.streak .sep{width:1px;align-self:stretch;background:#ffffff22}
+.play{display:block;width:100%;margin-top:22px;min-height:64px;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:26px;letter-spacing:.5px;text-transform:uppercase;border-radius:16px;border:0;background:#f4c400;color:#111;cursor:pointer;box-shadow:0 10px 30px -10px #f4c400aa}
+.play:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.sr{position:absolute;left:-9999px}
+/* Ebenen-Navigation */
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 0;font-size:14px;color:var(--soft)}
+.backb{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
+.backb:focus-visible,.tile:focus-visible,.linkb:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+.sec{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:22px;margin:26px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.tile{position:relative;display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:92px;padding:16px;border-radius:16px;border:2px solid var(--line);border-left:8px solid var(--tacc,#1f7a3f);background:light-dark(#fff,#0f2a1b);color:var(--ink);cursor:pointer;font:inherit}
+.tile:hover:not(:disabled){border-color:var(--ink);border-left-color:var(--tacc,#1f7a3f)}
+.tile .ti{flex:none;width:44px;height:44px;border-radius:12px;background:var(--tacc,#1f7a3f);display:grid;place-items:center}
+.tile .ti svg{width:28px;height:28px}
+.tile b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:20px;line-height:1.15}
+.tile small{display:block;font-size:14px;color:var(--soft);margin-top:2px}
+.tile.big{min-height:120px}.tile.big b{font-size:26px}
+.tile:disabled{cursor:default;opacity:.6;border-left-color:var(--line)}
+.tile:disabled .ti{background:var(--line)}
+.soon{position:absolute;top:10px;right:10px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--ink)}
+.cnt2{font-size:13px;color:var(--soft);margin-left:auto;white-space:nowrap}
+.tile>span:nth-child(2){flex:1;min-width:0}
+@media(max-width:560px){.tile:has(.cnt2){flex-wrap:wrap;row-gap:6px}.cnt2{flex-basis:100%;margin-left:58px;white-space:normal}}
+.day{margin-top:16px;padding:18px;border-radius:18px;background:var(--panel);color:#e9f2ea;background-image:radial-gradient(120% 80% at 50% -20%,#ffffff1c,transparent 60%)}
+.day .k{font-size:13px;color:#ffffffa0;font-weight:600}
+.day .t{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:clamp(26px,6vw,34px);line-height:1.1;color:var(--lite);margin:4px 0 12px}
+.day .row2{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.day .num{font-size:28px;font-weight:900;color:#fff;line-height:1}
+.day small{display:block;font-size:13px;color:#ffffffa0}
+.day .play{margin:14px 0 16px}
+.hh{font-size:clamp(26px,6vw,40px);margin:10px 0 6px}
+.dhow{margin:-4px 0 0;font-size:15px;color:#ffffffd0}
+.repb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 2px;background:none;border:0;color:var(--soft);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.repb[hidden]{display:none}.repb:hover{color:var(--ink)}.repb:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+.sheet .box textarea{display:block;width:100%;min-height:96px;margin:8px 0 12px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:light-dark(#fff,#0f2a1b);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+.sheet .box textarea:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+.sheet .box h2{font-size:24px;margin:0 0 6px;text-align:left}.sheet .rq{text-align:left}
+.sheet .acts a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.linkb{background:none;border:0;padding:10px 0 0;color:#ffffffc0;text-decoration:underline;cursor:pointer;font-size:14px;min-height:44px}
+.setq{color:var(--soft);margin:0 0 6px;max-width:60ch}
+.pickw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.pickw select{flex:1;min-width:220px;max-width:420px;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--ink);background:light-dark(#fff,#0f2a1b);color:var(--ink);font-size:16px;font-weight:600}
+.pickw select:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+.cnt{font-size:13px;color:var(--soft)}
+</style>
+<div class="wrap">
+<div class="top"><button class="brand" id="home" type="button" aria-label="Zur Startseite">FAN<b>THRON</b></button><div class="topr"><button class="themeb" id="themeb" type="button"></button><button class="fire off" id="fire" type="button"><span class="fl" aria-hidden="true">🔥</span><span id="fireN">0</span></button></div></div>
+
+<script>
+{const b=document.getElementById('themeb'),r=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+ const cur=()=>r.dataset.theme||(mq.matches?'dark':'light');
+ const upd=()=>{const d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Zum Tagmodus wechseln':'Zum Nachtmodus wechseln');b.title=d?'Tagmodus':'Nachtmodus'};
+ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('fanthron.theme',n)}catch{}upd()});
+ mq.addEventListener('change',upd);upd()}
+</script>
+<section id="start" aria-live="polite"></section>
+
+<section id="game" hidden>
+<style>
+.cat{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:14px}
+.badge svg{width:22px;height:22px;flex:none}
+.timer{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:28px;line-height:1;padding:6px 14px;border-radius:12px;background:var(--panel);color:var(--lite);min-width:92px;text-align:center}
+.timer.low{color:var(--red);animation:tick 1s steps(2) infinite}
+@keyframes tick{50%{opacity:.55}}
+.board{position:relative;border-top:5px solid var(--acc);background:var(--panel);transition:background .4s,box-shadow .4s;border-radius:18px;padding:14px;box-shadow:0 18px 40px -20px #000a,inset 0 1px 0 #ffffff1a;background-image:radial-gradient(120% 60% at 50% -10%,#ffffff14,transparent 60%)}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#ffffff0a;margin-bottom:8px;color:#e9f2ea;transition:background .4s}
+.row:last-child{margin-bottom:0}
+.rk{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:26px;color:#ffffff55}
+.nm{font-weight:600;font-size:17px;letter-spacing:.3px}
+.nm.hid{color:#ffffff40;letter-spacing:3px}
+.nm.hint{color:#f4ff5fd0;font-size:14px;font-weight:600;letter-spacing:0}
+.nm.hint::before{content:"Tipp: ";color:#ffffff80;font-weight:400}
+.val{font-family:Archivo,sans-serif;font-weight:800;font-size:18px;color:var(--lite);white-space:nowrap}
+.row.ok{background:#1f7a3f}.row.ok .rk{color:#fff}
+.row.miss{background:#ffffff12}.row.miss .nm{color:#ffb3b3}
+.row.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+.board.win{box-shadow:0 0 0 3px var(--lite),0 0 60px -6px #f4ff5f99,0 18px 40px -20px #000a}
+.row.glow{animation:glow 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*160ms)}
+.row.glow .nm,.row.glow .rk{animation:glowtx 1.1s ease both;animation-delay:calc(var(--i)*160ms)}
+@keyframes glow{0%{transform:scale(1);background:#1f7a3f}30%{transform:scale(1.045);background:#f4ff5f;box-shadow:0 0 28px #f4ff5fcc}100%{transform:scale(1);background:#1f7a3f;box-shadow:0 0 0 #0000}}
+@keyframes glowtx{0%,100%{color:#fff}30%{color:#0b1a11}}
+.ctl{display:flex;gap:8px;margin-top:16px}
+.ctl input{flex:1;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:light-dark(#fff,#0f2a1b);color:var(--ink);font-size:16px}
+.btn{min-height:48px;padding:10px 18px;border-radius:12px;border:0;background:#f4c400;color:#111;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.status{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.lives{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--soft)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--red)}
+.dot.used{background:var(--line)}
+.msg{font-size:15px;min-height:24px}
+.msg.bad{color:var(--red)}
+.tried{font-size:14px;color:var(--soft);margin-top:6px}
+.end{display:none;margin-top:24px;padding:20px;border-radius:16px;border:2px solid var(--line)}
+.end.on{display:block}
+.end.win{border-color:#f4c400;background:light-dark(#fffbe0,#f4ff5f12)}
+.end h2{font-size:28px;line-height:1.05;margin:0 0 6px;font-weight:900}
+.end .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.src{font-size:13px;color:var(--soft);margin-top:20px}
+</style>
+<div class="cat"><span class="badge" id="badge"></span><span class="timer" id="timer" hidden></span></div>
+<p class="q" id="q"></p>
+<div class="board" id="board" aria-live="polite"></div>
+<form class="ctl" id="form" autocomplete="off">
+<label for="guess" style="position:absolute;left:-9999px">Name</label>
+<input id="guess" placeholder="Name eintippen …" enterkeyhint="go">
+<button class="btn" type="submit">Raten</button>
+</form>
+<div class="status"><div class="lives" id="lives"></div><button class="btn ghost" id="give" type="button">Auflösen</button></div>
+<div class="msg" id="msg" role="status"></div>
+<div class="tried" id="tried"></div>
+<div class="end" id="end">
+<h2 id="endT"></h2>
+<p id="endS" style="margin:0"></p>
+<div class="acts"><button class="btn" id="img" type="button">Ergebnis als Bild</button><button class="btn" id="rduel" type="button">Freund herausfordern</button><button class="btn ghost" id="copy" type="button">Text kopieren</button><button class="btn ghost" id="again" type="button">Nochmal spielen</button><button class="btn ghost" id="back" type="button">Andere Liste</button></div>
+</div>
+<p class="src" id="src"></p>
+<button class="repb" id="rep" type="button" hidden>⚑ Fehler in dieser Liste melden</button>
+</section>
+
+<section id="quiz" hidden>
+<style>
+.qprog{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.qd{width:22px;height:8px;border-radius:4px;background:var(--line)}
+.qd.now{background:var(--ink)}.qd.ok{background:#1f9a4f}.qd.no{background:var(--red)}
+.qn{font-size:14px;color:var(--soft);margin-left:6px}
+.qcard{border-top:5px solid var(--acc);background:var(--panel);color:#e9f2ea;border-radius:18px;padding:18px 18px 20px;box-shadow:0 18px 40px -20px #000a;background-image:radial-gradient(120% 60% at 50% -10%,#ffffff14,transparent 60%)}
+.qlvl{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#ffffff1a;color:#e9f2ea}
+.qlvl[data-l="2"]{background:#f4c40033;color:#ffe680}.qlvl[data-l="3"]{background:#ff4d4d33;color:#ffb3b3}
+.qcard h2{font-family:Inter,system-ui,sans-serif;font-stretch:100%;font-size:clamp(20px,4.6vw,25px);line-height:1.3;font-weight:600;margin:10px 0 0;text-wrap:pretty}
+.opts{display:grid;gap:10px;margin-top:14px}
+@media(min-width:600px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:60px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:light-dark(#fff,#0f2a1b);color:var(--ink);font:inherit;font-weight:600;font-size:17px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+.opt .ok2{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--line);font-family:Archivo,sans-serif;font-weight:900;font-size:15px}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.right{opacity:1;border-color:#1f9a4f;background:#1f7a3f;color:#fff;animation:pop .5s ease}.opt.right .ok2{background:#ffffff33}
+.opt.wrong{opacity:1;border-color:var(--red);background:light-dark(#ffe3e3,#4a1414)}
+.qfb{margin-top:14px;font-size:15px;min-height:24px}
+.qfb.good b{color:#1f9a4f}.qfb.bad b{color:var(--red)}
+.qfb small{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
+.qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+#qend .qg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+</style>
+<div class="cat"><span class="badge" id="qbadge"></span><span class="timer" id="qtimer" hidden></span></div>
+<div id="qplay">
+<div class="qprog" id="qprog"></div>
+<div class="qcard"><span class="qlvl" id="qlvl"></span><h2 id="qtext" aria-live="polite"></h2></div>
+<div class="opts" id="qopts" role="group" aria-label="Antworten"></div>
+<div class="qfb" id="qfb" role="status"></div>
+<div class="qbar"><button class="btn ghost" id="qquit" type="button">Abbrechen</button><button class="btn" id="qnext" type="button" hidden>Weiter</button></div>
+</div>
+<div class="end" id="qend">
+<h2 id="qendT"></h2>
+<p id="qendS" style="margin:0"></p>
+<div class="qg" id="qendG"></div>
+<div class="acts"><button class="btn" id="qimg" type="button">Ergebnis als Bild</button><button class="btn ghost" id="qcopy" type="button">Text kopieren</button><button class="btn ghost" id="qagain" type="button">Neue Runde</button><button class="btn ghost" id="qback" type="button">Anderes Thema</button></div>
+</div>
+</section>
+</div>
+<script src="quiz.js"></script>
+<script src="team.js"></script>
+
+<style>
+/* Bild-Vorschau */
+.sheet{position:fixed;inset:0;z-index:30;background:#000c;display:grid;place-items:center;padding:16px}
+.sheet .box{background:var(--bg);color:var(--ink);border-radius:18px;padding:16px;max-width:420px;width:100%;max-height:100%;overflow:auto;text-align:center}
+.sheet img{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:12px;display:block;margin:0 auto 12px;box-shadow:0 10px 30px #0008}
+.sheet p{font-size:14px;color:var(--soft);margin:0 0 12px}
+.sheet .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+/* Jubel-Overlay */
+.party{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.beam{position:absolute;top:-10vh;width:60vmax;height:140vh;background:linear-gradient(180deg,#fffbe0cc,#f4ff5f33 45%,transparent 80%);filter:blur(6px);opacity:0;transform-origin:50% 0;mix-blend-mode:screen;animation:beam 2.6s ease-out forwards;clip-path:polygon(45% 0,55% 0,100% 100%,0 100%)}
+.beam.l{left:-25vmax;--r0:-38deg;--r1:-12deg}
+.beam.r{right:-25vmax;--r0:38deg;--r1:12deg}
+@keyframes beam{0%{opacity:0;transform:rotate(var(--r0))}18%{opacity:.85}65%{opacity:.55;transform:rotate(var(--r1))}100%{opacity:0;transform:rotate(var(--r1))}}
+.flash{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 30%,#fffbe0aa,transparent 70%);opacity:0;animation:flash .9s ease-out forwards}
+@keyframes flash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.bit{position:absolute;top:-4vh;left:var(--x);width:var(--w);height:var(--h);background:var(--c);border-radius:1px;opacity:0;will-change:transform;animation:fall var(--d) cubic-bezier(.25,.4,.5,1) var(--dl) forwards}
+@keyframes fall{0%{opacity:1;transform:translate3d(0,0,0) rotate(0)}100%{opacity:1;transform:translate3d(var(--dx),110vh,0) rotate(var(--rot))}}
+.burst{position:absolute;left:50%;top:38%;width:var(--w);height:var(--h);background:var(--c);border-radius:1px;opacity:0;will-change:transform;animation:burst var(--d) cubic-bezier(.15,.7,.3,1) var(--dl) forwards}
+@keyframes burst{0%{opacity:1;transform:translate3d(0,0,0) rotate(0)}60%{opacity:1}100%{opacity:0;transform:translate3d(var(--bx),var(--by),0) rotate(var(--rot))}}
+.crown{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;width:min(92vw,560px)}
+.crown b{display:block;font-family:Archivo,Impact,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(40px,11vw,84px);line-height:.95;color:#f4ff5f;text-transform:uppercase;letter-spacing:.5px;text-shadow:0 0 24px #f4ff5faa,0 6px 0 #0b2216,0 10px 30px #000c;animation:slam 2.6s cubic-bezier(.2,1.4,.3,1) forwards}
+.crown span{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:#0b2216e6;color:#fff;font-weight:700;font-size:15px;animation:sub 2.6s ease forwards}
+.crown svg{width:clamp(56px,14vw,88px);height:auto;display:block;margin:0 auto 6px;animation:slam 2.6s cubic-bezier(.2,1.4,.3,1) forwards;filter:drop-shadow(0 0 16px #f4ff5faa)}
+@keyframes slam{0%{opacity:0;transform:scale(2.4)}14%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(.9) translateY(-4vh)}}
+@keyframes sub{0%,14%{opacity:0;transform:translateY(10px)}26%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+</style>
+
+<script>
+{
+/* Spieler: [Anzeigename, Wert, Aliase, Tipp, geteilter Platz].
+   Akzeptiert werden voller Name, Nachname (letztes Wort) und Aliase – keine Vornamen allein. */
+const CR=['Cristiano Ronaldo',0,['cr7','cristiano ronaldo','ronaldo'],'Portugal · Man United, Real, Juventus'];
+const LM=['Lionel Messi',0,['leo messi','messi'],'Argentinien · Barça, PSG'];
+const RL=['Robert Lewandowski',0,['lewa','lewy'],'Polen · BVB, Bayern, Barça'];
+const KB=['Karim Benzema',0,['benz','benzi'],'Frankreich · Lyon, Real'];
+const KM=['Kylian Mbappé',0,['kylian mbappe','mbappe','km','donatello'],'Frankreich · Monaco, PSG, Real'];
+const GM=['Gerd Müller',0,['der bomber','bomber der nation','bomber','gerd mueller','mueller'],'Deutschland · Bayern'];
+const P=(b,v,r)=>{const x=[...b];x[1]=v;if(r)x[4]=r;return x};
+const LISTS=[
+ {id:'cl',cat:'Tore',ic:'ball',acc:'#1f5fd1',tc:'light-dark(#1f5fd1,#7aa2f7)',tab:'Champions League: Tore',q:'Die meisten Tore in der Champions League aller Zeiten (ohne Qualifikation).',unit:'Tore',
+  src:'Quelle: UEFA.com, „Champions League all-time top scorers“, Stand 9. Dezember 2026, ohne Qualifikation. Lewandowski und Mbappé sind noch aktiv – Zahlen vor Veröffentlichung prüfen.',
+  p:[P(CR,140),P(LM,129),P(RL,109),P(KB,90),P(KM,78)]},
+ {id:'bl',cat:'Tore',ic:'goal',acc:'#d0202b',tc:'light-dark(#c01c26,#f06a72)',tab:'Bundesliga-Tore',q:'Die meisten Tore in der Bundesliga aller Zeiten.',unit:'Tore',
+  src:'Quelle: Ewige Bundesliga-Torschützenliste (fussballdaten.de, abgerufen Dezember 2026; deckt sich mit Wikipedia). Alle fünf haben ihre Bundesliga-Karriere beendet. Zahlen vor Veröffentlichung prüfen, am besten gegen bundesliga.com oder kicker.',
+  p:[P(GM,365),P(RL,312),['Klaus Fischer',268,['klaus fischer'],'Deutschland · vor allem Schalke'],
+     ['Jupp Heynckes',220,['josef heynckes','osram'],'Deutschland · Gladbach, später Bayern-Trainer'],
+     ['Manfred Burgsmüller',213,['manni burgsmuller','burgsmueller','manni burgsmueller'],'Deutschland · BVB, Werder']]},
+ {id:'wm',cat:'Tore',ic:'cup',acc:'#0f7a5a',tc:'light-dark(#0f7a5a,#4fd1a5)',tab:'WM-Tore',q:'Die meisten Tore bei Weltmeisterschafts-Endrunden aller Zeiten. Platz 5 ist geteilt – also 6 Namen.',unit:'Tore',
+  src:'Quelle: Wikipedia „List of FIFA World Cup top goalscorers“, Stand nach der WM 2026 (19. Juli 2026), bestätigt durch Striker Report. Vor Veröffentlichung gegen FIFA.com prüfen.',
+  p:[P(KM,22),P(LM,21),['Miroslav Klose',16,['miro klose','miro'],'Deutschland · Werder, Bayern, Lazio'],
+     ['Ronaldo',15,['ronaldo nazario','r9','fenomeno','il fenomeno','o fenomeno'],'Brasilien · Barça, Inter, Real'],
+     P(GM,14,5),['Harry Kane',14,['hurrikane','hurry kane'],'England · Tottenham, Bayern',5]]},
+ {id:'bdo',cat:'Titel',ic:'gold',acc:'#a87a00',tc:'light-dark(#8a6400,#f4c400)',tab:"Ballon d'Or",q:"Die meisten Ballon-d'Or-Siege aller Zeiten. Platz 3 teilen sich drei Spieler.",unit:'Siege',
+  src:"Quelle: Liste der Ballon-d'Or-Sieger (France Football), Stand nach der Verleihung 2026 (Sieger: Harry Kane), zusammengefasst bei NBC Sports, 26. Oktober 2026. Vor Veröffentlichung prüfen.",
+  p:[P(LM,8),P(CR,5),['Michel Platini',3,['le roi'],'Frankreich · Juventus',3],
+     ['Johan Cruyff',3,['cruijff','johan cruijff'],'Niederlande · Ajax, Barça',3],
+     ['Marco van Basten',3,['van basten','basten'],'Niederlande · Ajax, Milan',3]]},
+ {id:'clt',cat:'Titel',ic:'cup',acc:'#5b3cc4',tc:'light-dark(#5b3cc4,#a996ff)',tab:'Champions League: Titel (Spieler)',q:'Die meisten Titel in der Champions League als Spieler (alle Jahre seit 1956). Fünf Spieler teilen sich den Rekord mit je 6 Titeln.',unit:'Titel',
+  src:'Quelle: realmadrid.com, „Nacho, Modrić, Kroos and Carvajal have joined Gento …“ (1. Juni 2024). Seitdem hat PSG 2025 und 2026 gewonnen, der Rekord steht also weiter bei 6. Vor Veröffentlichung prüfen.',
+  p:[['Francisco Gento',6,['paco gento','gento','la galerna'],'Spanien · Real, Titel in den 50ern und 60ern',1],
+     ['Luka Modrić',6,['luka modric','modric'],'Kroatien · Tottenham, Real',1],
+     ['Dani Carvajal',6,['daniel carvajal','carvajal'],'Spanien · Rechtsverteidiger bei Real',1],
+     ['Toni Kroos',6,['kroos'],'Deutschland · Bayern, Real',1],
+     ['Nacho',6,['nacho fernandez','jose ignacio fernandez'],'Spanien · Verteidiger, Real-Eigengewächs',1]]},
+ {id:'clv',cat:'Titel',ic:'cup',acc:'#2d6cdf',tc:'light-dark(#1f56b8,#8fb4ff)',tab:'Champions League: Titel (Vereine)',q:'Die meisten Titel in der Champions League (alle Jahre seit 1956). Platz 3 teilen sich zwei Vereine.',unit:'Titel',
+  src:'Quelle: UEFA.com, „Champions League winners list: which teams have won the European Cup?“, Stand 30. Mai 2026 (nach dem Finale 2026, Sieger PSG). Vor Veröffentlichung prüfen.',
+  p:[['Real Madrid',15,['real','rma','los blancos','die koniglichen','konigliche','real madrid cf'],'Spanien · Hauptstadt'],
+     ['AC Mailand',7,['ac milan','milan','acm','rossoneri'],'Italien · Rot-Schwarz'],
+     ['FC Bayern München',6,['bayern','bayern munchen','fc bayern','bayern munich','fcbayern'],'Deutschland · Rekordmeister',3],
+     ['FC Liverpool',6,['liverpool','liverpool fc','lfc','the reds'],'England · Anfield',3],
+     ['FC Barcelona',5,['barcelona','barca','fc barca','blaugrana'],'Spanien · Katalonien']]},
+ {id:'rm',cat:'Tore',ic:'ball',acc:'#4b4f9a',tc:'light-dark(#3d4190,#a3a8f0)',tab:'Real-Madrid-Tore',q:'Die meisten Pflichtspieltore für Real Madrid aller Zeiten.',unit:'Tore',
+  src:'Quelle: GOAL, „Real Madrid all-time top scorers“ (Oktober 2023); alle fünf sind nicht mehr bei Real, Vinícius liegt weit dahinter. Vor Veröffentlichung gegen realmadrid.com prüfen. Hinweis: Santillana kennen jüngere Fans eher nicht.',
+  p:[P(CR,450),P(KB,354),['Raúl',323,['raul gonzalez','raul gonzalez blanco'],'Spanien · Real, später Schalke'],
+     ['Alfredo Di Stéfano',308,['di stefano','distefano','alfredo di stefano','saeta rubia'],'Argentinien/Spanien · Real in den 50ern'],
+     ['Santillana',290,['carlos santillana','carlos alonso gonzalez'],'Spanien · Real in den 70ern und 80ern']]}
+];
+const C=(n,a,h)=>[n,0,a,h];
+const BAY=C('FC Bayern München',['bayern','bayern munchen','fc bayern','bayern munich','fcb munchen'],'München');
+const BVB=C('Borussia Dortmund',['bvb','dortmund','schwarz gelb'],'Ruhrgebiet · Gelbe Wand');
+const S04=C('FC Schalke 04',['schalke','s04','schalke 04'],'Gelsenkirchen');
+const HSV=C('Hamburger SV',['hsv','hamburg'],'Norden · „Dino“');
+const BMG=C('Borussia Mönchengladbach',['gladbach','bmg','fohlen','fohlenelf','moenchengladbach'],'Niederrhein · Fohlenelf');
+const SVW=C('Werder Bremen',['werder','svw','sv werder'],'Norden · Weserstadion');
+const VFB=C('VfB Stuttgart',['vfb','stuttgart'],'Schwaben');
+const SGE=C('Eintracht Frankfurt',['eintracht','frankfurt','sge'],'Hessen · Adler');
+const FCN=C('1. FC Nürnberg',['nurnberg','nuernberg','fcn','der club','fc nurnberg'],'Franken · „Der Club“');
+const LFC=C('FC Liverpool',['liverpool','liverpool fc','lfc','the reds'],'England · Anfield');
+const MU=C('Manchester United',['man united','man utd','manutd','mufc','red devils'],'England · Old Trafford');
+const MC=C('Manchester City',['man city','mcfc','citizens'],'England · Himmelblau');
+const ARS=C('FC Arsenal',['arsenal','gunners','arsenal fc'],'England · Nordlondon');
+const EVE=C('FC Everton',['everton','toffees'],'England · Liverpool, aber blau');
+const CHE=C('FC Chelsea',['chelsea','chelsea fc'],'England · Westlondon');
+const RMA=C('Real Madrid',['real','rma','los blancos','konigliche','die koniglichen'],'Spanien · Hauptstadt');
+const FCB=C('FC Barcelona',['barcelona','barca','blaugrana'],'Spanien · Katalonien');
+const ATM=C('Atlético Madrid',['atletico','atleti','atm'],'Spanien · Madrid, aber nicht Real');
+const ATH=C('Athletic Bilbao',['athletic','bilbao','athletic club'],'Spanien · Baskenland');
+const VAL=C('FC Valencia',['valencia','valencia cf'],'Spanien · Mestalla');
+const MIL=C('AC Mailand',['ac milan','milan','acm','rossoneri'],'Italien · Rot-Schwarz');
+const JUV=C('Juventus Turin',['juventus','juve','turin','alte dame'],'Italien · Alte Dame');
+const GER=C('Deutschland',['germany','brd','dfb','dfb team'],'Europa · 4 WM-Titel');
+const BRA=C('Brasilien',['brazil','brasil','selecao'],'Südamerika · Gelb-Grün');
+const ARG=C('Argentinien',['argentina','albiceleste'],'Südamerika · Hellblau-Weiß');
+const ITA=C('Italien',['italy','italia','squadra azzurra'],'Europa · Azzurri');
+const FRA=C('Frankreich',['france','les bleus'],'Europa · Les Bleus');
+const ESP=C('Spanien',['spain','espana'],'Europa · La Roja');
+const ENG=C('England',['three lions'],'Europa · Three Lions');
+const NED=C('Niederlande',['holland','netherlands','oranje'],'Europa · Oranje');
+const HK=['Harry Kane',0,['hurrikane','hurry kane'],'England · Tottenham, Bayern'];
+const TM=['Thomas Müller',0,['thomas mueller','raumdeuter'],'Deutschland · Bayern'];
+const MN=['Manuel Neuer',0,['neuer'],'Deutschland · Torwart, Schalke, Bayern'];
+const MK=['Miroslav Klose',0,['miro klose','miro'],'Deutschland · Werder, Bayern, Lazio'];
+const LP=['Lukas Podolski',0,['poldi','podolski'],'Deutschland · Köln, Bayern, Arsenal'];
+const RN=['Ronaldo',0,['ronaldo nazario','r9','fenomeno','il fenomeno','o fenomeno'],'Brasilien · Barça, Inter, Real'];
+const RAU=['Raúl',0,['raul gonzalez','raul gonzalez blanco'],'Spanien · Real, später Schalke'];
+const AG=['Antoine Griezmann',0,['grizou','griezman'],'Frankreich · Atlético, Barça'];
+const PLA=['Michel Platini',0,['le roi'],'Frankreich · Juventus'];
+const NEW=[
+ {id:'dm',cat:'Titel',ic:'cup',acc:'#b3121b',tc:'light-dark(#a3101a,#ff7b82)',tab:'Deutsche Meister',q:'Die meisten deutschen Meistertitel aller Zeiten (inklusive der Zeit vor der Bundesliga).',unit:'Titel',
+  src:'Quelle: Wikipedia „List of German football champions“, Stand nach der Saison 2025/26 (Bayern 35. Titel). Vor Veröffentlichung gegen dfb.de prüfen.',
+  p:[P(BAY,35),P(FCN,9),P(BVB,8),P(S04,7),P(HSV,6)]},
+ {id:'bl63',cat:'Titel',ic:'cup',acc:'#c41e3a',tc:'light-dark(#a8162f,#ff8096)',tab:'Bundesliga-Meister',q:'Die meisten Meistertitel seit Gründung der Bundesliga 1963. Platz 2 und Platz 5 sind geteilt – also 6 Namen.',unit:'Titel',
+  src:'Berechnet aus der Meisterliste (Wikipedia „List of German football champions“), Stand nach 2025/26: Bayern 34 Bundesliga-Titel (plus 1932). Vor Veröffentlichung gegen bundesliga.com prüfen.',
+  p:[P(BAY,34),P(BVB,5,2),P(BMG,5,2),P(SVW,4),P(HSV,3,5),P(VFB,3,5)]},
+ {id:'pok',cat:'Titel',ic:'cup',acc:'#2b8a3e',tc:'light-dark(#22702f,#6fdc85)',tab:'DFB-Pokal-Siege',q:'Die meisten DFB-Pokal-Siege. Platz 3 teilen sich drei Vereine.',unit:'Siege',
+  src:'Quelle: Wikipedia „DFB-Pokal“, Stand nach dem Finale 2026 (Bayern – Stuttgart 3:0). Vor Veröffentlichung gegen dfb.de prüfen.',
+  p:[P(BAY,21),P(SVW,6),P(S04,5,3),P(BVB,5,3),P(SGE,5,3)]},
+ {id:'enm',cat:'Titel',ic:'cup',acc:'#6a1b9a',tc:'light-dark(#5a1784,#d39cf5)',tab:'Englische Meister',q:'Die meisten englischen Meistertitel aller Zeiten (First Division und Premier League). Platz 1 ist geteilt.',unit:'Titel',
+  src:'Quelle: Wikipedia „List of English football champions“, Stand nach 2025/26 (Meister Arsenal). Vor Veröffentlichung prüfen.',
+  p:[P(LFC,20,1),P(MU,20,1),P(ARS,14),P(MC,10),P(EVE,9)]},
+ {id:'pl92',cat:'Titel',ic:'cup',acc:'#3d195b',tc:'light-dark(#3d195b,#c9a6ff)',tab:'Premier-League-Titel',q:'Die meisten Titel seit Gründung der Premier League 1992.',unit:'Titel',
+  src:'Berechnet aus der Meisterliste (Wikipedia „List of English football champions“), Stand nach 2025/26: Arsenal 1998, 2002, 2004, 2026; Liverpool 2020, 2025. Vor Veröffentlichung gegen premierleague.com prüfen.',
+  p:[P(MU,13),P(MC,8),P(CHE,5),P(ARS,4),P(LFC,2)]},
+ {id:'esm',cat:'Titel',ic:'cup',acc:'#c8102e',tc:'light-dark(#a50d26,#ff8095)',tab:'Spanische Meister',q:'Die meisten Meistertitel in La Liga aller Zeiten.',unit:'Titel',
+  src:'Quelle: Wikipedia „List of Spanish football champions“, Stand nach 2025/26 (Meister Barcelona, 29. Titel). Vor Veröffentlichung prüfen.',
+  p:[P(RMA,36),P(FCB,29),P(ATM,11),P(ATH,8),P(VAL,6)]},
+ {id:'clfin',cat:'Titel',ic:'cup',acc:'#1d3f91',tc:'light-dark(#1d3f91,#8fb0ff)',tab:'Champions League: Finals (Vereine)',q:'Die meisten Teilnahmen an Endspielen der Champions League (alle Jahre seit 1956). Platz 2 ist geteilt.',unit:'Finals',
+  src:'Quelle: Wikipedia „List of European Cup and UEFA Champions League finals“, Stand nach dem Finale 2026. Vor Veröffentlichung gegen UEFA.com prüfen.',
+  p:[P(RMA,18),P(MIL,11,2),P(BAY,11,2),P(LFC,10),P(JUV,9)]},
+ {id:'cln',cat:'Titel',ic:'cup',acc:'#274c9e',tc:'light-dark(#274c9e,#9ab8ff)',tab:'Champions League: Titel (Länder)',q:'Aus welchen Ländern kommen die Vereine mit den meisten Titeln in der Champions League (alle Jahre seit 1956)?',unit:'Titel',
+  src:'Quelle: Wikipedia „List of European Cup and UEFA Champions League finals“ (Titel nach Land), Stand nach dem Finale 2026. Vor Veröffentlichung prüfen.',
+  p:[[ESP[0],20,ESP[2],'Real und Barça'],[ENG[0],15,ENG[2],'Liverpool, United, Chelsea, Forest …'],[ITA[0],12,ITA[2],'Milan, Inter, Juve'],[GER[0],8,GER[2],'Bayern, BVB, HSV'],[NED[0],6,NED[2],'Ajax, Feyenoord, PSV']]},
+ {id:'wmf',cat:'Titel',ic:'cup',acc:'#0f6b4f',tc:'light-dark(#0f6b4f,#5fe0b0)',tab:'WM-Finals (Länder)',q:'Die meisten Teilnahmen an einem WM-Endspiel (inklusive Entscheidungsspiel 1950). Platz 2 ist geteilt.',unit:'Finals',
+  src:'Quelle: Wikipedia „List of FIFA World Cup finals“, Stand nach dem Finale 2026 (Spanien – Argentinien 1:0 n. V.). Vor Veröffentlichung gegen FIFA.com prüfen.',
+  p:[P(GER,8),P(BRA,7,2),P(ARG,7,2),P(ITA,6),P(FRA,4)]},
+ {id:'clc',cat:'Spiele & Trainer',ic:'cup',acc:'#5b3cc4',tc:'light-dark(#5b3cc4,#a996ff)',tab:'Champions League: Titel (Trainer)',q:'Die meisten Titel in der Champions League als Trainer (alle Jahre seit 1956). Platz 2 teilen sich vier Trainer.',unit:'Titel',
+  src:'Quelle: Wikipedia „List of European Cup and UEFA Champions League winning managers“, Stand nach dem Finale 2026 (Luis Enrique: 2015, 2025, 2026). Vor Veröffentlichung prüfen.',
+  p:[['Carlo Ancelotti',5,['ancelotti','carletto'],'Italien · Milan, Real'],
+     ['Bob Paisley',3,['paisley'],'England · Liverpool in den 70ern und 80ern',2],
+     ['Zinédine Zidane',3,['zidane','zizou','zinedine zidane'],'Frankreich · Real',2],
+     ['Pep Guardiola',3,['guardiola','pep'],'Spanien · Barça, Man City',2],
+     ['Luis Enrique',3,['enrique','lucho'],'Spanien · Barça, PSG',2]]},
+ {id:'clco',cat:'Spiele & Trainer',ic:'ball',acc:'#37474f',tc:'light-dark(#37474f,#b0c4cf)',tab:'Champions League: Spiele (Trainer)',q:'Die meisten Spiele als Trainer in der Champions League.',unit:'Spiele',
+  src:'Quelle: UEFA.com, „Most Champions League games and wins as a coach“, Stand 9. Dezember 2026 (nach dem 6. Spieltag). Guardiola liegt ein Spiel hinter Ferguson; der nächste Spieltag ist erst im Januar 2027, bis zum Start also stabil.',
+  p:[['Carlo Ancelotti',218,['ancelotti','carletto'],'Italien · Milan, Chelsea, Real …'],
+     ['Alex Ferguson',190,['sir alex','sir alex ferguson','fergie','ferguson'],'Schottland · Man United'],
+     ['Pep Guardiola',189,['guardiola','pep'],'Spanien · Barça, Bayern, Man City'],
+     ['Arsène Wenger',178,['wenger','arsene wenger'],'Frankreich · Arsenal'],
+     ['José Mourinho',159,['mourinho','the special one','special one'],'Portugal · Porto, Chelsea, Inter, Real …']]},
+ {id:'cls',cat:'Spiele & Trainer',ic:'ball',acc:'#1f5fd1',tc:'light-dark(#1f5fd1,#7aa2f7)',tab:'Champions League: Spiele (Spieler)',q:'Die meisten Einsätze in der Champions League. Platz 4 ist geteilt.',unit:'Spiele',
+  src:'Quelle: UEFA.com, „All-time Champions League most appearances“, Stand 9. Dezember 2026. Neuer ist noch aktiv – vor Veröffentlichung prüfen.',
+  p:[P(CR,183),['Iker Casillas',177,['casillas','san iker'],'Spanien · Torwart, Real'],P(MN,164),P(LM,163,4),P(TM,163,4)]},
+ {id:'dfbs',cat:'Nationalteams',ic:'ball',acc:'#222',tc:'light-dark(#222,#ddd)',tab:'DFB-Rekordspieler',q:'Die meisten Länderspiele für Deutschland.',unit:'Spiele',
+  src:'Quelle: Wikipedia „List of Germany international footballers“, Stand 16. November 2026. Neuer ist nach der WM 2026 mit 128 Länderspielen erneut zurückgetreten (flashscore.de); Kimmich (118) ist noch aktiv und kann Neuer einholen – vor Veröffentlichung gegen dfb.de prüfen.',
+  p:[['Lothar Matthäus',150,['matthaus','matthaeus','loddar'],'Deutschland · Gladbach, Bayern, Inter'],P(MK,137),P(TM,131),P(LP,130),P(MN,128)]},
+ {id:'dfbt',cat:'Nationalteams',ic:'ball',acc:'#222',tc:'light-dark(#222,#ddd)',tab:'DFB-Rekordtorschützen',q:'Die meisten Tore für die deutsche Nationalmannschaft. Platz 4 ist geteilt.',unit:'Tore',
+  src:'Quelle: Wikipedia „List of Germany international footballers“, Stand 16. November 2026. Vor Veröffentlichung gegen dfb.de prüfen.',
+  p:[P(MK,71),P(GM,68),P(LP,49),['Jürgen Klinsmann',47,['klinsi','klinsmann'],'Deutschland · Stuttgart, Inter, Bayern, Tottenham',4],['Rudi Völler',47,['voller','voeller','tante kathe'],'Deutschland · Werder, Rom, Leverkusen',4]]},
+ {id:'eml',cat:'Nationalteams',ic:'cup',acc:'#143cdb',tc:'light-dark(#143cdb,#8ea4ff)',tab:'EM-Tore',q:'Die meisten Tore bei EM-Endrunden. Platz 3 teilen sich vier Spieler – also 6 Namen.',unit:'Tore',
+  src:'Quelle: RSSSF „European Championship – Top Goal Scorers“, Stand nach der EM 2024; Ronaldo laut Wikipedia 14. Vor Veröffentlichung gegen UEFA.com prüfen.',
+  p:[P(CR,14),[PLA[0],9,PLA[2],PLA[3]],['Alan Shearer',7,['shearer'],'England · Blackburn, Newcastle',3],[AG[0],7,AG[2],AG[3],3],['Álvaro Morata',7,['morata','alvaro morata'],'Spanien · Real, Juve, Atlético, Chelsea',3],P(HK,7,3)]},
+ {id:'eng',cat:'Nationalteams',ic:'ball',acc:'#ce1124',tc:'light-dark(#ae0f1f,#ff8a96)',tab:'Tore für England',q:'Die meisten Tore für die englische Nationalmannschaft.',unit:'Tore',
+  src:'Quelle: Wikipedia „List of England international footballers“ (Stand 26. September 2026); Kane aktualisiert auf 93 Tore nach seinem Elfmeter beim 3:2 in Spanien am 15. November 2026 (Canberra Times/AAP, Sportsmole, 16. November 2026). Nächstes Länderspiel erst im März 2027 – bis zum Start stabil.',
+  p:[P(HK,93),['Wayne Rooney',53,['rooney','wazza'],'England · Everton, Man United'],['Bobby Charlton',49,['charlton','sir bobby'],'England · Man United, Weltmeister 1966'],['Gary Lineker',48,['lineker'],'England · Tottenham, Barça'],['Jimmy Greaves',44,['greaves'],'England · Tottenham in den 60ern']]},
+ {id:'fra',cat:'Nationalteams',ic:'ball',acc:'#1d3c8f',tc:'light-dark(#1d3c8f,#9db4ff)',tab:'Tore für Frankreich',q:'Die meisten Tore für die französische Nationalmannschaft.',unit:'Tore',
+  src:'Quelle: Wikipedia „France national football team“, Stand 25. September 2026; danach fehlte Mbappé im Oktober und November verletzt. Mbappé ist noch aktiv – vor Veröffentlichung prüfen.',
+  p:[P(KM,67),['Olivier Giroud',57,['giroud'],'Frankreich · Arsenal, Chelsea, Milan'],['Thierry Henry',51,['henry','titi'],'Frankreich · Arsenal, Barça'],[AG[0],44,AG[2],AG[3]],[PLA[0],41,PLA[2],PLA[3]]]},
+ {id:'bra',cat:'Nationalteams',ic:'ball',acc:'#009c3b',tc:'light-dark(#007a2e,#5fe08f)',tab:'Tore für Brasilien',q:'Die meisten Tore für die brasilianische Nationalmannschaft.',unit:'Tore',
+  src:'Quelle: Wikipedia „Brazil national football team“, Stand 25. September 2026. Pelés 77 enthalten ein Spiel gegen eine Weltauswahl, das die FIFA nicht als Länderspiel zählt. Neymar ist noch aktiv – vor Veröffentlichung prüfen.',
+  p:[['Neymar',80,['neymar jr','ney','neymar junior'],'Brasilien · Santos, Barça, PSG'],['Pelé',77,['pele','o rei','edson arantes do nascimento'],'Brasilien · Santos, dreimal Weltmeister'],P(RN,62),['Romário',55,['romario','baixinho'],'Brasilien · PSV, Barça'],['Zico',48,['weißer pele','weisser pele'],'Brasilien · Flamengo, Udinese']]},
+ {id:'esp',cat:'Nationalteams',ic:'ball',acc:'#c60b1e',tc:'light-dark(#a3091a,#ff8592)',tab:'Tore für Spanien',q:'Die meisten Tore für die spanische Nationalmannschaft.',unit:'Tore',
+  src:'Quelle: Wikipedia „Spain national football team“, Stand 6. Oktober 2026. Vor Veröffentlichung prüfen.',
+  p:[['David Villa',59,['villa','el guaje'],'Spanien · Valencia, Barça, Atlético'],P(RAU,44),['Fernando Torres',38,['torres','el nino','nando'],'Spanien · Atlético, Liverpool, Chelsea'],['Álvaro Morata',37,['morata','alvaro morata'],'Spanien · Real, Juve, Atlético, Chelsea'],['David Silva',35,['silva','merlin'],'Spanien · Valencia, Man City']]},
+ {id:'ned',cat:'Nationalteams',ic:'ball',acc:'#e86a10',tc:'light-dark(#b8520a,#ffae70)',tab:'Tore für die Niederlande',q:'Die meisten Tore für die niederländische Nationalmannschaft. Platz 5 ist geteilt – also 6 Namen.',unit:'Tore',
+  src:'Quelle: Wikipedia „Netherlands national football team“, Stand 29. Juni 2026; ein späteres Depay-Tor (auch bei der WM 2026) ist nicht bekannt. Depay ist noch aktiv – vor Veröffentlichung gegen knvb.nl prüfen.',
+  p:[['Memphis Depay',55,['depay','memphis'],'Niederlande · PSV, Lyon, Barça'],['Robin van Persie',50,['van persie','rvp','persie'],'Niederlande · Arsenal, Man United'],['Klaas-Jan Huntelaar',42,['huntelaar','hunter','klaas jan huntelaar'],'Niederlande · Ajax, Real, Schalke'],['Patrick Kluivert',40,['kluivert'],'Niederlande · Ajax, Barça'],['Dennis Bergkamp',37,['bergkamp','the iceman'],'Niederlande · Ajax, Inter, Arsenal',5],['Arjen Robben',37,['robben'],'Niederlande · Chelsea, Real, Bayern',5]]},
+ {id:'arg',cat:'Nationalteams',ic:'ball',acc:'#4a90c8',tc:'light-dark(#2f6f9f,#9fd0f5)',tab:'Tore für Argentinien',q:'Die meisten Tore für die argentinische Nationalmannschaft. Platz 3 ist geteilt.',unit:'Tore',
+  src:'Quelle: Wikipedia „Argentina national football team“ (Stand 19. Juli 2026) für Batistuta, Agüero und Crespo; Messi 126 (Abschiedsspiel gegen Benin am 6. Oktober 2026, minuto60.com), Lautaro 41 nach RSSSF-Zählung (40 bis zur WM 2026, RSSSF Stand 7. Oktober 2026, plus Tor gegen Burkina Faso am 3. Oktober 2026; danach kein Tor gegen Benin, Uruguay und Costa Rica). Alle nach der Wikipedia-/RSSSF-Zählung; argentinische Medien zählen Batistuta 54, Agüero 42 und Lautaro 42. Nächstes Länderspiel erst 2027.',
+  p:[P(LM,126),['Gabriel Batistuta',56,['batistuta','batigol','bati'],'Argentinien · Fiorentina, Roma'],['Sergio Agüero',41,['aguero','kun','kun aguero'],'Argentinien · Atlético, Man City',3],['Lautaro Martínez',41,['lautaro','lautaro martinez','el toro'],'Argentinien · Inter',3],['Hernán Crespo',35,['crespo','valdanito'],'Argentinien · Parma, Lazio, Chelsea, Milan']]},
+ {id:'plt',cat:'Tore',ic:'ball',acc:'#3d195b',tc:'light-dark(#3d195b,#c9a6ff)',tab:'Premier-League-Tore',q:'Die meisten Tore in der Premier League aller Zeiten.',unit:'Tore',
+  src:'Quelle: Opta Analyst „Premier League all-time top goalscorers“ (Mai 2026), Salah laut premierleaguenewsnow.com Stand 10. Dezember 2026. Salah ist noch aktiv – vor Veröffentlichung gegen premierleague.com prüfen.',
+  p:[['Alan Shearer',260,['shearer'],'England · Blackburn, Newcastle'],P(HK,213),['Wayne Rooney',208,['rooney','wazza'],'England · Everton, Man United'],['Mohamed Salah',193,['salah','mo salah','egyptian king'],'Ägypten · Chelsea, Liverpool'],['Andrew Cole',187,['andy cole','cole'],'England · Newcastle, Man United']]},
+ {id:'llt',cat:'Tore',ic:'ball',acc:'#ee8707',tc:'light-dark(#a85e00,#ffc06b)',tab:'La-Liga-Tore',q:'Die meisten Tore in La Liga aller Zeiten.',unit:'Tore',
+  src:'Quelle: Wikipedia „List of La Liga top scorers“, Stand nach 2025/26. Alle fünf haben ihre La-Liga-Karriere beendet. Hinweis: Zarra kennen jüngere Fans eher nicht.',
+  p:[P(LM,474),P(CR,311),['Telmo Zarra',251,['zarra'],'Spanien · Athletic Bilbao in den 40ern und 50ern'],P(KB,238),['Hugo Sánchez',234,['hugo sanchez','hugol'],'Mexiko · Atlético, Real']]}
+];
+LISTS.push(...NEW);
+/* Vereinslisten (Probe: FC Bayern) */
+LISTS.push(
+ {id:'bayb',cat:'Tore',ic:'goal',acc:'#dc052d',tc:'light-dark(#b8041f,#ff7a8e)',tab:'Bundesliga-Tore für Bayern',q:'Die meisten Bundesliga-Tore für den FC Bayern (nur Bundesliga, ab 1965).',unit:'Tore',
+  src:'Quelle: Wikipedia „List of Bundesliga top scorers“ (Stand 8. November 2026) und „List of FC Bayern Munich records and statistics“. Lewandowski: 238 seiner 312 Bundesliga-Tore für Bayern; Wohlfarth: 119 seiner 120 für Bayern. Kane liegt mit gut 100 noch dahinter. Vor Veröffentlichung gegen fcbayern.com prüfen.',
+  p:[['Gerd Müller',365,GM[2],'Stürmer · 1964 bis 1979'],['Robert Lewandowski',238,RL[2],'Polen · 2014 bis 2022'],['Karl-Heinz Rummenigge',162,['rummenigge','kalle','kalle rummenigge'],'Deutschland · Stürmer 1974 bis 1984'],['Thomas Müller',150,TM[2],'Deutschland · 2008 bis 2025'],['Roland Wohlfarth',119,['wohlfarth'],'Deutschland · Stürmer 1984 bis 1993']]},
+ {id:'bays',cat:'Spiele & Trainer',ic:'ball',acc:'#dc052d',tc:'light-dark(#b8041f,#ff7a8e)',tab:'Rekordspieler des FC Bayern',q:'Die meisten Pflichtspiele für den FC Bayern (Stand Ende der Saison 2025/26).',unit:'Spiele',
+  src:'Quelle: Wikipedia „List of FC Bayern Munich records and statistics“, Stand nach der Saison 2025/26. Die Liste zeigt bewusst den Stand Ende 2025/26. Neuer bestritt sein 600. Pflichtspiel am 1. Spieltag 2026/27 (fcbayern.com) und liegt inzwischen etwa gleichauf mit Gerd Müller; er fällt seit dem 7. November 2026 verletzt aus. Maier wird je nach Quelle mit 706 oder 709 geführt (fcbayern.com: 709).',
+  p:[['Thomas Müller',756,TM[2],'Deutschland · 2008 bis 2025'],['Sepp Maier',709,['maier','die katze','katze von anzing','josef maier'],'Deutschland · Torwart 1962 bis 1980'],['Oliver Kahn',632,['kahn','titan','der titan','olli kahn'],'Deutschland · Torwart 1994 bis 2008'],['Gerd Müller',607,GM[2],'Stürmer · 1964 bis 1979'],['Manuel Neuer',599,MN[2],'Deutschland · Torwart seit 2011']]}
+);
+/* Listen, in denen Vereine oder Länder gesucht werden (für den Filter) */
+const TEAMLISTS=['clv','cln','clfin','wmf','dm','bl63','pok','enm','pl92','esm'];
+const isTeam=l=>TEAMLISTS.includes(l.id);
+const CATS=['Tore','Titel','Nationalteams','Spiele & Trainer'];
+const TIMES=[0,30,60,90];
+const MAXL=3;
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+const keys=pl=>{const full=norm(pl[0]);const parts=full.split(' ');const last=parts[parts.length-1];return [...new Set([full,...(last.length>=3?[last]:[]),...pl[2].map(norm)])]};
+const tol=k=>k.length>=9?2:k.length>=5?1:0;
+function best(g){const n=norm(g);if(n.length<2)return{i:-1};
+ let hit=-1,bd=99,tie=false;
+ L.p.forEach((pl,i)=>{for(const k of keys(pl)){
+  if(k===n){if(bd>0){hit=i;bd=0;tie=false}else if(hit!==i)tie=true;return}
+  if(n.length<4)continue;const d=lev(k,n);if(d<=tol(k)){if(d<bd){hit=i;bd=d;tie=false}else if(d===bd&&hit!==i)tie=true}}});
+ return tie?{i:-1,amb:true}:{i:hit}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rank=(pl,i)=>pl[4]||i+1;
+
+/* Datum, Tagesliste, Serie (nur lokal gespeichert) */
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>dkey(new Date());
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
+const dayNum=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const gcd=(a,b)=>b?gcd(b,a%b):a;const STEP=[7,11,13,17,19].find(m=>gcd(m,LISTS.length)===1);
+/* Tagesliste: fester Plan für die ersten 8 Wochen ab Start (27.12.2026 = Tag 0), Sa/So die großen Listen.
+   Vor dem Start und nach Woche 8 rechnerische Rotation. Plan zum Abhaken: Claude Doc „Fanthron – Tageslisten-Plan“. */
+const PLAN_START=Date.UTC(2026,11,27);
+const PLAN='cl dm eng clc wmf bdo bl wm pok bra clfin plt fra clv dfbt esm cls arg bl63 llt rm clt esp enm eml ned pl92 bayb dfbs cln clco bays dm eng cl bdo pok wmf clc bra plt wm bl fra esm clfin arg llt clv dfbt cls esp bl63 eml clt rm'.split(' ');
+const planIdx=()=>dayNum()-PLAN_START/864e5;
+const dailyList=()=>{const i=planIdx(),l=i>=0&&i<PLAN.length&&LISTS.find(x=>x.id===PLAN[i]);return l||LISTS[(dayNum()*STEP)%LISTS.length]};
+const SK='fanthron.v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(SK))||{}}catch{return{}}};
+const save=s=>{try{localStorage.setItem(SK,JSON.stringify(s))}catch{}};
+let S=load();S.streak=S.streak||0;S.best=S.best||0;S.days=S.days||{};S.time=S.time??0;S.pick=S.pick||'day';if(S.pick!=='day'&&!LISTS.some(l=>l.id===S.pick))S.pick='day';
+const curStreak=()=>(S.last===today()||S.last===yesterday())?S.streak:0;
+/* Flamme in der Kopfzeile: farbig, wenn heute die Tagesliste gespielt wurde, sonst grau */
+function fireUpd(bump){const st=curStreak(),on=S.last===today(),f=$('fire');if(!f)return;$('fireN').textContent=st;f.classList.toggle('off',!on);
+ f.setAttribute('aria-label',`${st} ${st===1?'Tag':'Tage'} Serie`+(on?', heute geschafft':', heute noch nicht gespielt'));
+ f.title=on?`${st} ${st===1?'Tag':'Tage'} Serie – heute geschafft!`:'Spiel heute die Tagesliste, um deine Serie zu halten.';
+ if(bump){f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump')}}
+
+const ICON={ball:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 7l3.8 2.8-1.5 4.4H9.7L8.2 9.8z" fill="#111"/><path d="M12 2v5M15.8 9.8l4.7-1.5M14.3 14.2l2.9 4M9.7 14.2l-2.9 4M8.2 9.8L3.5 8.3" stroke="#111" stroke-width="1.2"/></svg>',
+ goal:'<svg viewBox="0 0 24 24"><path d="M2.5 19V6h19v13" fill="none" stroke="#fff" stroke-width="2"/><path d="M5 8.5h14M5 11.5h14M5 14.5h14M8 6v13M12 6v13M16 6v13" stroke="#ffffff88" stroke-width=".9"/><circle cx="17.5" cy="17" r="3" fill="#fff" stroke="#111" stroke-width=".8"/></svg>',
+ cup:'<svg viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#fff"/><path d="M7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M11 13h2v4h-2zM8 19h8v2H8z" fill="#fff"/></svg>',
+ gold:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f4c400"/><path d="M12 7l3.8 2.8-1.5 4.4H9.7L8.2 9.8z" fill="#7a5800"/><path d="M12 2v5M15.8 9.8l4.7-1.5M14.3 14.2l2.9 4M9.7 14.2l-2.9 4M8.2 9.8L3.5 8.3" stroke="#7a5800" stroke-width="1.2"/></svg>'};
+const CROWN='<svg viewBox="0 0 64 44"><path d="M4 40 8 10l14 14L32 4l10 20 14-14 4 30z" fill="#f4ff5f" stroke="#0b2216" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="30" r="4" fill="#0b2216"/></svg>';
+
+/* ---------- Navigation: Startseite → Ranking → Thema → Liste → Einstellungen ---------- */
+S.hints=S.hints??true;
+const MODES=[{id:'ranking',name:'Ranking',sub:'Errate die Top 5 aus Rekordlisten',ic:'cup',on:true},
+ {id:'quiz',name:'Quiz',sub:'Fragen rund um Spieler und Vereine',ic:'ball',on:true},
+ {id:'club',name:'Kenne deinen Verein',sub:'Wie gut kennst du deine Mannschaft?',ic:'goal',on:true},
+ {id:'team',name:'Wer baut die bessere Mannschaft?',sub:'Beste Elf, Rote & Gelbe Karten, Marktwert, Ablöse oder Schnell-Draft',ic:'shirt',on:true},
+ {id:'duel',name:'Vereinsduell',sub:'Fans gegen Fans',ic:'gold'}];
+const TOPICS=[
+ {id:'cl',name:'Champions League',sub:'Tore, Titel, Finals, Rekordspieler',ic:'ball',acc:'#1f5fd1',ids:['cl','clt','clv','cln','clfin','clc','cls','clco']},
+ {id:'de',name:'Bundesliga & DFB',sub:'Torjäger, Meister, Pokal, Nationalelf',ic:'goal',acc:'#d0202b',ids:['bl','dm','bl63','pok','dfbs','dfbt']},
+ {id:'eu',name:'Europas Ligen',sub:'Premier League, La Liga, Real Madrid',ic:'cup',acc:'#6a1b9a',ids:['plt','llt','rm','enm','pl92','esm']},
+ {id:'wc',name:"WM, EM & Ballon d'Or",sub:'Turniere und Weltfußballer',ic:'gold',acc:'#0f7a5a',ids:['wm','wmf','eml','bdo']},
+ {id:'nt',name:'Nationalteams',sub:'Rekordtorschützen der großen Nationen',ic:'ball',acc:'#37474f',ids:['eng','fra','bra','esp','ned','arg']},
+ {id:'club',name:'Vereine',sub:'Rekorde der Startvereine',ic:'goal',acc:'#1f7a3f',ids:['bayb','bays','rm'],
+  clubs:[{id:'fcb',name:'FC Bayern',sub:'Torjäger und Rekordspieler',ic:'goal',acc:'#dc052d',ids:['bayb','bays']},
+   {id:'rma',name:'Real Madrid',sub:'Torjäger',ic:'ball',acc:'#4b4f9a',ids:['rm']},
+   {id:'bvb',name:'Borussia Dortmund',sub:'In Arbeit',ic:'goal',acc:'#c9a400'},
+   {id:'bar',name:'FC Barcelona',sub:'In Arbeit',ic:'ball',acc:'#a50044'}]}];
+const byId=id=>LISTS.find(l=>l.id===id);
+let nav={v:'home'};
+const crumb=(txt)=>`<div class="crumb"><button class="backb" type="button" data-act="back">← Zurück</button><span>${txt}</span></div>`;
+const tile=(o)=>`<button class="tile${o.big?' big':''}" type="button" ${o.act?`data-act="${o.act}" data-id="${o.id}"`:'disabled'} style="--tacc:${o.acc||'#1f7a3f'}"><span class="ti">${ICON[o.ic]||ICON.ball}</span><span><b>${esc(o.name)}</b><small>${esc(o.sub)}</small></span>${o.act?'':'<span class="soon">Bald</span>'}${o.cnt?`<span class="cnt2">${esc(o.cnt)}</span>`:''}</button>`;
+const setLine=()=>`${S.time?S.time+' Sekunden':'Ohne Zeit'} · ${S.hints?'mit Tipps':'ohne Tipps'}`;
+function render(){
+ stopTimer();document.querySelector('.party')?.remove();
+ $('game').hidden=true;$('quiz').hidden=true;QZ.stopQ();$('start').hidden=false;
+ fireUpd();const v=nav.v;let h='';
+ if(v==='home'){
+  const st=curStreak(),dl=dailyList(),played=S.days[today()];
+  h=`<h1 class="hh">Wie gut kennst du Fußball?</h1>
+  <div class="day"><div class="k">Tagesliste · ${new Date().toLocaleDateString('de-DE')} · für alle gleich</div><div class="t">${esc(dl.tab)}</div>
+  ${played?'':'<p class="dhow">Errate die Top 5. Drei Fehlversuche, Tipps helfen dir.</p>'}
+  <button class="play" type="button" data-act="daily">${played?'Nochmal üben':'▶ Jetzt spielen'}</button>
+  <div class="row2"><div><span class="num">${st?'🔥 ':''}${st}</span><small>${st===1?'Tag':'Tage'} Serie</small></div><div><span class="num">${S.best}</span><small>Beste Serie</small></div><div><small>${played?`Heute: ${played.n}/${played.N} geschafft – nochmal zählt als Übung`:'Heute noch nicht gespielt'}</small><small>${setLine()}</small></div></div>
+  <button class="linkb" type="button" data-act="dailySetup">Zeit und Tipps einstellen</button></div>
+  <div class="sec">Spielmodi</div><div class="tiles">${MODES.map(m=>tile({...m,big:true,act:m.on?'mode':null})).join('')}</div>`;
+ }else if(v==='topics'){
+  h=crumb('Startseite › Ranking')+`<h1>Ranking</h1><p class="setq">Wähle ein Thema. Jede Liste: fünf Namen erraten, drei Fehlversuche.</p>
+  <div class="tiles">${TOPICS.map(t=>tile({...t,sub:t.sub+' · '+t.ids.length+' Listen',big:true,act:'topic'})).join('')}</div>`;
+ }else if(v==='clubs'){
+  const t=TOPICS.find(x=>x.id===nav.topic);
+  h=crumb('Ranking › '+esc(t.name))+`<h1>${esc(t.name)}</h1><p class="setq">Wähle deinen Verein.</p>
+  <div class="tiles">${t.clubs.map(c=>tile({...c,sub:c.ids?c.sub+' · '+c.ids.length+(c.ids.length===1?' Liste':' Listen'):c.sub,big:true,act:c.ids?'club':null})).join('')}</div>`;
+ }else if(v==='lists'){
+  const t=TOPICS.find(x=>x.id===nav.topic),c=nav.club&&t.clubs?t.clubs.find(x=>x.id===nav.club):null;
+  const all=(c||t).ids.map(byId),f=nav.f||'all',both=all.some(isTeam)&&all.some(l=>!isTeam(l));
+  const shown=all.filter(l=>f==='all'||(f==='t')===isTeam(l));
+  const fb=(k,txt)=>`<button class="tab" type="button" data-act="filt" data-f="${k}" aria-pressed="${f===k}">${txt}</button>`;
+  h=crumb('Ranking › '+esc(t.name)+(c?' › '+esc(c.name):''))+`<h1>${esc(c?c.name:t.name)}</h1>
+  ${both?`<div class="chips" role="group" aria-label="Listen filtern">${fb('all','Alle')}${fb('p','Spieler')}${fb('t','Vereine & Länder')}</div>`:''}
+  <div class="tiles">${shown.map(l=>tile({id:l.id,name:l.tab,sub:l.q.split(/(?<=[.!?])\s/)[0],ic:l.ic,acc:l.acc,act:'list'})).join('')}</div>`;
+ }else if(v==='setup'){
+  const l=nav.daily?dailyList():byId(nav.list);
+  const tp=nav.daily?null:TOPICS.find(x=>x.id===nav.topic),cl=tp&&nav.club&&tp.clubs?tp.clubs.find(x=>x.id===nav.club):null;
+  const path=nav.daily?'Startseite › Tagesliste':`Ranking › ${esc(tp.name)}${cl?' › '+esc(cl.name):''} › ${esc(l.tab)}`;
+  h=crumb(path)+`<h1>${esc(l.tab)}</h1><p class="setq">${esc(l.q)}</p>
+  <div class="lbl" id="lblTime">Zeit</div><div class="chips" role="group" aria-labelledby="lblTime">${TIMES.map(t=>`<button class="tab" type="button" data-act="time" data-t="${t}" aria-pressed="${S.time===t}">${t?t+' Sek.':'Ohne Zeit'}</button>`).join('')}</div>
+  <div class="lbl" id="lblHint">Tipps</div><div class="chips" role="group" aria-labelledby="lblHint"><button class="tab" type="button" data-act="hints" data-h="1" aria-pressed="${S.hints}">Tipp nach Fehlversuch</button><button class="tab" type="button" data-act="hints" data-h="0" aria-pressed="${!S.hints}">Keine Tipps</button></div>
+  <button class="play" type="button" data-act="play">Spielen</button>
+  <p class="note">${nav.daily?(S.days[today()]?'Die Tagesliste hast du heute schon gespielt. Diese Runde zählt nur als Übung.':'Zählt für deine Serie. Die Tagesliste wechselt um Mitternacht.'):'Freies Spiel – zählt nicht für die Serie. Deine Einstellungen werden gemerkt.'}</p>`;
+ }
+ if(v[0]==='q')h=QZ.renderQ(v);
+ if(v[0]==='x')h=MX.renderT(v);
+ $('start').innerHTML=h;scrollTo({top:0});
+}
+function go(n){nav=n;render()}
+function play(daily,l){S.pick=daily?'day':l.id;save(S);start(daily?dailyList():l,daily&&!S.days[today()])}
+$('start').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
+ if(a[0]==='Q'){QZ.qAct(a,b);return}
+ if(a[0]==='X'){MX.tAct(a,b);return}
+ if(a==='back'&&nav.v[0]==='x'){MX.tBack();return}
+ if(a==='back'&&nav.v[0]==='q'){QZ.qBack();return}
+ if(a==='back')go(nav.v==='setup'?(nav.daily?{v:'home'}:{v:'lists',topic:nav.topic,club:nav.club,f:nav.f}):nav.v==='lists'?(nav.club?{v:'clubs',topic:nav.topic}:{v:'topics'}):nav.v==='clubs'?{v:'topics'}:{v:'home'});
+ else if(a==='mode')go(b.dataset.id==='quiz'?{v:'qtopics'}:b.dataset.id==='club'?{v:'qk'}:b.dataset.id==='team'?{v:'xhome'}:{v:'topics'});
+ else if(a==='topic'){const t=TOPICS.find(x=>x.id===b.dataset.id);go(t.clubs?{v:'clubs',topic:t.id}:{v:'lists',topic:t.id})}
+ else if(a==='club')go({v:'lists',topic:nav.topic,club:b.dataset.id});
+ else if(a==='filt')go({...nav,f:b.dataset.f});
+ else if(a==='list')go({v:'setup',topic:nav.topic,club:nav.club,f:nav.f,list:b.dataset.id});
+ else if(a==='daily')play(true);
+ else if(a==='dailySetup')go({v:'setup',daily:true});
+ else if(a==='time'){S.time=+b.dataset.t;save(S);render()}
+ else if(a==='hints'){S.hints=b.dataset.h==='1';save(S);render()}
+ else if(a==='play')play(!!nav.daily,nav.daily?null:byId(nav.list));});
+const home=()=>go({v:'home'});
+$('home').addEventListener('click',home);
+$('fire').addEventListener('click',home);
+$('back').addEventListener('click',()=>go(S.pick==='day'?{v:'home'}:(nav.v==='setup'||nav.v==='lists')&&nav.topic?{v:'lists',topic:nav.topic,club:nav.club,f:nav.f}:{v:'topics'}));
+
+/* ---------- Spiel ---------- */
+let L,found,lives,tried,done,hints,ranked,limit,deadline,tmr,left,useHints,RCH=null;
+function stopTimer(){clearInterval(tmr);tmr=null}
+function tickT(){left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+ $('timer').textContent=`${Math.floor(left/60)}:${pad(left%60)}`;$('timer').classList.toggle('low',left<=10&&!done);
+ if(left<=0&&!done){$('msg').textContent='Zeit abgelaufen!';$('msg').className='msg bad';finish()}}
+function start(l,isRanked,ch){L=l;ranked=isRanked;RCH=ch||null;$('rch')?.remove();$('rep').hidden=true;if(RCH){const b=document.createElement('p');b.className='qch';b.id='rch';b.textContent=`Herausforderung: Schlag ${RCH.n}/${RCH.N}!`;$('board').before(b)}useHints=S.hints;found=new Set();hints=new Set();lives=MAXL;tried=[];done=false;limit=S.time;
+ $('start').hidden=true;$('game').hidden=false;document.querySelector('.party')?.remove();
+ document.documentElement.style.setProperty('--acc',L.acc);
+ $('badge').innerHTML=ICON[L.ic]+esc((S.pick==='day'?'Tagesliste · ':'')+L.tab);
+ $('q').textContent=L.q;$('src').textContent=L.src;$('end').classList.remove('on','win');$('board').classList.remove('win');
+ $('msg').textContent='';$('msg').className='msg';$('guess').disabled=false;$('give').disabled=false;$('guess').value='';
+ stopTimer();$('timer').hidden=!limit;if(limit){deadline=Date.now()+limit*1000;tickT();tmr=setInterval(tickT,250)}
+ draw();scrollTo({top:0});setTimeout(()=>$('guess').focus({preventScroll:true}),50);}
+function draw(pop){
+ $('board').innerHTML=L.p.map((pl,i)=>{const ok=found.has(i),show=ok||done,hn=!show&&hints.has(i);const cls=ok?'ok':done?'miss':'';
+  return `<div class="row ${cls} ${pop===i?'pop':''}"><span class="rk">${rank(pl,i)}</span><span class="nm ${show?'':hn?'hint':'hid'}">${show?esc(pl[0]):hn?esc(pl[3]):'• • • • •'}</span><span class="val">${pl[1]} ${esc(L.unit)}</span></div>`}).join('');
+ $('lives').innerHTML='Fehlversuche '+[...Array(MAXL)].map((_,i)=>`<span class="dot ${i<MAXL-lives?'used':''}"></span>`).join('');
+ $('tried').textContent=tried.length?'Falsch geraten: '+tried.join(', '):'';
+}
+/* Tipp für den nächsten noch fehlenden Platz ohne Tipp */
+function giveHint(){const i=L.p.findIndex((_,k)=>!found.has(k)&&!hints.has(k));if(i>=0)hints.add(i);return i}
+function finish(){if(done)return;done=true;stopTimer();$('timer').classList.remove('low');$('guess').disabled=true;$('give').disabled=true;draw();
+ const n=found.size,N=L.p.length,all=n===N;
+ if(ranked){const t=today();if(!S.days[t]){S.streak=(S.last===yesterday()||S.last===t)?S.streak+1:1;S.last=t;S.best=Math.max(S.best,S.streak);S.days[t]={n,N,id:L.id};save(S);fireUpd(true)}}
+ $('endT').textContent=all?'Perfekt – Thron gesichert!':n>=3?`${n} von ${N} – stark!`:`${n} von ${N}`;
+ let s=all?'Du kennst die Liste komplett.':'Die fehlenden Namen sind jetzt auf der Tafel aufgedeckt.';
+ if(limit&&all)s+=` Noch ${left} Sekunden übrig.`;
+ if(ranked)s+=` Serie: 🔥 ${S.streak} ${S.streak===1?'Tag':'Tage'}.`;else if(S.pick==='day')s+=' Übungsrunde, zählt nicht für die Serie.';
+ if(RCH)s+=n>RCH.n?` Herausforderung gewonnen: ${n} gegen ${RCH.n}!`:n===RCH.n?` Herausforderung: unentschieden, ${n} zu ${n}.`:` Herausforderung verloren: ${n} gegen ${RCH.n}.`;
+ $('rch')?.remove();$('endS').textContent=s;
+ $('end').classList.add('on');$('end').classList.toggle('win',all);$('rep').hidden=false;if(all)party();}
+$('form').addEventListener('submit',e=>{e.preventDefault();if(done)return;const g=$('guess').value;if(!norm(g))return;
+ const r=best(g);const i=r.i;$('guess').value='';
+ if(r.amb){$('msg').textContent='Nicht eindeutig – bitte genauer schreiben.';$('msg').className='msg';return}
+ if(i>=0&&found.has(i)){$('msg').textContent='Den hast du schon.';$('msg').className='msg';return}
+ if(i>=0){found.add(i);hints.delete(i);$('msg').textContent=`Richtig: ${L.p[i][0]} auf Platz ${rank(L.p[i],i)}.`;$('msg').className='msg';draw(i);if(found.size===L.p.length){stopTimer();setTimeout(finish,450)}return}
+ lives--;tried.push(g.trim());
+ if(lives>0&&useHints){const h=giveHint();$('msg').textContent=h>=0?`Nicht auf der Liste. Tipp für Platz ${rank(L.p[h],h)} ist aufgedeckt.`:'Nicht auf der Liste.'}else $('msg').textContent='Nicht auf der Liste.';
+ $('msg').className='msg bad';draw();if(lives<=0)finish();});
+$('give').addEventListener('click',finish);
+$('again').addEventListener('click',()=>start(L,false));
+$('rep').addEventListener('click',()=>report({kind:'Ranking-Liste',id:L.id,title:L.tab,text:L.q+'\n'+L.p.map((pl,i)=>`${rank(pl,i)}. ${pl[0]} – ${pl[1]} ${L.unit}`).join('\n'),src:L.src}));
+
+/* ---------- Teilen ---------- */
+const modeLine=()=>[S.pick==='day'?`Tagesliste ${new Date().toLocaleDateString('de-DE')}`:'Freies Spiel',limit?`${limit} s`+(found.size===L.p.length?` · ${left} s übrig`:''):'',useHints?'':'ohne Tipps',(ranked||S.pick==='day'&&S.days[today()])&&curStreak()?`🔥 ${curStreak()} ${curStreak()===1?'Tag':'Tage'} Serie`:''].filter(Boolean).join(' · ');
+/* Herausforderung ohne Server: Link mit Liste, Ergebnis und Datum (nur bei der Tagesliste) */
+const SITE='https://fanthron.de/';
+const isDaily=()=>S.pick==='day'&&dailyList().id===L.id;
+const rLink=()=>SITE+'#top5='+encodeURIComponent([L.id,found.size,L.p.length,isDaily()?today():''].join('~'));
+const beatLine=()=>`Schlag meine ${found.size}/${L.p.length}: ${rLink()}`;
+$('rduel').addEventListener('click',async()=>{const b=$('rduel'),t=`Ich habe ${found.size}/${L.p.length} bei „${L.tab}“ auf Fanthron${isDaily()?' (Tagesliste '+new Date().toLocaleDateString('de-DE')+')':''}. ${beatLine()}`;
+ try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(t);b.textContent='Link kopiert!'}catch{b.textContent='Kopieren nicht möglich'}setTimeout(()=>b.textContent='Freund herausfordern',1800)});
+function checkTop5(h){h=h??location.hash;
+ if(h==='#heute'){try{history.replaceState(null,'',location.pathname+location.search)}catch{}play(true);return true}
+ const m=/^#top5=(.+)$/.exec(h||'');if(!m)return false;let p;try{p=decodeURIComponent(m[1]).split('~')}catch{return false}
+ const l=byId(p[0]);if(!l)return false;try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ const N=l.p.length,ch={n:Math.max(0,Math.min(N,+p[1]||0)),N};
+ const daily=p[3]===today()&&dailyList().id===l.id;S.pick=daily?'day':l.id;save(S);start(l,daily&&!S.days[today()],ch);return true}
+$('copy').addEventListener('click',async()=>{const grid=L.p.map((_,i)=>found.has(i)?'🟩':'⬛').join('');
+ const t=`Fanthron · ${L.tab}\n${grid} ${found.size}/${L.p.length}\n${modeLine()}\n${beatLine()}`;
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Kopiert!'}catch{$('copy').textContent='Kopieren nicht möglich'}setTimeout(()=>$('copy').textContent='Text kopieren',1800)});
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+/* Ergebnisbild 1080×1920 (9:16) – ohne Namen, damit nichts gespoilert wird */
+async function makeImage(){
+ try{await document.fonts.load('900 80px Archivo');await document.fonts.load('600 40px Inter')}catch{}
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const N=L.p.length,n=found.size,all=n===N;
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d2a19');g.addColorStop(1,'#04110a');c.fillStyle=g;c.fillRect(0,0,W,H);
+ g=c.createRadialGradient(W/2,-200,50,W/2,-200,1300);g.addColorStop(0,'rgba(255,251,224,.35)');g.addColorStop(1,'rgba(255,251,224,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle=L.acc;c.fillRect(0,0,W,18);
+ c.textAlign='center';c.textBaseline='alphabetic';
+ c.font='900 64px Archivo, Impact, sans-serif';const a='FAN',b='THRON',wa=c.measureText(a).width,wb=c.measureText(b).width;
+ c.textAlign='left';c.fillStyle='#fff';c.fillText(a,W/2-(wa+wb)/2,150);c.fillStyle='#f4ff5f';c.fillText(b,W/2-(wa+wb)/2+wa,150);
+ c.textAlign='center';c.fillStyle='rgba(255,255,255,.75)';c.font='600 40px Inter, sans-serif';c.fillText('Top 5 erraten',W/2,215);
+ let bs=54;do{c.font=`800 ${bs}px Archivo, sans-serif`;bs-=2}while(c.measureText(L.tab).width>820&&bs>28);const lw=c.measureText(L.tab).width+80;rr(c,W/2-lw/2,270,lw,90,45);c.fillStyle=L.acc;c.fill();c.fillStyle='#fff';c.fillText(L.tab,W/2,333);
+ c.fillStyle='#f4ff5f';c.font='900 260px Archivo, Impact, sans-serif';c.fillText(`${n}/${N}`,W/2,640);
+ c.fillStyle='#fff';c.font='900 64px Archivo, Impact, sans-serif';c.fillText(all?'THRON GESICHERT!':n>=3?'STARK!':'NÄCHSTES MAL!',W/2,740);
+ const top=820,rh=Math.min(120,(1500-top)/N-18);
+ L.p.forEach((pl,i)=>{const y=top+i*(rh+18),ok=found.has(i);rr(c,120,y,W-240,rh,24);c.fillStyle=ok?'#1f7a3f':'rgba(255,255,255,.07)';c.fill();
+  c.textAlign='left';c.fillStyle=ok?'#fff':'rgba(255,255,255,.4)';c.font='900 60px Archivo, sans-serif';c.fillText(String(rank(pl,i)),165,y+rh/2+21);
+  c.font='600 44px Inter, sans-serif';c.fillText(ok?'Gefunden':'Verpasst',270,y+rh/2+16);
+  c.textAlign='right';c.fillStyle='#f4ff5f';c.font='800 48px Archivo, sans-serif';c.fillText(`${pl[1]} ${L.unit}`,W-165,y+rh/2+17)});
+ c.textAlign='center';c.fillStyle='rgba(255,255,255,.8)';c.font='600 40px Inter, sans-serif';c.fillText(modeLine(),W/2,1640);
+ const ft=`Schlag meine ${n}/${N}! fanthron.de`;let fs=50;do{c.font=`900 ${fs}px Archivo, sans-serif`;fs-=2}while(c.measureText(ft).width>820&&fs>24);const pw=c.measureText(ft).width+100;c.fillStyle='#f4c400';rr(c,W/2-pw/2,1710,pw,110,55);c.fill();c.fillStyle='#111';c.fillText(ft,W/2,1782);
+ return cv;}
+$('img').addEventListener('click',async()=>{const cv=await makeImage();
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=blob&&new File([blob],`fanthron-${L.id}.png`,{type:'image/png'});
+ try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:beatLine()});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const url=cv.toDataURL('image/png');const d=document.createElement('div');d.className='sheet';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Ergebnisbild');
+ d.innerHTML=`<div class="box"><img alt="Ergebnisbild: ${found.size} von ${L.p.length}, ${esc(L.tab)}" src="${url}"><p>Lange drücken bzw. Rechtsklick, um das Bild zu speichern – dann in TikTok oder Instagram hochladen.</p><div class="acts"><button class="btn ghost" type="button" data-x>Schließen</button></div></div>`;
+ d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.remove()});
+ document.addEventListener('keydown',function k(e){if(e.key==='Escape'){d.remove();document.removeEventListener('keydown',k)}});
+ document.body.appendChild(d);d.querySelector('[data-x]').focus();});
+
+/* ---------- Fehler melden ----------
+   Noch ohne Server: E-Mail (vorausgefüllt) oder Text kopieren. Später nur sendReport() auf ein Formular umstellen. */
+const REPORT_MAIL='fanthron.official@gmail.com'; /* Fanthron-Kontaktadresse (Abu, 15.12.2026) */
+function reportBody(o,msg){return `Was ist falsch?\n${msg||'(bitte ergänzen)'}\n\n---\nBereich: ${o.kind}\nID: ${o.id}\nTitel: ${o.title}\n${o.text?'Inhalt:\n'+o.text+'\n':''}${o.src?'Quelle: '+o.src+'\n':''}Gemeldet am: ${new Date().toLocaleString('de-DE')}`}
+function sendReport(o,msg){return 'mailto:'+REPORT_MAIL+'?subject='+encodeURIComponent(`Fanthron Fehler: ${o.kind} ${o.id}`)+'&body='+encodeURIComponent(reportBody(o,msg))}
+function report(o){document.querySelector('.sheet')?.remove();
+ const d=document.createElement('div');d.className='sheet';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','repT');
+ d.innerHTML=`<div class="box"><h2 id="repT">Fehler melden</h2><p class="rq">${esc(o.kind)}: <b>${esc(o.title)}</b></p>
+ <label class="rq" for="repM" style="display:block;font-weight:700">Was stimmt nicht? Am besten mit Quelle.</label>
+ <textarea id="repM" maxlength="1000" placeholder="z. B. „Platz 3 hat inzwischen 92 Tore, laut UEFA.com …“"></textarea>
+ <div class="acts"><a class="btn" id="repSend" href="#" target="_blank" rel="noopener">Per E-Mail senden</a><button class="btn ghost" type="button" id="repCopy">Text kopieren</button><button class="btn ghost" type="button" data-x>Abbrechen</button></div>
+ <p style="margin:12px 0 0">Danke! Jede Meldung wird mit Quelle geprüft und die Liste dann korrigiert.</p></div>`;
+ const close=()=>{d.remove();document.removeEventListener('keydown',k)};function k(e){if(e.key==='Escape')close()}
+ const m=d.querySelector('#repM'),a=d.querySelector('#repSend'),upd=()=>a.href=sendReport(o,m.value.trim());m.addEventListener('input',upd);upd();
+ a.addEventListener('click',()=>setTimeout(close,300));
+ d.querySelector('#repCopy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(`An: ${REPORT_MAIL}\n`+reportBody(o,m.value.trim()));b.textContent='Kopiert!'}catch{b.textContent='Kopieren nicht möglich'}setTimeout(()=>b.textContent='Text kopieren',1800)});
+ d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))close()});document.addEventListener('keydown',k);
+ document.body.appendChild(d);m.focus()}
+
+/* ---------- Jubel ---------- */
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function party(sub){
+ $('board').classList.add('win');
+ document.querySelectorAll('#board .row').forEach((r,i)=>{r.style.setProperty('--i',i);r.classList.add('glow')});
+ if(navigator.vibrate)try{navigator.vibrate([60,40,60,40,140])}catch{}
+ if(reduced())return;
+ const d=document.createElement('div');d.className='party';d.setAttribute('aria-hidden','true');
+ const C=['#f4ff5f','#f4ff5f','#ffffff','#ffffff','#f4c400','#fffbe0'];
+ const small=innerWidth<600,N=small?70:120,B=small?36:56;const R=(a,b)=>a+Math.random()*(b-a);
+ let h='<div class="flash"></div><div class="beam l"></div><div class="beam r"></div>';
+ for(let k=0;k<N;k++)h+=`<i class="bit" style="--x:${R(0,100)}vw;--w:${R(6,11)}px;--h:${R(10,18)}px;--c:${C[k%C.length]};--d:${R(2.2,3.6)}s;--dl:${R(.15,1.2)}s;--dx:${R(-18,18)}vw;--rot:${R(-720,720)}deg"></i>`;
+ for(let k=0;k<B;k++){const a=R(0,Math.PI*2),r=R(22,48);h+=`<i class="burst" style="--w:${R(6,10)}px;--h:${R(8,14)}px;--c:${C[k%C.length]};--d:${R(1,1.6)}s;--dl:${R(0,.12)}s;--bx:${Math.cos(a)*r}vmin;--by:${Math.sin(a)*r}vmin;--rot:${R(-540,540)}deg"></i>`}
+ h+=`<div class="crown">${CROWN}<b>Thron<br>gesichert!</b><span>${sub?esc(sub):`${L.p.length} von ${L.p.length} · ${esc(L.tab)}`}</span></div>`;
+ d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),4800);}
+
+/* Quiz-Modus aus quiz.js */
+const QZ=window.FanthronQuiz?FanthronQuiz({S,save,esc,go,crumb,tile,ICON,pad,rr,party,$,render,report,nav:()=>nav}):{renderQ:()=>'<p class="setq">Quiz konnte nicht geladen werden.</p>',qAct(){},qBack(){go({v:'home'})},stopQ(){}};
+/* Modus „Wer baut die bessere Mannschaft?“ aus team.js */
+const MX=window.FanthronTeam?FanthronTeam({S,save,esc,go,crumb,ICON,rr,party,$,report,nav:()=>nav}):{renderT:()=>'<p class="setq">Modus konnte nicht geladen werden.</p>',tAct(){},tBack(){go({v:'home'})}};
+render();(QZ.checkHash&&QZ.checkHash())||checkTop5();
+}
+</script>
+<style>
+/* Anonyme Statistik (nur mit Einwilligung) */
+.sbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:25;width:min(calc(100% - 24px),696px);padding:14px 16px;border-radius:16px;background:var(--panel);color:#e9f2ea;box-shadow:0 14px 40px -10px #000c;animation:sup .35s ease}
+@keyframes sup{from{opacity:0;transform:translate(-50%,16px)}}
+.sbar p{margin:0 0 10px;font-size:14px;line-height:1.45}.sbar p b{color:var(--lite)}
+.sbar .acts{display:flex;gap:8px;flex-wrap:wrap}
+.sbar .btn{flex:1;min-width:130px;background:transparent;border:2px solid #ffffff66;color:#fff}
+.sbar .btn:hover{border-color:#fff}.sbar .btn:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+.sline{max-width:720px;margin:0 auto;padding:0 16px 32px;font-size:13px;color:var(--soft)}
+.sline button{background:none;border:0;padding:8px 2px;min-height:40px;color:var(--soft);font:inherit;text-decoration:underline;cursor:pointer}
+.sline button:hover{color:var(--ink)}.sline button:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+.sline .st{display:inline-block;padding:1px 8px;border-radius:999px;font-weight:800;font-size:12px;background:var(--line);color:var(--ink)}.sline .st.on{background:#1f7a3f;color:#fff}
+.sbar ul{margin:0 0 10px;padding:0;list-style:none;font-size:13px;line-height:1.5;display:grid;gap:2px}
+.sbar .more{background:none;border:0;padding:4px 0;min-height:32px;color:#ffffffc0;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;margin:0 0 8px}
+/* Statistik-Knopf in der Kopfzeile */
+.sbtn{position:relative;display:inline-flex;align-items:center;gap:6px;height:44px;min-width:44px;padding:0 10px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sbtn:hover{border-color:var(--ink)}.sbtn:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+.sbtn svg{width:20px;height:20px;flex:none}
+.sbtn i{position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#9aa79c;border:2px solid var(--bg)}
+.sbtn.on i{background:#22a559}
+.sbtn .tx{display:none}
+@media(min-width:421px){.sbtn .tx{display:inline}.sbtn i{position:static;border:0}}
+@media(max-width:360px){.sbtn{height:40px;min-width:38px;padding:0 7px}.top{gap:6px}#fire{padding:4px 8px;gap:2px}}
+.sinfo h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sinfo .big{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--ink)}.sinfo .big.on{background:#1f7a3f;color:#fff}
+.sinfo h3{font-size:15px;margin:14px 0 4px;text-align:left}
+.sinfo ul{text-align:left;margin:0;padding-left:20px;font-size:14px;line-height:1.5;color:var(--ink)}
+.sinfo p{text-align:left}
+</style>
+<script>
+/* Anonyme Statistik – nur nach Einwilligung.
+   Ohne Zustimmung wird nichts gezählt und nichts gesendet. Mit Zustimmung: Zufallsnummer (keine Namen, keine Cookies),
+   Ereignisse „Besuch“, „Spiel beendet“ (Ranking, Quiz, Kenne deinen Verein, Mannschaft bauen mit Variante: Beste Mannschaft, Rote Karten, Gelbe Karten, Marktwert, Ablöse, Schnell-Draft), „Geteilt“. D1/D7 = Anteil der Nummern, die 1 bzw. 7 Tage nach dem ersten Tag wiederkommen.
+   STATS_URL ist leer, solange der Cloudflare Worker fehlt: Dann wird nur in der Konsole protokolliert, nichts verlässt das Gerät. */
+window.FanthronStats=(()=>{
+ const K='fanthron.stats',STATS_URL=''; /* PLATZHALTER – URL des Cloudflare Workers eintragen */
+ let st;try{st=JSON.parse(localStorage.getItem(K))||{}}catch{st={}}
+ const put=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
+ const day=()=>{const x=new Date(),p=n=>String(n).padStart(2,'0');return `${x.getFullYear()}-${p(x.getMonth()+1)}-${p(x.getDate())}`};
+ const on=()=>st.c==='yes'&&!!st.id;
+ const rid=()=>{try{if(crypto.randomUUID)return crypto.randomUUID();const a=new Uint8Array(16);crypto.getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('')}catch{return Math.random().toString(36).slice(2)+Date.now().toString(36)}};
+ function send(e,p){if(!on())return;const b={id:st.id,first:st.first,day:day(),e,...(p||{})};
+  if(!STATS_URL){console.debug('[Fanthron-Statistik, Testmodus – nichts gesendet]',b);return}
+  try{navigator.sendBeacon(STATS_URL,new Blob([JSON.stringify(b)],{type:'text/plain'}))}catch{}}
+ function visit(){if(on()&&st.lv!==day()){st.lv=day();put();send('visit')}}
+ function set(yes){st=yes?{c:'yes',id:rid(),first:day()}:{c:'no'};put();bar(false);line();head();if(document.querySelector('.sinfo'))info();if(yes){send('consent');visit()}}
+ /* Hinweis: erst nach dem ersten beendeten Spiel, höchstens einmal pro Tag, bis Ja oder Nein gewählt wurde */
+ function bar(show){document.querySelector('.sbar')?.remove();document.body.style.paddingBottom='';if(!show)return;
+  const d=document.createElement('div');d.className='sbar';d.setAttribute('role','region');d.setAttribute('aria-label','Anonyme Statistik');
+  d.innerHTML='<p><b>Darf Fanthron anonym mitzählen?</b> Damit wir sehen, ob Spieler wiederkommen und welche Listen ankommen.</p><ul><li>✓ Gezählt: Besuchstag, beendete Spiele, Teilen</li><li>✗ Nie: Name, E-Mail, Cookies, Werbung</li><li>↺ Jederzeit oben über 📊 abschaltbar</li></ul><button class="more" type="button" data-i="1">Genau erklärt</button><div class="acts"><button class="btn" type="button" data-s="1">Ja, gern</button><button class="btn" type="button" data-s="0">Nein danke</button></div>';
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)set(b.dataset.s==='1');if(e.target.closest('[data-i]'))info()});
+  document.body.appendChild(d);document.body.style.paddingBottom=(d.offsetHeight+24)+'px'}/* Platz schaffen, damit der Hinweis nichts verdeckt */
+ function ask(){if(st.c||st.asked===day())return;st.asked=day();put();
+  const show=()=>document.querySelector('.sheet')?setTimeout(show,1500):bar(true);setTimeout(show,1500)}/* nicht über einem offenen Dialog */
+ /* Schalter unten auf jeder Seite (Widerruf jederzeit) */
+ function line(){let l=document.querySelector('.sline');if(!l){l=document.createElement('p');l.className='sline';document.querySelector('.wrap')?.after(l)}
+  l.innerHTML=`📊 Anonyme Statistik: <span class="st${on()?' on':''}">${on()?'AN':'AUS'}</span> ${on()?'– zählt anonym mit, ohne Namen.':'– es wird nichts gezählt.'} <button type="button">Was heißt das?</button>`;
+  l.querySelector('button').onclick=()=>info()}
+ /* Knopf oben in der Kopfzeile: zeigt an/aus, öffnet die Erklärung */
+ const ICS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+ function head(){let b=document.getElementById('sbtn');if(!b){const r=document.querySelector('.topr');if(!r)return;b=document.createElement('button');b.id='sbtn';b.type='button';b.className='sbtn';b.onclick=()=>info();r.insertBefore(b,document.getElementById('fire')||r.firstChild)}
+  b.classList.toggle('on',on());b.innerHTML=ICS+`<span class="tx">Statistik ${on()?'an':'aus'}</span><i></i>`;
+  b.setAttribute('aria-label',`Anonyme Statistik: ${on()?'an':'aus'}. Erklärung und Schalter öffnen`);b.title=`Anonyme Statistik: ${on()?'an':'aus'}`}
+ /* Erklärung mit Schalter */
+ function info(){document.querySelector('.sheet')?.remove();const d=document.createElement('div');d.className='sheet sinfo';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','sinfoT');
+  d.innerHTML=`<div class="box"><h2 id="sinfoT">Anonyme Statistik <span class="big${on()?' on':''}">${on()?'AN':'AUS'}</span></h2>
+  <p>${on()?'Danke! Fanthron zählt anonym mit. Du kannst das hier jederzeit ausschalten.':'Gerade wird nichts gezählt. Fanthron funktioniert ohne Statistik genauso.'}</p>
+  <h3>Was gezählt wird (nur wenn an)</h3><ul><li>eine Zufallsnummer, z. B. „0910f6fb-…“</li><li>an welchem Tag du spielst</li><li>beendete Spiele: Modus, Liste oder Thema, Ergebnis</li><li>ob du ein Ergebnis teilst</li></ul>
+  <h3>Was nie gezählt wird</h3><ul><li>Name, E-Mail, Konto</li><li>Cookies, Werbung, Tracking auf anderen Seiten</li></ul>
+  <h3>Wozu?</h3><p style="margin:0 0 12px;color:var(--ink);font-size:14px">Damit wir sehen, ob Spieler am nächsten Tag oder nach einer Woche wiederkommen und welche Listen und Modi ankommen.</p>
+  <div class="acts"><button class="btn" type="button" data-t="1">${on()?'Ausschalten und Nummer löschen':'Einschalten'}</button><button class="btn ghost" type="button" data-x="1">Schließen</button></div></div>`;
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]')){d.remove();return}if(e.target.closest('[data-t]'))set(!on())});
+  d.addEventListener('keydown',e=>{if(e.key==='Escape')d.remove()});
+  document.body.appendChild(d);d.querySelector('[data-t]').focus()}
+ /* Spielende erkennen, ohne den Spielcode zu ändern */
+ const txt=id=>(document.getElementById(id)?.textContent||'').trim();
+ function watch(id,info){const el=document.getElementById(id);if(!el)return;let was=el.classList.contains('on');
+  new MutationObserver(()=>{const now=el.classList.contains('on');if(now&&!was){send('game_end',info());ask()}was=now}).observe(el,{attributes:true,attributeFilter:['class']})}
+ watch('end',()=>{const b=txt('badge');return{mode:'ranking',list:b.replace(/^Tagesliste · /,''),daily:b.startsWith('Tagesliste'),n:document.querySelectorAll('#board .row.ok').length,of:document.querySelectorAll('#board .row').length}});
+ watch('qend',()=>({mode:'quiz',topic:txt('qbadge'),n:document.querySelectorAll('#qprog .qd.ok').length,of:document.querySelectorAll('#qprog .qd').length}));
+ document.addEventListener('click',e=>{const b=e.target.closest('#img,#copy,#rduel,#qimg,#qcopy,[data-act=Ximg],[data-act=Xcopy]');if(b)send('share',{via:b.id||b.dataset.act})},true);
+ line();head();visit();
+ return{track:send,isOn:on,set,ask,info};
+})();
+</script>
+<script>/* Offline-Speicher nur auf der echten Seite (fanthron.de), nicht im Prototyp */
+if('serviceWorker' in navigator&&/(^|\.)fanthron\.(de|com)$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
+<footer class="legalfoot"><p>Fanthron ist ein unabhängiges Fan-Projekt und steht in keiner Verbindung zu Vereinen, Ligen, Verbänden oder Spielern. Namen werden nur als Text genannt; alle Marken gehören ihren Inhabern.</p><nav aria-label="Rechtliches"><a href="mailto:fanthron.official@gmail.com?subject=Fanthron%20Fehler">Fehler melden</a></nav></footer>
+</body>
+</html>

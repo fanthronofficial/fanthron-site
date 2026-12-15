@@ -1,0 +1,22 @@
+{
+  "name": "Fanthron – Wie gut kennst du Fußball?",
+  "short_name": "Fanthron",
+  "description": "Errate die Top 5 der Rekordlisten, spiel das Quiz oder bau die bessere Mannschaft. Jeden Tag eine neue Liste.",
+  "lang": "de",
+  "id": "/",
+  "start_url": "/?quelle=startbildschirm",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07150d",
+  "theme_color": "#07150d",
+  "categories": ["games", "sports", "entertainment"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Tagesliste spielen", "short_name": "Tagesliste", "url": "/#heute", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

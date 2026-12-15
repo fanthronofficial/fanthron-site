@@ -1,0 +1,10 @@
+# Cloudflare Pages Einstellungen (gilt für das Pages-Projekt "fanthron")
+name = "fanthron"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+# Anonyme Opt-in-Statistik (functions/api/stats.js)
+[[d1_databases]]
+binding = "STATS_DB"
+database_name = "fanthron-stats"
+database_id = "13109fc1-ffea-46bb-a28c-8f312727836f"
