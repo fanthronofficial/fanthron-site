@@ -783,7 +783,7 @@ render();(QZ.checkHash&&QZ.checkHash())||checkTop5();
    Ereignisse „Besuch“, „Spiel beendet“ (Ranking, Quiz, Kenne deinen Verein, Mannschaft bauen mit Variante: Beste Mannschaft, Rote Karten, Gelbe Karten, Marktwert, Ablöse, Schnell-Draft), „Geteilt“. D1/D7 = Anteil der Nummern, die 1 bzw. 7 Tage nach dem ersten Tag wiederkommen.
    STATS_URL ist leer, solange der Cloudflare Worker fehlt: Dann wird nur in der Konsole protokolliert, nichts verlässt das Gerät. */
 window.FanthronStats=(()=>{
- const K='fanthron.stats',STATS_URL=''; /* PLATZHALTER – URL des Cloudflare Workers eintragen */
+ const K='fanthron.stats',STATS_URL='/api/stats'; /* PLATZHALTER – URL des Cloudflare Workers eintragen */
  let st;try{st=JSON.parse(localStorage.getItem(K))||{}}catch{st={}}
  const put=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
  const day=()=>{const x=new Date(),p=n=>String(n).padStart(2,'0');return `${x.getFullYear()}-${p(x.getMonth()+1)}-${p(x.getDate())}`};
@@ -835,6 +835,6 @@ window.FanthronStats=(()=>{
 </script>
 <script>/* Offline-Speicher nur auf der echten Seite (fanthron.de), nicht im Prototyp */
 if('serviceWorker' in navigator&&/(^|\.)fanthron\.(de|com)$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
-<footer class="legalfoot"><p>Fanthron ist ein unabhängiges Fan-Projekt und steht in keiner Verbindung zu Vereinen, Ligen, Verbänden oder Spielern. Namen werden nur als Text genannt; alle Marken gehören ihren Inhabern.</p><nav aria-label="Rechtliches"><a href="mailto:fanthron.official@gmail.com?subject=Fanthron%20Fehler">Fehler melden</a></nav></footer>
+<footer class="legalfoot"><p>Fanthron ist ein unabhängiges Fan-Projekt und steht in keiner Verbindung zu Vereinen, Ligen, Verbänden oder Spielern. Namen werden nur als Text genannt; alle Marken gehören ihren Inhabern.</p><nav aria-label="Rechtliches"><a href="/impressum">Impressum</a> <a href="/datenschutz">Datenschutz</a> <a href="mailto:fanthron.official@gmail.com?subject=Fanthron%20Fehler">Fehler melden</a></nav></footer>
 </body>
 </html>

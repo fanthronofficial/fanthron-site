@@ -176,29 +176,29 @@ const fmt=x=>x.toFixed(1).replace('.',',');
 
 /* ---------- Varianten: Rote Karten, Marktwert ----------
    Name|Position|Wert|Land|Ruf für den Computer (optional)
-   Rote Karten = Platzverweise in der ganzen Profikarriere (Rot und Gelb-Rot, alle Pflichtspiele, Verein und Nationalteam).
-   Quellen je Spieler stehen in der Prüfliste „Fanthron – Prüfliste neue Mannschafts-Modi“. */
+   Rote Karten = Platzverweise in der ganzen Profikarriere (Rot und Gelb-Rot, alle Pflichtspiele für Profi-Vereine und A-Nationalteam,
+   ohne zweite Mannschaften und Jugendteams). Ausgezählt Spiel für Spiel nach Transfermarkt-Spieldaten, Stand 15.12.2026,
+   gegengeprüft mit Presse-Listen. Details in der Prüfliste „Fanthron – Prüfliste neue Mannschafts-Modi“. */
 const REDRAW=`
-Gerardo Bedoya|MF|46|Kolumbien|2
 Sergio Ramos|AB|30|Spanien|8
-Felipe Melo|MF|26|Brasilien|5
+Felipe Melo|MF|28|Brasilien|5
 Edgar Davids|MF|25|Niederlande|5
-Paolo Montero|AB|23|Uruguay|4
-Rafael Márquez|AB|22|Mexiko|3
-Diego Simeone|MF|19|Argentinien|4
-Gary Medel|MF|18|Chile|4
+Paolo Montero|AB|25|Uruguay|4
+Gary Medel|MF|24|Chile|4
+Rafael Márquez|AB|23|Mexiko|3
+Pepe|AB|19|Portugal|7
 Francesco Totti|ST|16|Italien|2
 Philippe Mexès|AB|16|Frankreich|3
 Thiago Motta|MF|16|Italien|3
-Zlatan Ibrahimović|ST|15|Schweden|4
+Zlatan Ibrahimović|ST|16|Schweden|4
+Arturo Vidal|MF|15|Chile|5
+Dani Alves|AB|15|Brasilien|3
 Zinédine Zidane|MF|14|Frankreich|2
 Ricardo Quaresma|ST|14|Portugal|3
-Jermaine Jones|MF|14|USA|3
 Sulley Muntari|MF|14|Ghana|3
-Roy Keane|MF|13|Irland|5
-Pepe|AB|12|Portugal|7
-Javier Mascherano|MF|12|Argentinien|4
-Dani Alves|AB|12|Brasilien|3
+Javier Mascherano|MF|14|Argentinien|4
+Roy Keane|MF|12|Irland|5
+Jermaine Jones|MF|12|USA|3
 Jens Lehmann|TW|7|Deutschland|3
 Lionel Messi|ST|3|Argentinien|2`;
 /* Marktwert heute: eigene Fanthron-Einschätzung in Spielgeld (1 Mio. € = 1 €), auf 5 € gerundet.
@@ -287,23 +287,29 @@ Lionel Messi|ST|0|Argentinien
 Thomas Müller|ST|0|Deutschland
 Lamine Yamal|ST|0|Spanien`;
 const statPool=(raw,prf)=>raw.trim().split('\n').map(l=>{const [n,p,v,c,pr]=l.split('|');const q=POOL.find(x=>x.n===n);return{n,p,v:+v,c,s:q?q.s:0,pr:pr?+pr:prf(+v,q)}});
-/* Gelbe Karten = ganze Profikarriere (alle Ligen, Pokale, Europapokal, Nationalteam). Karriere-Summen sind schlecht erfasst:
-   nur Spieler mit veröffentlichter Gesamtzahl. Quellen: InsideSport (27.2.2024), Gegenprobe SportMob (10/2020). */
+/* Gelbe Karten = ganze Profikarriere (alle Pflichtspiele für Profi-Vereine und A-Nationalteam, ohne zweite Mannschaften und Jugendteams).
+   Ausgezählt Spiel für Spiel nach Transfermarkt-Spieldaten, Stand 15.12.2026; Presse-Listen (InsideSport 2024) liegen meist 1–7 daneben. */
 const YELRAW=`
-Sergio Ramos|AB|294|Spanien|8
-Gerardo Torrado|MF|272|Mexiko|2
-Felipe Melo|MF|248|Brasilien|4
-Dani Alves|AB|239|Brasilien|4
-Arturo Vidal|MF|231|Chile|5
-Pepe|AB|218|Portugal|6
-Raúl García|MF|212|Spanien|2
-David Albelda|MF|212|Spanien|2
-Javier Mascherano|MF|208|Argentinien|4
-Emre Belözoğlu|MF|207|Türkei|2
+Sergio Ramos|AB|295|Spanien|8
+Arturo Vidal|MF|282|Chile|5
+Felipe Melo|MF|275|Brasilien|4
+Gerardo Torrado|MF|265|Mexiko|2
+Dani Alves|AB|238|Brasilien|4
+Pepe|AB|219|Portugal|6
+Gary Medel|MF|216|Chile|3
+David Albelda|MF|214|Spanien|2
+Raúl García|MF|210|Spanien|2
+Javier Mascherano|MF|207|Argentinien|4
 Xabi Alonso|MF|202|Spanien|3
-Daniele Conti|MF|190|Italien|1
-Gabi|MF|189|Spanien|2
-Giampiero Pinzi|MF|182|Italien|1`;
+Emre Belözoğlu|MF|200|Türkei|2
+Rafael Márquez|AB|196|Mexiko|3
+Daniele Conti|MF|194|Italien|1
+Giampiero Pinzi|MF|186|Italien|1
+Philippe Mexès|AB|156|Frankreich|3
+Zlatan Ibrahimović|ST|154|Schweden|5
+Francesco Totti|ST|143|Italien|3
+Edgar Davids|MF|137|Niederlande|4
+Lionel Messi|ST|107|Argentinien|5`;
 const YELP=statPool(YELRAW,v=>Math.max(1,Math.min(8,Math.round(v/40))));
 const REDP=statPool(REDRAW,v=>Math.max(1,Math.min(8,Math.round(v/4))));
 /* Der Computer schätzt den Marktwert nach dem Ruf (Stärke): junge Stars unterschätzt er, alte Stars überschätzt er. */
@@ -313,9 +319,9 @@ const FEEP=statPool(FEERAW,(v,q)=>q?q.pr:Math.max(1,Math.min(8,Math.round(v/30))
 const KIND={
  team:{grp:'Stärke',name:'Beste Mannschaft',short:'Beste Mannschaft',ic:'⭐',sub:'Biete um Spieler – am Ende zählt die Stärke'},
  red:{grp:'Karten',name:'Meiste Rote Karten',short:'Rote Karten',ic:'🟥',unit:'Platzverweise',u1:'Platzverweis',sub:'Wer ersteigert die Spieler mit den meisten Platzverweisen?',pool:REDP,
-  src:'Platzverweise in der ganzen Profikarriere (Rot und Gelb-Rot, Verein und Nationalteam). Quellen: Transfermarkt-Auswertungen in Planet Football, Sports Mole, GiveMeSport, Sky Sport Italia u. a. Zahlen können je nach Quelle um 1–2 abweichen.'},
+  src:'Platzverweise in der ganzen Profikarriere (Rot und Gelb-Rot, alle Pflichtspiele für Profi-Vereine und A-Nationalteam, ohne zweite Mannschaften und Jugendteams). Ausgezählt nach Transfermarkt-Spieldaten, Stand 15.12.2026, gegengeprüft mit Planet Football, Sports Mole und GiveMeSport. Andere Listen zählen teils nur Vereinsspiele und weichen dann um 1–2 ab.'},
  yel:{grp:'Karten',name:'Meiste Gelbe Karten',short:'Gelbe Karten',ic:'🟨',unit:'Gelbe Karten',u1:'Gelbe Karte',sub:'Wer ersteigert die Spieler mit den meisten Gelben Karten der Karriere?',pool:YELP,
-  src:'Gelbe Karten in der ganzen Profikarriere (alle Ligen, Pokale, Europapokal, Nationalteam). Quellen: InsideSport (Stand Februar 2024), Gegenprobe SportMob (2020). Karriere-Summen sind schlecht erfasst und können je nach Quelle deutlich abweichen; aktive Spieler haben seitdem mehr.'},
+  src:'Gelbe Karten in der ganzen Profikarriere (alle Pflichtspiele für Profi-Vereine und A-Nationalteam, ohne zweite Mannschaften und Jugendteams). Ausgezählt nach Transfermarkt-Spieldaten, Stand 15.12.2026. Ältere Presse-Listen (z. B. InsideSport 2024) liegen meist wenige Karten daneben.'},
  mw:{grp:'Geld',name:'Marktwert heute',short:'Marktwert',ic:'💰',unit:'€',u1:'€',sub:'Wer ersteigert die Spieler mit dem höchsten Marktwert von heute?',pool:MWP,
   src:'Marktwert heute in Fanthron-Spielgeld (1 Mio. € = 1 €), auf 5 € gerundet. Eigene Einschätzung, grob angelehnt an mehrere öffentliche Schätzungen (Stand Dezember 2026) – keine offiziellen Marktwerte.'},
  fee:{grp:'Geld',name:'Höchste Ablöse',short:'Ablöse',ic:'💸',unit:'€',u1:'€',sub:'Wer ersteigert die Spieler, für die am meisten Ablöse gezahlt wurde?',pool:FEEP,
