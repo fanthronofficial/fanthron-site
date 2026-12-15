@@ -238,7 +238,7 @@ function qStart(ch){
  qRun(t,c,pick,null)}
 function qRun(t,c,pick,ch){
  QR={ch,k:!!NAV().k,id:c?c.id:t.id,topic:t.id,name:c?c.name:t.name,acc:(c||t).acc,ic:(c||t).ic,qs:pick.map(x=>{const o=x.q[3].split('|');return{q:x.q,opts:shuf(o),right:o[0]}}),i:0,res:[],pts:0,max:pick.reduce((a,x)=>a+x.q[1],0),limit:S.qtime};
- $('start').hidden=true;$('game').hidden=true;$('quiz').hidden=false;document.querySelector('.party')?.remove();
+ $('qcrumb').textContent=NAV().k?'Zur Vereinsauswahl':'Zur Themenauswahl'; $('start').hidden=true;$('game').hidden=true;$('quiz').hidden=false;document.querySelector('.party')?.remove();
  document.documentElement.style.setProperty('--acc',QR.acc);
  $('qbadge').innerHTML=ICON[QR.ic]+esc((QR.k?'Kenne deinen Verein · ':'Quiz · ')+QR.name);$('qback').textContent=QR.k?'Anderer Verein':'Anderes Thema';
  if(ch){$('qfb').innerHTML='';const b=document.createElement('p');b.className='qch';b.id='qchb';b.textContent=`Herausforderung: Schlag ${ch.n}/${pick.length} (Ballwissen ${ch.s}) mit denselben Fragen!`;document.getElementById('qchb')?.remove();$('qplay').prepend(b)}else document.getElementById('qchb')?.remove();$('qend').classList.remove('on','win');$('qplay').hidden=false;
@@ -297,6 +297,7 @@ document.addEventListener('keydown',e=>{if($('quiz').hidden||!QR||$('qplay').hid
 $('qagain').addEventListener('click',()=>qStart());
 $('qback').addEventListener('click',()=>go(qHome()));
 $('qquit').addEventListener('click',()=>{stopQ();go(qHome())});
+$('qtopb').addEventListener('click',()=>{stopQ();go(qHome())});
 /* Fehler melden: aktuelle Frage mit richtiger Antwort, Erklärung und Quelle */
 {const b=document.createElement('button');b.className='repb';b.id='qrep';b.type='button';b.textContent='⚑ Fehler in dieser Frage melden';b.hidden=true;$('qquit').after(b);
  b.addEventListener('click',()=>{if(!QR)return;const x=QR.qs[QR.i];report({kind:(QR.k?'Kenne deinen Verein':'Quiz')+' · '+QR.name,id:x.q[0],title:x.q[2],text:`Richtig laut Fanthron: ${x.right}\nAntworten: ${x.q[3].split('|').join(' / ')}\nErklärung: ${x.q[4]}`,src:x.q[5]})})}

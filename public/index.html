@@ -202,6 +202,7 @@ h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:14px 0 8px;font-weight
 .end .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .src{font-size:13px;color:var(--soft);margin-top:20px}
 </style>
+<div class="crumb"><button class="backb" id="gback" type="button">← Zurück</button><span id="gcrumb"></span></div>
 <div class="cat"><span class="badge" id="badge"></span><span class="timer" id="timer" hidden></span></div>
 <p class="q" id="q"></p>
 <div class="board" id="board" aria-live="polite"></div>
@@ -247,6 +248,7 @@ h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:14px 0 8px;font-weight
 .qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 #qend .qg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
 </style>
+<div class="crumb"><button class="backb" id="qtopb" type="button">← Zurück</button><span id="qcrumb">Zur Themenauswahl</span></div>
 <div class="cat"><span class="badge" id="qbadge"></span><span class="timer" id="qtimer" hidden></span></div>
 <div id="qplay">
 <div class="qprog" id="qprog"></div>
@@ -587,7 +589,9 @@ function render(){
  if(v[0]==='x')h=MX.renderT(v);
  $('start').innerHTML=h;scrollTo({top:0});
 }
-function go(n){nav=n;render()}
+/* Zurück: jeder Wechsel bekommt einen Verlaufseintrag, damit auch der Zurück-Knopf von Handy/Browser eine Ebene hochgeht */
+let popping=false;const pushH=()=>{if(!popping)try{history.pushState({fanthron:1},'')}catch{}};
+function go(n){nav=n;pushH();render()}
 function play(daily,l){S.pick=daily?'day':l.id;save(S);start(daily?dailyList():l,daily&&!S.days[today()])}
 $('start').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
  if(a[0]==='Q'){QZ.qAct(a,b);return}
@@ -608,7 +612,17 @@ $('start').addEventListener('click',e=>{const b=e.target.closest('[data-act]');i
 const home=()=>go({v:'home'});
 $('home').addEventListener('click',home);
 $('fire').addEventListener('click',home);
-$('back').addEventListener('click',()=>go(S.pick==='day'?{v:'home'}:(nav.v==='setup'||nav.v==='lists')&&nav.topic?{v:'lists',topic:nav.topic,club:nav.club,f:nav.f}:{v:'topics'}));
+const gUp=()=>go(S.pick==='day'?{v:'home'}:(nav.v==='setup'||nav.v==='lists')&&nav.topic?{v:'lists',topic:nav.topic,club:nav.club,f:nav.f}:{v:'topics'});
+$('back').addEventListener('click',gUp);
+$('gback').addEventListener('click',gUp);
+/* Spiel- und Quiz-Bildschirm bekommen beim Öffnen einen eigenen Verlaufseintrag */
+['game','quiz'].forEach(id=>new MutationObserver(()=>{if(!$(id).hidden)pushH()}).observe($(id),{attributes:true,attributeFilter:['hidden']}));
+addEventListener('popstate',()=>{popping=true;try{
+ const sh=document.querySelector('.sheet');if(sh){sh.remove();return}
+ if(!$('game').hidden){gUp();return}
+ if(!$('quiz').hidden){$('qtopb').click();return}
+ if(nav.v!=='home'){const b=document.querySelector('#start [data-act=back]');if(b)b.click();else go({v:'home'})}
+}finally{popping=false}});
 
 /* ---------- Spiel ---------- */
 let L,found,lives,tried,done,hints,ranked,limit,deadline,tmr,left,useHints,RCH=null;
@@ -619,7 +633,7 @@ function tickT(){left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
 function start(l,isRanked,ch){L=l;ranked=isRanked;RCH=ch||null;$('rch')?.remove();$('rep').hidden=true;if(RCH){const b=document.createElement('p');b.className='qch';b.id='rch';b.textContent=`Herausforderung: Schlag ${RCH.n}/${RCH.N}!`;$('board').before(b)}useHints=S.hints;found=new Set();hints=new Set();lives=MAXL;tried=[];done=false;limit=S.time;
  $('start').hidden=true;$('game').hidden=false;document.querySelector('.party')?.remove();
  document.documentElement.style.setProperty('--acc',L.acc);
- $('badge').innerHTML=ICON[L.ic]+esc((S.pick==='day'?'Tagesliste · ':'')+L.tab);
+ $('badge').innerHTML=ICON[L.ic]+esc((S.pick==='day'?'Tagesliste · ':'')+L.tab);$('gcrumb').textContent=S.pick==='day'?'Zur Startseite':'Zur Listenauswahl';
  $('q').textContent=L.q;$('src').textContent=L.src;$('end').classList.remove('on','win');$('board').classList.remove('win');
  $('msg').textContent='';$('msg').className='msg';$('guess').disabled=false;$('give').disabled=false;$('guess').value='';
  stopTimer();$('timer').hidden=!limit;if(limit){deadline=Date.now()+limit*1000;tickT();tmr=setInterval(tickT,250)}
