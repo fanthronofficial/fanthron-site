@@ -21,3 +21,9 @@ Statische Website auf Cloudflare Pages. Kein Build-Schritt bei Cloudflare: `publ
 3. Commit + Push auf `main` → Cloudflare veröffentlicht automatisch in ca. 1 Minute.
 
 Bei Änderungen an Schriften oder Icons in `artifact/sw.js` die `VERSION` erhöhen.
+
+## Live
+
+- Cloudflare Pages Projekt `fanthron` (Git-verbunden, Branch `main`, Output `public`), Vorschau: https://fanthron.pages.dev
+- Web Analytics im Pages-Projekt aktiv (Skript wird beim Ausliefern automatisch eingefügt).
+- D1-Binding `STATS_DB` kommt aus `wrangler.toml`.
