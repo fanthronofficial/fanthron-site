@@ -248,40 +248,38 @@ Robert Lewandowski|ST|8|Polen
 Manuel Neuer|TW|3|Deutschland
 Luka Modrić|MF|3|Kroatien`;
 /* Höchste Ablöse = höchste je für den Spieler gezahlte Ablöse in Mio. € (1 Mio. = 1 € Spielgeld, Kommawerte als Cent).
-   Meistgenannte Zahl laut FootballTransfers (Liste der 50 teuersten Transfers, 5.11.2026); Abweichungen in der Prüfliste. 0 = immer ablösefrei bzw. eigene Jugend. */
+   Grundablöse ohne Bonuszahlungen: offizielle Vereinsangabe, sonst Wikipedia „List of most expensive association football transfers“; jede Zahl mit einer zweiten Quelle abgeglichen (Prüfliste, 15.12.2026). 0 = immer ablösefrei bzw. eigene Jugend. */
 const FEERAW=`
 Neymar|ST|222|Brasilien
 Kylian Mbappé|ST|180|Frankreich
-Ousmane Dembélé|ST|148|Frankreich
-Alexander Isak|ST|145|Schweden
-Enzo Fernández|MF|145|Argentinien
-Philippe Coutinho|MF|135|Brasilien
-João Félix|ST|127.2|Portugal
-Florian Wirtz|MF|125|Deutschland
+Enzo Fernández|MF|145.8|Argentinien
+Alexander Isak|ST|144.5|Schweden
+João Félix|ST|126|Portugal
 Bradley Barcola|ST|125|Frankreich
 Antoine Griezmann|ST|120|Frankreich
-Jack Grealish|ST|117.5|England
-Cristiano Ronaldo|ST|117|Portugal
-Declan Rice|MF|116.6|England
-Moisés Caicedo|MF|116|Ecuador
-Eden Hazard|ST|115|Belgien
-Romelu Lukaku|ST|113|Belgien
-Jude Bellingham|MF|113|England
+Philippe Coutinho|MF|120|Brasilien
+Jack Grealish|ST|117.7|England
+Florian Wirtz|MF|117.5|Deutschland
+Declan Rice|MF|116.5|England
+Moisés Caicedo|MF|116.3|Ecuador
+Romelu Lukaku|ST|115|Belgien
 Paul Pogba|MF|105|Frankreich
-Gareth Bale|ST|101|Wales
-Kai Havertz|MF|100|Deutschland
-Harry Kane|ST|95|England
+Ousmane Dembélé|ST|105|Frankreich
+Jude Bellingham|MF|103|England
+Cristiano Ronaldo|ST|100|Portugal
+Eden Hazard|ST|100|Belgien
+Gareth Bale|ST|100|Wales
+Harry Kane|ST|100|England
 Joško Gvardiol|AB|90|Kroatien
 Gonzalo Higuaín|ST|90|Argentinien
-Harry Maguire|AB|87|England
-Frenkie de Jong|MF|86|Niederlande
+Harry Maguire|AB|86.6|England
 Jadon Sancho|MF|85|England
-Virgil van Dijk|AB|84.7|Niederlande
-Luis Suárez|ST|81.7|Uruguay
+Virgil van Dijk|AB|84.4|Niederlande
+Luis Suárez|ST|81|Uruguay
+Kai Havertz|MF|80|Deutschland
 Lucas Hernández|AB|80|Frankreich
 Zinédine Zidane|MF|77.5|Frankreich
-Zlatan Ibrahimović|ST|69.5|Schweden
-Kaká|MF|65|Brasilien
+Frenkie de Jong|MF|75|Niederlande
 Erling Haaland|ST|60|Norwegen
 Luís Figo|MF|60|Portugal
 Robert Lewandowski|ST|45|Polen
@@ -321,7 +319,7 @@ const KIND={
  mw:{grp:'Geld',name:'Marktwert heute',short:'Marktwert',ic:'💰',unit:'€',u1:'€',sub:'Wer ersteigert die Spieler mit dem höchsten Marktwert von heute?',pool:MWP,
   src:'Marktwert heute in Fanthron-Spielgeld (1 Mio. € = 1 €), auf 5 € gerundet. Eigene Einschätzung, grob angelehnt an mehrere öffentliche Schätzungen (Stand Dezember 2026) – keine offiziellen Marktwerte.'},
  fee:{grp:'Geld',name:'Höchste Ablöse',short:'Ablöse',ic:'💸',unit:'€',u1:'€',sub:'Wer ersteigert die Spieler, für die am meisten Ablöse gezahlt wurde?',pool:FEEP,
-  src:'Höchste je für den Spieler gezahlte Ablöse in Spielgeld (1 Mio. € = 1 €, Kommawerte als Cent). Meistgenannte Zahl in Transferlisten (FootballTransfers, Stand November 2026); je nach Quelle mit oder ohne Bonuszahlungen. 0 € = nie gegen Ablöse gewechselt.'}};
+  src:'Höchste je für den Spieler gezahlte Ablöse in Spielgeld (1 Mio. € = 1 €, Kommawerte als Cent). Grundablöse ohne Bonuszahlungen: offizielle Vereinsangabe, sonst Wikipedia-Transferliste, jeweils mit zweiter Quelle abgeglichen (Stand Dezember 2026). Mit Bonus wäre es teils mehr. 0 € = nie gegen Ablöse gewechselt.'}};
 const money=v=>Number.isInteger(v)?`${v} €`:`${v.toFixed(2).replace('.',',')} €`;
 const isCnt=k=>k==='red'||k==='yel';
 const fmtV=(k,v)=>isCnt(k)?`${v} ${v===1?KIND[k].u1:KIND[k].unit}`:money(Math.round(v*100)/100);
