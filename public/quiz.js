@@ -195,10 +195,10 @@ const qClubName=id=>{for(const t of QTOPICS)for(const c of t.clubs||[])if(c.id==
 const QCLUBS=QTOPICS.find(t=>t.id==='qvr').clubs;
 const qBest=id=>{const s=qStat(id);return s.bs!=null?`Bestes Ballwissen: ${s.bs}`:''};
 function renderQ(v){
- if(v==='qk')return crumb('Startseite › Kenne deinen Verein')+`<h1>Kenne deinen Verein</h1><p class="setq">Wähle deinen Verein: zehn Fragen, von leicht bis schwer. Am Ende bekommst du dein Ballwissen von 0 bis 1000.</p>
+ if(v==='qk')return `<h1>Kenne deinen Verein</h1><p class="setq">Wähle deinen Verein: zehn Fragen, von leicht bis schwer. Am Ende bekommst du dein Ballwissen von 0 bis 1000.</p>
   <div class="tiles">${QCLUBS.map(c=>tile({...c,sub:QSETS[c.id].length+' Fragen',big:true,act:'Qkclub',cnt:qBest(c.id)})).join('')}</div>
   <p class="note">Vereinsduell (Fans gegen Fans) kommt später. Bis dahin: nach der Runde einen Freund mit denselben Fragen herausfordern.</p>`;
- if(v==='qtopics')return crumb('Startseite › Quiz')+`<h1>Quiz</h1><p class="setq">Zehn Fragen pro Runde, vier Antworten, von leicht bis schwer. Schwere Fragen bringen mehr Punkte.</p>
+ if(v==='qtopics')return `<h1>Quiz</h1><p class="setq">Zehn Fragen pro Runde, vier Antworten, von leicht bis schwer. Schwere Fragen bringen mehr Punkte.</p>
   <div class="tiles">${QTOPICS.map(t=>tile({...t,sub:t.sub+' · '+qCount(t.sets)+' Fragen',big:true,act:'Qtopic',cnt:qStatLine(t.id)})).join('')}</div>`;
  if(v==='qclubs'){const t=qFind(NAV().topic);
   return crumb('Quiz › '+esc(t.name))+`<h1>${esc(t.name)}</h1><p class="setq">Wähle deinen Verein.</p>

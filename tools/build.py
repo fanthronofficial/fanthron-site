@@ -39,6 +39,12 @@ FOOTER_CSS = """<style>
 """
 
 
+MENU_LEGAL = (
+    '<a class="mi" href="/impressum"><span class="me" aria-hidden="true">📄</span><span>Impressum</span></a>\n'
+    '<a class="mi" href="/datenschutz"><span class="me" aria-hidden="true">🔒</span><span>Datenschutz</span></a>\n'
+)
+
+
 def footer(mail: str, with_legal: bool) -> str:
     links = []
     if with_legal:
@@ -94,6 +100,7 @@ def main() -> None:
                      "<title>Fanthron – Wie gut kennst du Fußball?</title>", "title")
     s = re.sub(r'<meta name="claude:search"[^>]*>\n?', "", s, count=1)
     s = must_replace(s, '<span class="proto">Prototyp</span>', "", "Prototyp-Label")
+    s = must_replace(s, "<!--RECHTLICHES-->", MENU_LEGAL if with_legal else "", "Rechtliches im Seitenmenü")
     s = must_replace(s, "</head>", FOOTER_CSS + "</head>", "</head>")
     s = must_replace(s, "</body>", footer(mail, with_legal) + "</body>", "</body>")
     # Statistik sendet erst, wenn die Datenschutzerklärung (Abschnitt 4a) online ist
