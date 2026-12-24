@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fanthron – Wie gut kennst du Fußball?</title>
 <meta name="description" content="Wie gut kennst du Fußball? Errate die Top 5 der Rekordlisten, spiel das Quiz oder bau die bessere Mannschaft. Jeden Tag eine neue Liste – kostenlos im Browser.">
 <!-- Link-Vorschau (WhatsApp, Instagram, X, Facebook …) – Bild-URL muss absolut sein -->
@@ -57,9 +57,6 @@ h1,h2,.num{font-family:Archivo,Impact,sans-serif;font-stretch:112%}
 button,input{font:inherit}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.themeb{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;padding:0}
-.themeb:hover{border-color:var(--ink)}
-.themeb:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
 </style>
 <script>/* Tag-/Nachtmodus: gespeicherte Wahl sofort setzen, sonst Geräteeinstellung */try{const t=localStorage.getItem('fanthron.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <style>
@@ -74,13 +71,13 @@ button,input{font:inherit}
 <body>
 <style>
 .wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,40px) 16px 48px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .brand{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:20px;letter-spacing:.5px;background:none;border:0;color:var(--ink);padding:0;cursor:pointer}
 .brand b{color:#1f7a3f}:root[data-theme=dark] .brand b{color:var(--lite)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand b{color:var(--lite)}}
 .proto{font-size:13px;color:var(--soft)}
 .topr{display:flex;align-items:center;gap:12px;margin-left:auto}
-@media(max-width:360px){.brand{font-size:17px;font-stretch:112%}.topr{gap:6px!important}.themeb{width:40px;height:40px}.fire{padding:4px 10px;font-size:18px}}
+@media(max-width:360px){.brand{font-size:17px;font-stretch:112%}.topr{gap:6px!important}.menub{width:40px;height:40px}.fire{padding:4px 10px;font-size:18px}}
 @media(max-width:420px){.topr{gap:8px}.proto{display:none}button.play{font-size:21px;font-stretch:112%;padding-inline:10px}}
 .fire{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid #ff9600;background:light-dark(#fff4e5,#ff96001f);color:light-dark(#b35a00,#ffb547);font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:20px;line-height:1;cursor:pointer}
 .fire .fl{font-size:20px;line-height:1}
@@ -145,15 +142,69 @@ h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:14px 0 8px;font-weight
 .pickw select{flex:1;min-width:220px;max-width:420px;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--ink);background:light-dark(#fff,#0f2a1b);color:var(--ink);font-size:16px;font-weight:600}
 .pickw select:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
 .cnt{font-size:13px;color:var(--soft)}
+/* Untere Leiste. --tabh = belegte Höhe unten; während einer laufenden Runde 0 und Leiste weg (Platz, kein Vertippen). */
+body{--tabh:calc(64px + env(safe-area-inset-bottom));--tabv:visible;padding-bottom:var(--tabh)}
+body:is([data-v=xplay],[data-v=xdplay],[data-v=xpplay]){--tabh:0px;--tabv:hidden}
+body:has(#game:not([hidden]) #end:not(.on)){--tabh:0px;--tabv:hidden}
+body:has(#quiz:not([hidden]) #qend:not(.on)){--tabh:0px;--tabv:hidden}
+.tabs{position:fixed;inset:auto 0 0;z-index:22;visibility:var(--tabv);background:light-dark(#fff,#0b2216);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.tabs>div{display:grid;grid-template-columns:repeat(5,1fr);max-width:720px;height:63px;margin:0 auto}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;border:0;background:none;color:var(--soft);font-size:11px;font-weight:600;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabs span{display:grid;place-items:center;width:48px;height:30px;border-radius:999px}
+.tabs svg{width:24px;height:24px}
+.tabs button:hover{color:var(--ink)}
+.tabs [aria-current]{color:var(--ink)}.tabs [aria-current] span{background:#f4c400;color:#111}
+.tabs button:focus-visible{outline:3px solid #f4c400;outline-offset:-3px;border-radius:12px}
+@media(max-width:340px){.tabs button{font-size:10px}}
+/* Kopfzeile: Tag-/Nacht-Knopf; auf dem Handy alles etwas enger, damit es in eine Zeile passt */
+.themeb{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;padding:0}
+.themeb:hover{border-color:var(--ink)}
+.themeb:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+@media(max-width:480px){.top{gap:4px}.topr{gap:6px}.top .brand{font-size:17px;font-stretch:112%;letter-spacing:0}.top .fire{padding:4px 9px;font-size:18px;gap:3px}}
+@media(max-width:389px){.top .themeb{width:40px;height:40px}.top .sbtn{min-width:40px;height:40px;padding:0 8px}.top .fire{padding:4px 8px;font-size:17px}.top .fire .fl{font-size:17px}}
+@media(max-width:360px){.topr{gap:4px!important}.top .themeb{width:36px;height:40px;border:0}.top .brand{font-size:15px}.top .fire{padding:4px 7px;font-size:16px}.top .fire .fl{font-size:16px}}
+@media(max-width:340px){.top .menub{width:34px}.top .brand{font-size:14px;font-stretch:100%}.topr{gap:1px!important}.top .sbtn{min-width:36px;padding:0 6px}.top .fire{padding:4px 6px;gap:2px;font-size:15px}}
+/* Seitenmenü */
+.menub{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:-8px;padding:0;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer}
+.menub svg{width:26px;height:26px}
+.menub:focus-visible,.mi:focus-visible{outline:3px solid #f4c400;outline-offset:-3px}
+.menu{position:fixed;inset:0 auto 0 0;width:min(84vw,340px);height:100%;max-width:none;max-height:none;margin:0;border:0;padding:clamp(20px,4vw,40px) 16px calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 0 40px #0008;animation:min .22s ease-out}
+.menu::backdrop{background:#000a;animation:mfade .22s ease-out}
+.menu.out{transform:translateX(-105%);transition:transform .18s ease-in}
+.menu.out::backdrop{opacity:0;transition:opacity .18s}
+@keyframes min{from{transform:translateX(-100%)}}@keyframes mfade{from{opacity:0}}
+html:has(.menu[open]){overflow:hidden}
+.mhead{display:flex;align-items:center;gap:10px}
+.menu h2{font-family:Inter,system-ui,sans-serif;font-stretch:100%;font-size:13px;font-weight:600;color:var(--soft);margin:20px 0 4px}
+.mi{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-weight:600;line-height:1.25;text-align:left;text-decoration:none;cursor:pointer}
+.mi:hover:not(:disabled){background:light-dark(#dfe8dc,#ffffff12)}
+.mi[aria-current]{background:light-dark(#fff,#ffffff1c)}
+.mi:disabled{color:var(--soft);cursor:default}
+.mi .soon{position:static;margin-left:auto}
+.me{flex:none;width:28px;height:28px;display:grid;place-items:center;font-size:20px;line-height:1}.me svg{width:24px;height:24px}
 </style>
 <div class="wrap">
-<div class="top"><button class="brand" id="home" type="button" aria-label="Zur Startseite">FAN<b>THRON</b></button><div class="topr"><button class="themeb" id="themeb" type="button"></button><button class="fire off" id="fire" type="button"><span class="fl" aria-hidden="true">🔥</span><span id="fireN">0</span></button></div></div>
+<div class="top"><button class="menub" id="menub" type="button" aria-label="Menü öffnen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="brand" id="home" type="button" aria-label="Zur Startseite">FAN<b>THRON</b></button><div class="topr"><button class="themeb" id="themeb" type="button"></button><button class="fire off" id="fire" type="button"><span class="fl" aria-hidden="true">🔥</span><span id="fireN">0</span></button></div></div>
+<dialog class="menu" id="menu" aria-label="Menü">
+<div class="mhead"><button class="menub" id="menux" type="button" aria-label="Menü schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><span class="brand">FAN<b>THRON</b></span></div>
+<nav aria-label="Menü"><h2>Spielen</h2><div id="mmodes"></div>
+<h2>Einstellungen</h2>
+<button class="mi" type="button" data-m="setup"><span class="me" aria-hidden="true">⏱️</span><span>Zeit und Tipps</span></button>
+<button class="mi" type="button" id="themem"></button>
+<button class="mi" type="button" data-m="stats"><span class="me" aria-hidden="true">📊</span><span>Anonyme Statistik</span></button>
+<h2>Über Fanthron</h2>
+<button class="mi" type="button" data-m="report"><span class="me" aria-hidden="true">⚑</span><span>Fehler melden</span></button>
+<a class="mi" href="/impressum"><span class="me" aria-hidden="true">📄</span><span>Impressum</span></a>
+<a class="mi" href="/datenschutz"><span class="me" aria-hidden="true">🔒</span><span>Datenschutz</span></a>
+</nav>
+</dialog>
 
 <script>
-{const b=document.getElementById('themeb'),r=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+{const b=document.getElementById('themeb'),bm=document.getElementById('themem'),r=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
  const cur=()=>r.dataset.theme||(mq.matches?'dark':'light');
- const upd=()=>{const d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Zum Tagmodus wechseln':'Zum Nachtmodus wechseln');b.title=d?'Tagmodus':'Nachtmodus'};
- b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('fanthron.theme',n)}catch{}upd()});
+ const upd=()=>{const d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Zum Tagmodus wechseln':'Zum Nachtmodus wechseln');b.title=d?'Tagmodus':'Nachtmodus';
+  bm.innerHTML=`<span class="me" aria-hidden="true">${d?'☀️':'🌙'}</span><span>${d?'Tagmodus einschalten':'Nachtmodus einschalten'}</span>`};
+ [b,bm].forEach(x=>x.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('fanthron.theme',n)}catch{}upd()}));
  mq.addEventListener('change',upd);upd()}
 </script>
 <section id="start" aria-live="polite"></section>
@@ -265,6 +316,7 @@ h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:14px 0 8px;font-weight
 </div>
 </section>
 </div>
+<nav class="tabs" id="tabs" aria-label="Bereiche"><div></div></nav>
 <script src="quiz.js"></script>
 <script src="team.js"></script>
 
@@ -526,11 +578,14 @@ const CROWN='<svg viewBox="0 0 64 44"><path d="M4 40 8 10l14 14L32 4l10 20 14-14
 
 /* ---------- Navigation: Startseite → Ranking → Thema → Liste → Einstellungen ---------- */
 S.hints=S.hints??true;
-const MODES=[{id:'ranking',name:'Ranking',sub:'Errate die Top 5 aus Rekordlisten',ic:'cup',on:true},
- {id:'quiz',name:'Quiz',sub:'Fragen rund um Spieler und Vereine',ic:'ball',on:true},
- {id:'club',name:'Kenne deinen Verein',sub:'Wie gut kennst du deine Mannschaft?',ic:'goal',on:true},
- {id:'team',name:'Wer baut die bessere Mannschaft?',sub:'Beste Elf, Rote & Gelbe Karten, Marktwert, Ablöse oder Schnell-Draft',ic:'shirt',on:true},
- {id:'duel',name:'Vereinsduell',sub:'Fans gegen Fans',ic:'gold'}];
+const TI=d=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+/* Bereiche: tab = Name in der unteren Leiste, name = Name im Seitenmenü, v = Startansicht des Bereichs */
+const MODES=[{id:'home',tab:'Start',name:'Tagesliste',v:'home',svg:TI('<path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z"/>')},
+ {id:'ranking',tab:'Ranking',name:'Ranking',v:'topics',svg:TI('<path d="M9 20.5V5h6v15.5M3 20.5V11h6M15 14h6v6.5M2 20.5h20"/>')},
+ {id:'quiz',tab:'Quiz',name:'Quiz',v:'qtopics',svg:TI('<circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 1 1 4 2.6c-.9.5-1.3 1-1.3 2"/><path d="M12 16.8v.1"/>')},
+ {id:'club',tab:'Verein',name:'Kenne deinen Verein',v:'qk',svg:TI('<path d="M12 3l8 2.5v6c0 5-3.4 8-8 9.8-4.6-1.8-8-4.8-8-9.8v-6z"/>')},
+ {id:'team',tab:'Mannschaft',name:'Wer baut die bessere Mannschaft?',v:'xhome',svg:TI('<path d="M8.5 3.5L3 6.5l1.8 4.6 2.2-.7v10h10v-10l2.2.7L21 6.5l-5.5-3a3.6 3.6 0 0 1-7 0z"/>')},
+ {id:'duel',name:'Vereinsduell',svg:TI('<path d="M4 4l11 11M20 4L9 15M4 17l3 3M20 17l-3 3M6 18l3-3M18 18l-3-3"/>')}];
 const TOPICS=[
  {id:'cl',name:'Champions League',sub:'Tore, Titel, Finals, Rekordspieler',ic:'ball',acc:'#1f5fd1',ids:['cl','clt','clv','cln','clfin','clc','cls','clco']},
  {id:'de',name:'Bundesliga & DFB',sub:'Torjäger, Meister, Pokal, Nationalelf',ic:'goal',acc:'#d0202b',ids:['bl','dm','bl63','pok','dfbs','dfbt']},
@@ -548,6 +603,7 @@ const crumb=(txt)=>`<div class="crumb"><button class="backb" type="button" data-
 const tile=(o)=>`<button class="tile${o.big?' big':''}" type="button" ${o.act?`data-act="${o.act}" data-id="${o.id}"`:'disabled'} style="--tacc:${o.acc||'#1f7a3f'}"><span class="ti">${ICON[o.ic]||ICON.ball}</span><span><b>${esc(o.name)}</b><small>${esc(o.sub)}</small></span>${o.act?'':'<span class="soon">Bald</span>'}${o.cnt?`<span class="cnt2">${esc(o.cnt)}</span>`:''}</button>`;
 const setLine=()=>`${S.time?S.time+' Sekunden':'Ohne Zeit'} · ${S.hints?'mit Tipps':'ohne Tipps'}`;
 function render(){
+ if(nav.v[0]!=='x')MX.stopT();document.body.dataset.v=nav.v;updTabs();
  stopTimer();document.querySelector('.party')?.remove();
  $('game').hidden=true;$('quiz').hidden=true;QZ.stopQ();$('start').hidden=false;
  fireUpd();const v=nav.v;let h='';
@@ -558,10 +614,9 @@ function render(){
   ${played?'':'<p class="dhow">Errate die Top 5. Drei Fehlversuche, Tipps helfen dir.</p>'}
   <button class="play" type="button" data-act="daily">${played?'Nochmal üben':'▶ Jetzt spielen'}</button>
   <div class="row2"><div><span class="num">${st?'🔥 ':''}${st}</span><small>${st===1?'Tag':'Tage'} Serie</small></div><div><span class="num">${S.best}</span><small>Beste Serie</small></div><div><small>${played?`Heute: ${played.n}/${played.N} geschafft – nochmal zählt als Übung`:'Heute noch nicht gespielt'}</small><small>${setLine()}</small></div></div>
-  <button class="linkb" type="button" data-act="dailySetup">Zeit und Tipps einstellen</button></div>
-  <div class="sec">Spielmodi</div><div class="tiles">${MODES.map(m=>tile({...m,big:true,act:m.on?'mode':null})).join('')}</div>`;
+  <button class="linkb" type="button" data-act="dailySetup">Zeit und Tipps einstellen</button></div>`;
  }else if(v==='topics'){
-  h=crumb('Startseite › Ranking')+`<h1>Ranking</h1><p class="setq">Wähle ein Thema. Jede Liste: fünf Namen erraten, drei Fehlversuche.</p>
+  h=`<h1>Ranking</h1><p class="setq">Wähle ein Thema. Jede Liste: fünf Namen erraten, drei Fehlversuche.</p>
   <div class="tiles">${TOPICS.map(t=>tile({...t,sub:t.sub+' · '+t.ids.length+' Listen',big:true,act:'topic'})).join('')}</div>`;
  }else if(v==='clubs'){
   const t=TOPICS.find(x=>x.id===nav.topic);
@@ -590,7 +645,7 @@ function render(){
  $('start').innerHTML=h;scrollTo({top:0});
 }
 /* Zurück: jeder Wechsel bekommt einen Verlaufseintrag, damit auch der Zurück-Knopf von Handy/Browser eine Ebene hochgeht */
-let popping=false;const pushH=()=>{if(!popping)try{history.pushState({fanthron:1},'')}catch{}};
+let popping=false,reuse=false;const pushH=()=>{if(reuse){reuse=false;return}if(!popping)try{history.pushState({fanthron:1},'')}catch{}};
 function go(n){nav=n;pushH();render()}
 function play(daily,l){S.pick=daily?'day':l.id;save(S);start(daily?dailyList():l,daily&&!S.days[today()])}
 $('start').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
@@ -599,7 +654,6 @@ $('start').addEventListener('click',e=>{const b=e.target.closest('[data-act]');i
  if(a==='back'&&nav.v[0]==='x'){MX.tBack();return}
  if(a==='back'&&nav.v[0]==='q'){QZ.qBack();return}
  if(a==='back')go(nav.v==='setup'?(nav.daily?{v:'home'}:{v:'lists',topic:nav.topic,club:nav.club,f:nav.f}):nav.v==='lists'?(nav.club?{v:'clubs',topic:nav.topic}:{v:'topics'}):nav.v==='clubs'?{v:'topics'}:{v:'home'});
- else if(a==='mode')go(b.dataset.id==='quiz'?{v:'qtopics'}:b.dataset.id==='club'?{v:'qk'}:b.dataset.id==='team'?{v:'xhome'}:{v:'topics'});
  else if(a==='topic'){const t=TOPICS.find(x=>x.id===b.dataset.id);go(t.clubs?{v:'clubs',topic:t.id}:{v:'lists',topic:t.id})}
  else if(a==='club')go({v:'lists',topic:nav.topic,club:b.dataset.id});
  else if(a==='filt')go({...nav,f:b.dataset.f});
@@ -609,6 +663,28 @@ $('start').addEventListener('click',e=>{const b=e.target.closest('[data-act]');i
  else if(a==='time'){S.time=+b.dataset.t;save(S);render()}
  else if(a==='hints'){S.hints=b.dataset.h==='1';save(S);render()}
  else if(a==='play')play(!!nav.daily,nav.daily?null:byId(nav.list));});
+/* Untere Leiste und Seitenmenü */
+const section=()=>{const v=nav.v;return v[0]==='x'?'team':v==='qk'||v[0]==='q'&&nav.k?'club':v[0]==='q'?'quiz':v==='home'||nav.daily?'home':'ranking'};
+$('tabs').firstChild.innerHTML=MODES.filter(m=>m.tab).map(m=>`<button type="button" data-sec="${m.id}"><span>${m.svg}</span>${m.tab}</button>`).join('');
+$('mmodes').innerHTML=MODES.map(m=>`<button class="mi" type="button" ${m.v?`data-sec="${m.id}"`:'disabled'}><span class="me">${m.svg}</span><span>${m.name}</span>${m.v?'':'<span class="soon">Bald</span>'}</button>`).join('');
+function updTabs(){const s=section();document.querySelectorAll('[data-sec]').forEach(b=>b.dataset.sec===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+const goSec=id=>go({v:MODES.find(m=>m.id===id).v});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(b)goSec(b.dataset.sec)});
+/* Das offene Menü hat einen Verlaufseintrag, damit der Zurück-Knopf des Handys es schließt.
+   Beim Schließen wird er zurückgenommen ('back') oder vom nächsten go() weiterverwendet ('go'); 'pop' = schon weg. */
+let skipPop=false;const menu=$('menu');
+const menuOpen=()=>menu.open&&!menu.classList.contains('out');
+function openMenu(){if(menu.open)return;menu.classList.remove('out');menu.showModal();menu.scrollTop=0;pushH()}
+function closeMenu(how){if(!menuOpen())return;menu.classList.add('out');setTimeout(()=>{menu.close();menu.classList.remove('out')},reduced()?0:180);
+ if(how==='go')reuse=true;else if(how!=='pop'){skipPop=true;history.back()}}
+$('menub').addEventListener('click',openMenu);
+$('menux').addEventListener('click',()=>closeMenu());
+menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
+menu.addEventListener('click',e=>{if(e.target===menu){if(e.clientX>menu.getBoundingClientRect().right)closeMenu();return}
+ const b=e.target.closest('[data-sec],[data-m]');if(!b||!menuOpen())return;const m=b.dataset.m;
+ if(b.dataset.sec){closeMenu('go');goSec(b.dataset.sec)}
+ else if(m==='setup'){closeMenu('go');go({v:'setup',daily:true})}
+ else{closeMenu();if(m==='stats')FanthronStats.info();else report({kind:'Allgemein',id:'seite',title:'Fanthron-Seite'})}});
 const home=()=>go({v:'home'});
 $('home').addEventListener('click',home);
 $('fire').addEventListener('click',home);
@@ -617,7 +693,7 @@ $('back').addEventListener('click',gUp);
 $('gback').addEventListener('click',gUp);
 /* Spiel- und Quiz-Bildschirm bekommen beim Öffnen einen eigenen Verlaufseintrag */
 ['game','quiz'].forEach(id=>new MutationObserver(()=>{if(!$(id).hidden)pushH()}).observe($(id),{attributes:true,attributeFilter:['hidden']}));
-addEventListener('popstate',()=>{popping=true;try{
+addEventListener('popstate',()=>{if(skipPop){skipPop=false;return}if(menuOpen()){closeMenu('pop');return}popping=true;try{
  const sh=document.querySelector('.sheet');if(sh){sh.remove();return}
  if(!$('game').hidden){gUp();return}
  if(!$('quiz').hidden){$('qtopb').click();return}
@@ -758,13 +834,13 @@ function party(sub){
 /* Quiz-Modus aus quiz.js */
 const QZ=window.FanthronQuiz?FanthronQuiz({S,save,esc,go,crumb,tile,ICON,pad,rr,party,$,render,report,nav:()=>nav}):{renderQ:()=>'<p class="setq">Quiz konnte nicht geladen werden.</p>',qAct(){},qBack(){go({v:'home'})},stopQ(){}};
 /* Modus „Wer baut die bessere Mannschaft?“ aus team.js */
-const MX=window.FanthronTeam?FanthronTeam({S,save,esc,go,crumb,ICON,rr,party,$,report,nav:()=>nav}):{renderT:()=>'<p class="setq">Modus konnte nicht geladen werden.</p>',tAct(){},tBack(){go({v:'home'})}};
+const MX=window.FanthronTeam?FanthronTeam({S,save,esc,go,crumb,ICON,rr,party,$,report,nav:()=>nav}):{renderT:()=>'<p class="setq">Modus konnte nicht geladen werden.</p>',tAct(){},tBack(){go({v:'home'})},stopT(){}};
 render();(QZ.checkHash&&QZ.checkHash())||checkTop5();
 }
 </script>
 <style>
 /* Anonyme Statistik (nur mit Einwilligung) */
-.sbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:25;width:min(calc(100% - 24px),696px);padding:14px 16px;border-radius:16px;background:var(--panel);color:#e9f2ea;box-shadow:0 14px 40px -10px #000c;animation:sup .35s ease}
+.sbar{position:fixed;left:50%;bottom:calc(12px + var(--tabh));transform:translateX(-50%);z-index:25;width:min(calc(100% - 24px),696px);padding:14px 16px;border-radius:16px;background:var(--panel);color:#e9f2ea;box-shadow:0 14px 40px -10px #000c;animation:sup .35s ease}
 @keyframes sup{from{opacity:0;transform:translate(-50%,16px)}}
 .sbar p{margin:0 0 10px;font-size:14px;line-height:1.45}.sbar p b{color:var(--lite)}
 .sbar .acts{display:flex;gap:8px;flex-wrap:wrap}
@@ -783,7 +859,7 @@ render();(QZ.checkHash&&QZ.checkHash())||checkTop5();
 .sbtn i{position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#9aa79c;border:2px solid var(--bg)}
 .sbtn.on i{background:#22a559}
 .sbtn .tx{display:none}
-@media(min-width:421px){.sbtn .tx{display:inline}.sbtn i{position:static;border:0}}
+@media(min-width:600px){.sbtn .tx{display:inline}.sbtn i{position:static;border:0}}
 @media(max-width:360px){.sbtn{height:40px;min-width:38px;padding:0 7px}.top{gap:6px}#fire{padding:4px 8px;gap:2px}}
 .sinfo h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sinfo .big{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--ink)}.sinfo .big.on{background:#1f7a3f;color:#fff}
@@ -813,7 +889,7 @@ window.FanthronStats=(()=>{
   const d=document.createElement('div');d.className='sbar';d.setAttribute('role','region');d.setAttribute('aria-label','Anonyme Statistik');
   d.innerHTML='<p><b>Darf Fanthron anonym mitzählen?</b> Damit wir sehen, ob Spieler wiederkommen und welche Listen ankommen.</p><ul><li>✓ Gezählt: Besuchstag, beendete Spiele, Teilen</li><li>✗ Nie: Name, E-Mail, Cookies, Werbung</li><li>↺ Jederzeit oben über 📊 abschaltbar</li></ul><button class="more" type="button" data-i="1">Genau erklärt</button><div class="acts"><button class="btn" type="button" data-s="1">Ja, gern</button><button class="btn" type="button" data-s="0">Nein danke</button></div>';
   d.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)set(b.dataset.s==='1');if(e.target.closest('[data-i]'))info()});
-  document.body.appendChild(d);document.body.style.paddingBottom=(d.offsetHeight+24)+'px'}/* Platz schaffen, damit der Hinweis nichts verdeckt */
+  document.body.appendChild(d);document.body.style.paddingBottom=`calc(${d.offsetHeight+24}px + var(--tabh))`}/* Platz schaffen, damit der Hinweis nichts verdeckt */
  function ask(){if(st.c||st.asked===day())return;st.asked=day();put();
   const show=()=>document.querySelector('.sheet')?setTimeout(show,1500):bar(true);setTimeout(show,1500)}/* nicht über einem offenen Dialog */
  /* Schalter unten auf jeder Seite (Widerruf jederzeit) */

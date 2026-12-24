@@ -941,7 +941,7 @@ function infoFor(k,st){
  if(k==='team')return `<span>Jedes Team hat <b>${BUDGET} € Spielgeld</b> für <b>${SLOTS} Spieler</b>.</span><span>Ein Spieler nach dem anderen kommt unter den Hammer. Ihr bietet abwechselnd – wer passt, überlässt ihn dem Höchstbietenden. Wer eröffnet, bietet mindestens 1 €.</span><span>Aufstellung: 1 Torwart, 1 Abwehr, 1 Mittelfeld, 1 Sturm und 1 Joker. Braucht nur noch ein Team eine Position, bekommt es den nächsten Spieler zum festen Preis.</span><span>Die Stärke bleibt geheim. Am Ende bekommt jedes Team eine Note von 1 bis 10. Jeder übrige € zählt +0,1 (höchstens +1).</span>`;
  return `<span><b>${BUDGET} € Spielgeld</b> für <b>${SLOTS} Spieler</b>, Positionen egal. Ihr bietet abwechselnd – wer passt, überlässt den Spieler dem Höchstbietenden.</span><span>${goalFor(k)}</span><span>Bei Gleichstand gewinnt das Team mit mehr Restbudget.</span>`}
 function goalFor(k){return k==='red'?'Gesucht sind die <b>größten Raubeine</b>: Am Ende werden die Platzverweise der ganzen Karriere (Rot und Gelb-Rot) zusammengezählt.':k==='yel'?'Gesucht sind die <b>größten Gelb-Sünder</b>: Am Ende werden die Gelben Karten der ganzen Karriere zusammengezählt (Stand 2024).':k==='mw'?'Gesucht sind die <b>wertvollsten Spieler von heute</b>: Am Ende wird ihr Marktwert zusammengezählt – 1 Mio. € = 1 € (Fanthron-Schätzung, Stand Dezember 2026).':'Gesucht sind die <b>teuersten Transfers</b>: Am Ende wird die höchste je gezahlte Ablöse zusammengezählt – 1 Mio. € = 1 €. Vorsicht: Manche Stars haben nie Ablöse gekostet.'}
-function renderT(v){const C0='Startseite › Wer baut die bessere Mannschaft?';const C=crumb(C0);
+function renderT(v){const C0='Wer baut die bessere Mannschaft?';
  const k=KIND[T.kind]?T.kind:'team',st=STY[T.style]?T.style:'auction',Ck=crumb(C0+' › '+KIND[k].name);
  if(v==='xplay'&&G&&!G.done)return Ck+`<div id="xroot">${playHTML()}</div>`;
  if(v==='xend'&&G&&G.res)return Ck+endHTML();
@@ -962,7 +962,7 @@ function renderT(v){const C0='Startseite › Wer baut die bessere Mannschaft?';c
   <div class="sec">Allein</div><div class="tiles"><button class="tile big" type="button" data-act="Xsolo" style="--tacc:${ACC}"><span class="ti">${ICON.shirt}</span><span><b>Gegen den Computer</b><small>${dk?'Er greift nach ein paar Sekunden zu – du musst schneller sein':k==='team'?'Er bietet nach dem Ruf der Spieler – nicht nach ihrer echten Stärke':'Er bietet nach dem Ruf – nicht nach den echten Zahlen'}${rec}</small></span></button></div>
   <p class="note">Online gegen Freunde kommt nach dem Start der echten Seite.</p>`}
  const groups=[...new Set(Object.values(KIND).map(x=>x.grp))];
- return C+`<h1>Wer baut die bessere Mannschaft?</h1><p class="setq">Wähle ein Thema. Danach entscheidest du: Schnell-Draft oder Versteigerung.</p>
+ return `<h1>Wer baut die bessere Mannschaft?</h1><p class="setq">Wähle ein Thema. Danach entscheidest du: Schnell-Draft oder Versteigerung.</p>
  ${groups.map(g=>`<div class="sec">${esc(g)}</div><div class="tiles">${Object.keys(KIND).filter(x=>KIND[x].grp===g).map(x=>`<button class="tile big" type="button" data-act="Xtopic" data-k="${x}" style="--tacc:${x==='red'?'#d62828':x==='yel'?'#e0b000':x==='team'?ACC:'#2b7a9e'}"><span class="ti xem">${KIND[x].ic}</span><span><b>${esc(KIND[x].name)}</b><small>${esc(KIND[x].sub.replace('ersteigert','holt'))}</small></span></button>`).join('')}</div>`).join('')}`}
 function tAct(a,b){const k=KIND[T.kind]?T.kind:'team',st=STY[T.style]?T.style:'auction';
  if(a==='Xtopic'){T.kind=b.dataset.k;save(S);go({v:'xset'})}
@@ -992,7 +992,8 @@ function tAct(a,b){const k=KIND[T.kind]?T.kind:'team',st=STY[T.style]?T.style:'a
   else if(v==='xpend')X.report({kind:'Wer baut die bessere Mannschaft? · '+KIND[PD.kind].name+' (Draft)',id:PD.kind,title:'Spieler dieser Runde',text:PD.teams.flatMap(tm=>tm.map(p=>`${p.n} – ${fmtV(PD.kind,p.v)}`)).join('\n'),src:KIND[PD.kind].src});
   else if(isStat())X.report({kind:'Wer baut die bessere Mannschaft? · '+KIND[G.kind].name,id:G.kind,title:'Spieler dieser Runde',text:G.teams.flatMap(tm=>tm.map(p=>`${p.n} – ${fmtV(G.kind,p.v)}`)).join('\n'),src:KIND[G.kind].src});
   else X.report({kind:'Wer baut die bessere Mannschaft? · Spielerwerte',id:'team',title:'Spieler dieser Runde',text:G.teams.flatMap(tm=>tm.map(p=>`${p.n} (${p.p}) – Stärke ${p.s}`)).join('\n'),src:'Eigene Werte der Fanthron-Redaktion'})}}
-function tBack(){clearTimeout(aiT);dStop();pStop();const v=NAV().v;go(v==='xhome'?{v:'home'}:v==='xset'?{v:'xhome'}:{v:'xset'})}
+function stopT(){clearTimeout(aiT);dStop();pStop()}
+function tBack(){stopT();const v=NAV().v;go(v==='xhome'?{v:'home'}:v==='xset'?{v:'xhome'}:{v:'xset'})}
 
 /* ---------- Teilen ---------- */
 const topNote=()=>G.mode==='solo'?G.res[0].note:Math.max(...G.res.map(x=>x.note));
@@ -1073,5 +1074,5 @@ async function shareImg(){const cv=await makeTeamImage();
  document.addEventListener('keydown',function k(e){if(e.key==='Escape'){d.remove();document.removeEventListener('keydown',k)}});
  document.body.appendChild(d);d.querySelector('[data-x]').focus()}
 
-return {renderT,tAct,tBack,POOL,rate,basePrice};
+return {renderT,tAct,tBack,stopT,POOL,rate,basePrice};
 };
