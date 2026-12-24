@@ -149,6 +149,14 @@ body:has(#quiz:not([hidden]) #qend:not(.on)){--tabh:0px;--tabv:hidden}
 .tabs [aria-current]{color:var(--ink)}.tabs [aria-current] span{background:#f4c400;color:#111}
 .tabs button:focus-visible{outline:3px solid #f4c400;outline-offset:-3px;border-radius:12px}
 @media(max-width:340px){.tabs button{font-size:10px}}
+/* Kopfzeile: Tag-/Nacht-Knopf; auf dem Handy alles etwas enger, damit es in eine Zeile passt */
+.themeb{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;padding:0}
+.themeb:hover{border-color:var(--ink)}
+.themeb:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+@media(max-width:480px){.top{gap:4px}.topr{gap:6px}.top .brand{font-size:17px;font-stretch:112%;letter-spacing:0}.top .fire{padding:4px 9px;font-size:18px;gap:3px}}
+@media(max-width:389px){.top .themeb{width:40px;height:40px}.top .sbtn{min-width:40px;height:40px;padding:0 8px}.top .fire{padding:4px 8px;font-size:17px}.top .fire .fl{font-size:17px}}
+@media(max-width:360px){.topr{gap:4px!important}.top .themeb{width:36px;height:40px;border:0}.top .brand{font-size:15px}.top .fire{padding:4px 7px;font-size:16px}.top .fire .fl{font-size:16px}}
+@media(max-width:340px){.top .menub{width:34px}.top .brand{font-size:14px;font-stretch:100%}.topr{gap:1px!important}.top .sbtn{min-width:36px;padding:0 6px}.top .fire{padding:4px 6px;gap:2px;font-size:15px}}
 /* Seitenmenü */
 .menub{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:-8px;padding:0;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer}
 .menub svg{width:26px;height:26px}
@@ -169,13 +177,13 @@ html:has(.menu[open]){overflow:hidden}
 .me{flex:none;width:28px;height:28px;display:grid;place-items:center;font-size:20px;line-height:1}.me svg{width:24px;height:24px}
 </style>
 <div class="wrap">
-<div class="top"><button class="menub" id="menub" type="button" aria-label="Menü öffnen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="brand" id="home" type="button" aria-label="Zur Startseite">FAN<b>THRON</b></button><div class="topr"><button class="fire off" id="fire" type="button"><span class="fl" aria-hidden="true">🔥</span><span id="fireN">0</span></button><span class="proto">Prototyp</span></div></div>
+<div class="top"><button class="menub" id="menub" type="button" aria-label="Menü öffnen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="brand" id="home" type="button" aria-label="Zur Startseite">FAN<b>THRON</b></button><div class="topr"><button class="themeb" id="themeb" type="button"></button><button class="fire off" id="fire" type="button"><span class="fl" aria-hidden="true">🔥</span><span id="fireN">0</span></button><span class="proto">Prototyp</span></div></div>
 <dialog class="menu" id="menu" aria-label="Menü">
 <div class="mhead"><button class="menub" id="menux" type="button" aria-label="Menü schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><span class="brand">FAN<b>THRON</b></span></div>
 <nav aria-label="Menü"><h2>Spielen</h2><div id="mmodes"></div>
 <h2>Einstellungen</h2>
 <button class="mi" type="button" data-m="setup"><span class="me" aria-hidden="true">⏱️</span><span>Zeit und Tipps</span></button>
-<button class="mi" type="button" id="themeb"></button>
+<button class="mi" type="button" id="themem"></button>
 <button class="mi" type="button" data-m="stats"><span class="me" aria-hidden="true">📊</span><span>Anonyme Statistik</span></button>
 <h2>Über Fanthron</h2>
 <button class="mi" type="button" data-m="report"><span class="me" aria-hidden="true">⚑</span><span>Fehler melden</span></button>
@@ -183,10 +191,11 @@ html:has(.menu[open]){overflow:hidden}
 </dialog>
 
 <script>
-{const b=document.getElementById('themeb'),r=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+{const b=document.getElementById('themeb'),bm=document.getElementById('themem'),r=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
  const cur=()=>r.dataset.theme||(mq.matches?'dark':'light');
- const upd=()=>{const d=cur()==='dark';b.innerHTML=`<span class="me" aria-hidden="true">${d?'☀️':'🌙'}</span><span>${d?'Tagmodus einschalten':'Nachtmodus einschalten'}</span>`};
- b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('fanthron.theme',n)}catch{}upd()});
+ const upd=()=>{const d=cur()==='dark';b.textContent=d?'☀️':'🌙';b.setAttribute('aria-label',d?'Zum Tagmodus wechseln':'Zum Nachtmodus wechseln');b.title=d?'Tagmodus':'Nachtmodus';
+  bm.innerHTML=`<span class="me" aria-hidden="true">${d?'☀️':'🌙'}</span><span>${d?'Tagmodus einschalten':'Nachtmodus einschalten'}</span>`};
+ [b,bm].forEach(x=>x.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('fanthron.theme',n)}catch{}upd()}));
  mq.addEventListener('change',upd);upd()}
 </script>
 <section id="start" aria-live="polite"></section>
@@ -841,7 +850,7 @@ render();(QZ.checkHash&&QZ.checkHash())||checkTop5();
 .sbtn i{position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#9aa79c;border:2px solid var(--bg)}
 .sbtn.on i{background:#22a559}
 .sbtn .tx{display:none}
-@media(min-width:421px){.sbtn .tx{display:inline}.sbtn i{position:static;border:0}}
+@media(min-width:521px){.sbtn .tx{display:inline}.sbtn i{position:static;border:0}}
 @media(max-width:360px){.sbtn{height:40px;min-width:38px;padding:0 7px}.top{gap:6px}#fire{padding:4px 8px;gap:2px}}
 .sinfo h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sinfo .big{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--ink)}.sinfo .big.on{background:#1f7a3f;color:#fff}
