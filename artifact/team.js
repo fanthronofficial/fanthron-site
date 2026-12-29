@@ -9,9 +9,9 @@ ICON.shirt='<svg viewBox="0 0 24 24"><path d="M8.5 3 3 6l2.2 5 2.3-1.1V21h9V9.9l
    Name|Position|Stärke|Land|Preis (optional)
    Position: TW Torwart, AB Abwehr, MF Mittelfeld, ST Sturm (inkl. Flügel).
    Stärke 75–99 = unsere Meinung zum Spieler auf dem Höhepunkt seiner Karriere.
-   Ruf in Spielgeld-€ (1–8): so viel ist der Spieler dem Computer-Gegner ungefähr wert.
+   Ruf in Punkten (1–8): so viel ist der Spieler dem Computer-Gegner ungefähr wert.
    Ohne Angabe folgt er der Stärke (siehe basePrice). Ein eigener Wert macht einen Spieler
-   unterschätzt (Legende, Computer bietet zu wenig) oder überschätzt (Hype, Computer bietet zu viel). */
+   unterschätzt (Legende, Computer gibt zu wenig) oder überschätzt (Hype, Computer gibt zu viel). */
 const RAW=`
 Manuel Neuer|TW|94|Deutschland
 Gianluigi Buffon|TW|94|Italien
@@ -201,7 +201,7 @@ Roy Keane|MF|12|Irland|5
 Jermaine Jones|MF|12|USA|3
 Jens Lehmann|TW|7|Deutschland|3
 Lionel Messi|ST|3|Argentinien|2`;
-/* Marktwert heute: eigene Fanthron-Einschätzung in Spielgeld (1 Mio. € = 1 €), auf 5 € gerundet.
+/* Marktwert heute: eigene Fanthron-Einschätzung in Punkten (1 Punkt ≈ 1 Mio. €), auf 5 gerundet.
    Grob angelehnt an mehrere öffentliche Schätzungen (Stand Dezember 2026) – keine offiziellen Marktwerte. */
 const MWRAW=`
 Lamine Yamal|ST|285|Spanien
@@ -247,7 +247,7 @@ Cristiano Ronaldo|ST|10|Portugal
 Robert Lewandowski|ST|8|Polen
 Manuel Neuer|TW|3|Deutschland
 Luka Modrić|MF|3|Kroatien`;
-/* Höchste Ablöse = höchste je für den Spieler gezahlte Ablöse in Mio. € (1 Mio. = 1 € Spielgeld, Kommawerte als Cent).
+/* Höchste Ablöse = höchste je für den Spieler gezahlte Ablöse in Mio. € (echte Summen, keine Punkte).
    Grundablöse ohne Bonuszahlungen: offizielle Vereinsangabe, sonst Wikipedia „List of most expensive association football transfers“; jede Zahl mit einer zweiten Quelle abgeglichen (Prüfliste, 15.12.2026). 0 = immer ablösefrei bzw. eigene Jugend. */
 const FEERAW=`
 Neymar|ST|222|Brasilien
@@ -317,18 +317,19 @@ const MWP=statPool(MWRAW,(v,q)=>q?q.pr:Math.max(1,Math.min(8,Math.round(v/30))))
 /* Bei der Ablöse schätzt der Computer nach Ruf – dass Messi, Müller und Yamal nie Ablöse gekostet haben, weiß er nicht. */
 const FEEP=statPool(FEERAW,(v,q)=>q?q.pr:Math.max(1,Math.min(8,Math.round(v/30))));
 const KIND={
- team:{grp:'Stärke',name:'Beste Mannschaft',short:'Beste Mannschaft',ic:'⭐',sub:'Biete um Spieler – am Ende zählt die Stärke'},
- red:{grp:'Karten',name:'Meiste Rote Karten',short:'Rote Karten',ic:'🟥',unit:'Platzverweise',u1:'Platzverweis',sub:'Wer ersteigert die Spieler mit den meisten Platzverweisen?',pool:REDP,
+ team:{grp:'Stärke',name:'Beste Mannschaft',short:'Beste Mannschaft',ic:'⭐',sub:'Hol dir die besten Spieler – am Ende zählt die Stärke'},
+ red:{grp:'Karten',name:'Meiste Rote Karten',short:'Rote Karten',ic:'🟥',unit:'Platzverweise',u1:'Platzverweis',sub:'Wer holt die Spieler mit den meisten Platzverweisen?',pool:REDP,
   src:'Platzverweise in der ganzen Profikarriere (Rot und Gelb-Rot, alle Pflichtspiele für Profi-Vereine und A-Nationalteam, ohne zweite Mannschaften und Jugendteams). Ausgezählt nach Transfermarkt-Spieldaten, Stand 15.12.2026, gegengeprüft mit Planet Football, Sports Mole und GiveMeSport. Andere Listen zählen teils nur Vereinsspiele und weichen dann um 1–2 ab.'},
- yel:{grp:'Karten',name:'Meiste Gelbe Karten',short:'Gelbe Karten',ic:'🟨',unit:'Gelbe Karten',u1:'Gelbe Karte',sub:'Wer ersteigert die Spieler mit den meisten Gelben Karten der Karriere?',pool:YELP,
+ yel:{grp:'Karten',name:'Meiste Gelbe Karten',short:'Gelbe Karten',ic:'🟨',unit:'Gelbe Karten',u1:'Gelbe Karte',sub:'Wer holt die Spieler mit den meisten Gelben Karten der Karriere?',pool:YELP,
   src:'Gelbe Karten in der ganzen Profikarriere (alle Pflichtspiele für Profi-Vereine und A-Nationalteam, ohne zweite Mannschaften und Jugendteams). Ausgezählt nach Transfermarkt-Spieldaten, Stand 15.12.2026. Ältere Presse-Listen (z. B. InsideSport 2024) liegen meist wenige Karten daneben.'},
- mw:{grp:'Geld',name:'Marktwert heute',short:'Marktwert',ic:'💰',unit:'€',u1:'€',sub:'Wer ersteigert die Spieler mit dem höchsten Marktwert von heute?',pool:MWP,
-  src:'Marktwert heute in Fanthron-Spielgeld (1 Mio. € = 1 €), auf 5 € gerundet. Eigene Einschätzung, grob angelehnt an mehrere öffentliche Schätzungen (Stand Dezember 2026) – keine offiziellen Marktwerte.'},
- fee:{grp:'Geld',name:'Höchste Ablöse',short:'Ablöse',ic:'💸',unit:'€',u1:'€',sub:'Wer ersteigert die Spieler, für die am meisten Ablöse gezahlt wurde?',pool:FEEP,
-  src:'Höchste je für den Spieler gezahlte Ablöse in Spielgeld (1 Mio. € = 1 €, Kommawerte als Cent). Grundablöse ohne Bonuszahlungen: offizielle Vereinsangabe, sonst Wikipedia-Transferliste, jeweils mit zweiter Quelle abgeglichen (Stand Dezember 2026). Mit Bonus wäre es teils mehr. 0 € = nie gegen Ablöse gewechselt.'}};
-const money=v=>Number.isInteger(v)?`${v} €`:`${v.toFixed(2).replace('.',',')} €`;
+ mw:{grp:'Marktwert & Ablöse',name:'Marktwert heute',short:'Marktwert',ic:'📈',unit:'Punkte',u1:'Punkt',sub:'Wer holt die Spieler mit dem höchsten Marktwert von heute?',pool:MWP,
+  src:'Marktwert heute in Fanthron-Punkten (1 Punkt entspricht etwa 1 Mio. €), meist auf 5 gerundet. Eigene Einschätzung, grob angelehnt an mehrere öffentliche Schätzungen (Stand Dezember 2026) – keine offiziellen Marktwerte.'},
+ fee:{grp:'Marktwert & Ablöse',name:'Höchste Ablöse',short:'Ablöse',ic:'💸',unit:'Mio. €',u1:'Mio. €',sub:'Wer holt die Spieler, für die am meisten Ablöse gezahlt wurde?',pool:FEEP,
+  src:'Höchste je für den Spieler gezahlte Ablöse in Mio. €. Grundablöse ohne Bonuszahlungen: offizielle Vereinsangabe, sonst Wikipedia-Transferliste, jeweils mit zweiter Quelle abgeglichen (Stand Dezember 2026). Mit Bonus wäre es teils mehr. 0 Mio. € = nie gegen Ablöse gewechselt.'}};
+const pt=n=>`${n} ${n===1?'Punkt':'Punkte'}`; // Budget und Marktwert zählen in Punkten, nur die Ablöse in echten Mio. €
+const numV=v=>String(Math.round(v*100)/100).replace('.',',');
 const isCnt=k=>k==='red'||k==='yel';
-const fmtV=(k,v)=>isCnt(k)?`${v} ${v===1?KIND[k].u1:KIND[k].unit}`:money(Math.round(v*100)/100);
+const fmtV=(k,v)=>isCnt(k)?`${v} ${v===1?KIND[k].u1:KIND[k].unit}`:k==='mw'?pt(v):`${numV(v)} Mio. €`;
 
 /* ---------- Schnell-Draft: Kader „im Allgemeinen“ (alle Jahre) ----------
    Weitere Spieler nur für den Draft: Name|Position|Stärke|Land|Spitznamen (Komma) */
@@ -542,7 +543,7 @@ function rate(t){const c={TW:0,AB:0,MF:0,ST:0};t.forEach(p=>c[p.p]++);
  ['AB','MF','ST'].forEach(k=>{if(!c[k])pen.push(['Niemand für '+POS[k],3])});
  const minus=pen.reduce((a,x)=>a+x[1],0);
  return{avg,pen,minus,note:Math.round(Math.max(1,Math.min(10,(avg-minus-75)/2))*10)/10}}
-/* Restbudget: +0,1 pro übrigem € (höchstens +1). Ein € gut investiert bringt mehr – Horten lohnt sich nicht. */
+/* Restbudget: +0,1 pro übrigem Punkt (höchstens +1). Ein Punkt gut investiert bringt mehr – Horten lohnt sich nicht. */
 const BON=r=>Math.min(1,r*.1);
 function rateT(t){const r=rate(G.teams[t]),b=BON(G.budget[t]);r.base=r.note;r.bonus=b;r.note=Math.round(Math.min(10,r.note+b)*10)/10;return r}
 const label=n=>n>=9.5?'Weltauswahl':n>=9?'Champions-League-Sieger':n>=8?'Meisterkandidat':n>=7?'Europapokal-Team':n>=6?'Solides Mittelfeld':n>=5?'Abstiegskampf':'Kreisliga';
@@ -596,7 +597,7 @@ if(!document.getElementById('xstyle2')){const st=document.createElement('style')
 .xlog{min-height:24px;font-size:15px;margin:10px 0 0;text-align:center}
 .xbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .xbtns .btn{min-height:56px;font-size:17px;padding-inline:8px;white-space:nowrap}
-.xbtns .xpass{grid-column:1/-1;background:transparent;border:2px solid var(--line);color:var(--ink)}
+.xbtns .xpass{grid-column:1/-1;white-space:normal;line-height:1.25;background:transparent;border:2px solid var(--line);color:var(--ink)}
 .xbtns .btn:disabled{opacity:.4;cursor:default}
 .xsb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
 .xsc{position:relative;padding:12px 14px;border-radius:16px;background:var(--panel);color:#e9f2ea;border:3px solid transparent;border-top:6px solid var(--tc);transition:border-color .3s,transform .3s}
@@ -606,6 +607,7 @@ if(!document.getElementById('xstyle2')){const st=document.createElement('style')
 .xsc .xn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 6px;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:18px;color:var(--tc)}
 .xsc .xn em{font-style:normal;font-family:Inter,sans-serif;font-size:12px;font-weight:700;color:#111;background:var(--tc);border-radius:999px;padding:2px 8px;align-self:center}
 .xsc .xn span{min-width:0;overflow-wrap:anywhere}.xsc .xn em{white-space:nowrap}
+.xsc .xpt{font-size:16px;font-stretch:100%}
 .xsc .xb{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:38px;line-height:1;margin-top:6px}
 .xsc small{display:block;font-size:13px;color:#ffffffa8}
 .xsc .xtags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;font-size:12px;font-weight:700}
@@ -650,19 +652,19 @@ if(!document.getElementById('xstyle3')){const st=document.createElement('style')
 .xoff .xc{min-height:110px}.xoff .xc.tk{opacity:1;border-width:3px}.xoff .xc em{color:inherit}
 `;document.head.appendChild(st)}
 
-/* ---------- Ablauf: Versteigerung ----------
-   Pro Runde kommt ein Spieler. Abwechselnd wird geboten (+1, +2, +5 €) oder gepasst.
-   Wer passt, überlässt den Spieler dem Höchstbietenden. Passen beide ohne Gebot, bleibt er übrig.
-   Wer eröffnet, muss mind. 1 € bieten (kein Passen ohne Gebot). Ist ein Team voll, bekommt das andere
-   die nächsten Spieler der Reihe nach für je 1 € – kein Weiterblättern, kein Aussuchen.
-   Allein spielt man gegen den Computer. Er bietet nach dem Ruf (Preis-Spalte im Pool):
+/* ---------- Ablauf: Punkte-Duell ----------
+   Pro Runde kommt ein Spieler. Abwechselnd wird erhöht (+1, +2, +5 Punkte) oder gepasst.
+   Wer passt, überlässt den Spieler dem anderen.
+   Wer eröffnet, muss mind. 1 Punkt geben (kein Passen vorher). Ist ein Team voll, bekommt das andere
+   die nächsten Spieler der Reihe nach zum festen Preis – kein Weiterblättern, kein Aussuchen.
+   Allein spielt man gegen den Computer. Er geht nach dem Ruf (Preis-Spalte im Pool):
    Hype-Spieler überschätzt er, alte Legenden unterschätzt er – wer mehr weiß, schlägt ihn. */
 S.tm=S.tm||{};const T=S.tm;T.games=T.games||0;T.names=T.names||['',''];T.wins=T.wins||0;
 let G=null,aiT=null;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pickR=a=>a[Math.random()*a.length|0];
 const full=t=>G.teams[t].length>=SLOTS;
-const cap=t=>G.budget[t]-(SLOTS-G.teams[t].length-1); // mind. 1 € pro noch freiem Platz bleibt übrig
+const cap=t=>G.budget[t]-(SLOTS-G.teams[t].length-1); // mind. 1 Punkt pro noch freiem Platz bleibt übrig
 const isAI=t=>G.mode==='solo'&&t===1;
 const TCOL=['#f4c400','#3dd6f5'];
 const GOAT=['Lionel Messi','Cristiano Ronaldo','Pelé','Diego Maradona'];
@@ -689,14 +691,14 @@ function nextLot(){
  G.used.add(p.n);G.lot++;G.cur=p;G.high=0;G.lead=-1;G.passes=0;G.raises=0;
  G.turn=G.solo>=0?G.solo:(G.lot+G.first)%2}
 function award(t,price){const p={...G.cur,paid:price,slot:slotFor(t,G.cur.p)};G.teams[t].push(p);G.budget[t]-=price;
- G.log=`${you(t)?'Du kaufst':G.names[t]+' kauft'} ${p.n} für ${price} €.`;
+ G.log=`${you(t)?'Du holst':G.names[t]+' holt'} ${p.n} für ${pt(price)}.`;
  const g=G.teams[t].filter(x=>GOAT.includes(x.n)).length;
- let e=GOAT.includes(p.n)?(g>=2?'🐐🐐 Zwei GOATs in einem Team – das ist unfair!':'🐐 Ein GOAT im Kader!'):NEGG[p.n]||(G.raises>=5?'🔥 Bieterkrieg gewonnen!':price>=8?'🤑 Rekordtransfer!':price===1&&G.solo<0?'💸 Für ’nen Euro – Schnäppchenjäger!':'');
+ let e=GOAT.includes(p.n)?(g>=2?'🐐🐐 Zwei GOATs in einem Team – das ist unfair!':'🐐 Ein GOAT im Kader!'):NEGG[p.n]||(G.raises>=5?'🔥 Heißes Duell gewonnen!':price>=8?'🚀 Rekordtransfer!':price===1&&G.solo<0?'🎁 Für nur 1 Punkt – Schnäppchen!':'');
  if(full(t))e=(e?e+' ':'')+'✅ Kader komplett!';
  G.egg=e;after()}
 function after(){nextLot();if(G.done)finishGame();else{drawPlay();aiMove()}}
 function bid(t,amt){if(t!==G.turn||G.solo>=0)return;const v=G.high+amt;if(v>cap(t))return;
- G.high=v;G.lead=t;G.passes=0;G.raises++;G.egg=G.raises===4?'🔥 Bieterkrieg!':G.raises===1?'':G.egg;G.log=`${you(t)?'Du bietest':G.names[t]+' bietet'} ${v} €.`;G.turn=1-t;
+ G.high=v;G.lead=t;G.passes=0;G.raises++;G.egg=G.raises===4?'🔥 Heißes Duell!':G.raises===1?'':G.egg;G.log=`${you(t)?'Du gibst':G.names[t]+' gibt'} ${pt(v)}.`;G.turn=1-t;
  if(cap(G.turn)<=G.high){award(t,v);return} // der andere kann nicht mehr mitgehen
  drawPlay();aiMove()}
 function pass(t){if(t!==G.turn||G.solo>=0||G.lead<0)return; // ohne Gebot oder als letztes Team: kein Passen
@@ -861,8 +863,8 @@ function pFinish(){pStop();PD.done=true;const k=PD.kind;PD.res=PD.teams.map(tm=>
  try{const fs=window.FanthronStats;if(fs){fs.track('game_end',{mode:'team',kind:k,style:'draft',variant:PD.mode,note:PD.res[0].sum,win:PD.win});fs.ask()}}catch{}
  if(PD.win>=0&&!(PD.mode==='solo'&&PD.win===1))setTimeout(()=>party(`${PD.names[PD.win]} · ${fmtV(k,PD.res[PD.win].sum)}`),250)}
 function pBox(t,reveal){const tm=PD.teams[t],k=PD.kind;
- return `<div class="xt${reveal&&PD.win===t?' win':''}" style="--tc:${TCOL[t]}"><h3>${esc(PD.names[t])}<span>${tm.length}/${PROUNDS}</span></h3><ol>${tm.map(p=>`<li>${pos(p.p)}<span>${esc(p.n)}</span><span></span>${reveal?`<span class="xs xv">${isCnt(k)?p.v+' '+KIND[k].ic:fmtV(k,p.v)}</span>`:'<span></span>'}</li>`).join('')}${Array.from({length:PROUNDS-tm.length},()=>`<li class="e"><span></span><span>frei</span><span></span><span></span></li>`).join('')}</ol>
- ${reveal?`<div class="xnote"><span class="num">${isCnt(k)?PD.res[t].sum:fmtV(k,PD.res[t].sum)}</span><small>${isCnt(k)?KIND[k].unit:k==='mw'?'Marktwert heute':'Ablöse'}</small></div>`:''}</div>`}
+ return `<div class="xt${reveal&&PD.win===t?' win':''}" style="--tc:${TCOL[t]}"><h3>${esc(PD.names[t])}<span>${tm.length}/${PROUNDS}</span></h3><ol>${tm.map(p=>`<li>${pos(p.p)}<span>${esc(p.n)}</span><span></span>${reveal?`<span class="xs xv">${isCnt(k)?p.v+' '+KIND[k].ic:(k==='mw'?numV(p.v):fmtV(k,p.v))}</span>`:'<span></span>'}</li>`).join('')}${Array.from({length:PROUNDS-tm.length},()=>`<li class="e"><span></span><span>frei</span><span></span><span></span></li>`).join('')}</ol>
+ ${reveal?`<div class="xnote"><span class="num">${numV(PD.res[t].sum)}</span><small>${isCnt(k)?KIND[k].unit:k==='mw'?'Marktwert-Punkte':'Mio. € Ablöse'}</small></div>`:''}</div>`}
 function pPlayHTML(){const k=PD.kind,ph=PD.phase,duo=PD.mode==='duo';
  const cards=`<div class="xoff">${PD.offer.map((p,i)=>{const tk=PD.used.has(p.n),who=tk?(PD.got[0]===p?0:1):-1;
   const can=!tk&&(ph==='race'||(ph==='pick'&&!(PD.mode==='solo'&&PD.picker===1)));
@@ -891,38 +893,38 @@ function pEndHTML(){const k=PD.kind,r=PD.res;let head,sub;
 
 /* ---------- Ansichten ---------- */
 const pos=p=>`<span class="xpos" style="--pc:${PCOL[p]}">${p}</span>`;
-const dealP=p=>p.paid<basePrice(p.s)?'Schnäppchen':p.paid>basePrice(p.s)+1?'Teuer bezahlt':'';
+const dealP=p=>p.paid<basePrice(p.s)?'Schnäppchen':p.paid>basePrice(p.s)+1?'Teuer':'';
 function scoreboard(){return `<div class="xsb">${G.teams.map((tm,t)=>{const f=full(t),free=SLOTS-tm.length,low=!f&&G.budget[t]<=free+1,g=tm.filter(x=>GOAT.includes(x.n)).length;
-  const tags=[g?'🐐'.repeat(g)+' GOAT':'',f?'✅ Kader komplett':'',low?'🪙 Knapp bei Kasse':'',!f&&tm.length>=3&&G.budget[t]>=12?'🦊 Sparfuchs':'',G.lead===t&&!G.done?'🔨 Höchstgebot':''].filter(Boolean);
-  return `<div class="xsc${G.turn===t&&!G.done?' on':''}${low?' low':''}${f?' full':''}" style="--tc:${TCOL[t]}"><div class="xn"><span>${esc(G.names[t])}</span>${G.turn===t&&!G.done?'<em>am Zug</em>':''}</div><div class="xb">${G.budget[t]} €</div><small>Budget übrig</small><small>Ausgegeben: ${spent(t)} € · Spieler ${tm.length}/${SLOTS}</small>${tags.length?`<div class="xtags">${tags.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div>`}).join('')}</div>`}
+  const tags=[g?'🐐'.repeat(g)+' GOAT':'',f?'✅ Kader komplett':'',low?'⚠️ Wenig Punkte':'',!f&&tm.length>=3&&G.budget[t]>=12?'🦊 Sparfuchs':'',G.lead===t&&!G.done?'👆 Liegt vorn':''].filter(Boolean);
+  return `<div class="xsc${G.turn===t&&!G.done?' on':''}${low?' low':''}${f?' full':''}" style="--tc:${TCOL[t]}"><div class="xn"><span>${esc(G.names[t])}</span>${G.turn===t&&!G.done?'<em>am Zug</em>':''}</div><div class="xb">${G.budget[t]} <span class="xpt">${G.budget[t]===1?'Punkt':'Punkte'}</span></div><small>Budget übrig</small><small>Verbraucht: ${spent(t)} · Spieler ${tm.length}/${SLOTS}</small>${tags.length?`<div class="xtags">${tags.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div>`}).join('')}</div>`}
 function statBox(t,reveal){const tm=G.teams[t],on=!G.done&&G.turn===t,k=G.kind;
- let h=`<div class="xt${on?' on':''}${reveal&&G.win===t?' win':''}" style="--tc:${TCOL[t]}"><h3>${esc(G.names[t])}<span>${reveal?'Werte in Gelb':'Budget '+G.budget[t]+' €'}</span></h3><ol>${tm.map(p=>`<li>${pos(p.p)}<span>${esc(p.n)}</span><span class="xd">${p.paid} €</span>${reveal?`<span class="xs xv">${isCnt(k)?p.v+' '+KIND[k].ic:fmtV(k,p.v)}</span>`:'<span></span>'}</li>`).join('')}${Array.from({length:SLOTS-tm.length},()=>`<li class="e"><span></span><span>frei</span><span></span><span></span></li>`).join('')}</ol>`;
- if(reveal){const r=G.res[t];h+=`<div class="xnote"><span class="num">${isCnt(k)?r.sum:fmtV(k,r.sum)}</span><small>${isCnt(k)?(r.sum===1?KIND[k].u1:KIND[k].unit):k==='mw'?'Marktwert heute':'Ablöse'}</small></div><p class="xcalc">Restbudget ${G.budget[t]} € (zählt nur bei Gleichstand)</p>`}
+ let h=`<div class="xt${on?' on':''}${reveal&&G.win===t?' win':''}" style="--tc:${TCOL[t]}"><h3>${esc(G.names[t])}<span>${reveal?'Werte in Gelb':'Budget '+pt(G.budget[t])}</span></h3><ol>${tm.map(p=>`<li>${pos(p.p)}<span>${esc(p.n)}</span><span class="xd">für ${p.paid}</span>${reveal?`<span class="xs xv">${isCnt(k)?p.v+' '+KIND[k].ic:(k==='mw'?numV(p.v):fmtV(k,p.v))}</span>`:'<span></span>'}</li>`).join('')}${Array.from({length:SLOTS-tm.length},()=>`<li class="e"><span></span><span>frei</span><span></span><span></span></li>`).join('')}</ol>`;
+ if(reveal){const r=G.res[t];h+=`<div class="xnote"><span class="num">${numV(r.sum)}</span><small>${isCnt(k)?(r.sum===1?KIND[k].u1:KIND[k].unit):k==='mw'?'Marktwert-Punkte':'Mio. € Ablöse'}</small></div><p class="xcalc">Restbudget ${pt(G.budget[t])} (zählt nur bei Gleichstand)</p>`}
  return h+'</div>'}
 function teamBox(t,reveal){if(isStat())return statBox(t,reveal);const tm=G.teams[t],on=!G.done&&G.turn===t;
  const at=k=>tm.find(x=>x.slot===k);
  const pl=Object.keys(SPOS).map(k=>{const p=at(k),[x,y]=SPOS[k];
   if(!p)return `<div class="xpl e" style="left:${x}%;top:${y}%"><span class="xdot">${k==='J'?'?':k}</span><small>${SLN[k]}</small></div>`;
   const d=reveal?dealP(p):'';
-  return `<div class="xpl" style="left:${x}%;top:${y}%;--pc:${PCOL[p.p]}"><span class="xdot">${p.p}</span><b>${esc(p.n)}</b><small>${p.paid} €${reveal?` · <span class="xs">${p.s}</span>`:''}</small>${d?`<span class="xd${d==='Teuer bezahlt'?' o':''}">${d}</span>`:''}</div>`}).join('');
- let h=`<div class="xt${on?' on':''}${reveal&&G.win===t?' win':''}" style="--tc:${TCOL[t]}"><h3>${esc(G.names[t])}<span>${reveal?'Stärke in Gelb':'Budget '+G.budget[t]+' €'}</span></h3><div class="xpitch" role="img" aria-label="Aufstellung ${esc(G.names[t])}"><i></i>${pl}</div>`;
+  return `<div class="xpl" style="left:${x}%;top:${y}%;--pc:${PCOL[p.p]}"><span class="xdot">${p.p}</span><b>${esc(p.n)}</b><small>${pt(p.paid)}${reveal?` · <span class="xs">${p.s}</span>`:''}</small>${d?`<span class="xd${d==='Teuer'?' o':''}">${d}</span>`:''}</div>`}).join('');
+ let h=`<div class="xt${on?' on':''}${reveal&&G.win===t?' win':''}" style="--tc:${TCOL[t]}"><h3>${esc(G.names[t])}<span>${reveal?'Stärke in Gelb':'Budget '+pt(G.budget[t])}</span></h3><div class="xpitch" role="img" aria-label="Aufstellung ${esc(G.names[t])}"><i></i>${pl}</div>`;
  if(reveal){const r=G.res[t];
   h+=`<div class="xnote"><span class="num">${fmt(r.note)}</span><small>${label(r.note)}</small></div>
-  <p class="xcalc">Ø Stärke ${fmt(r.avg)}${r.pen.map(x=>` · ${esc(x[0])} −${x[1]}`).join('')} → (${fmt(r.avg-r.minus)} − 75) ÷ 2 = ${fmt(r.base)} · Restbudget ${G.budget[t]} € → +${fmt(r.bonus)}${r.note>=10?' (höchstens 10)':''}</p>`}
+  <p class="xcalc">Ø Stärke ${fmt(r.avg)}${r.pen.map(x=>` · ${esc(x[0])} −${x[1]}`).join('')} → (${fmt(r.avg-r.minus)} − 75) ÷ 2 = ${fmt(r.base)} · Restbudget ${pt(G.budget[t])} → +${fmt(r.bonus)}${r.note>=10?' (höchstens 10)':''}</p>`}
  return h+'</div>'}
 function playHTML(){const t=G.turn,c=cap(t),p=G.cur,ai=isAI(t);
  let ctl;
- if(G.solo>=0)ctl=ai?`<p class="xlog">Der Computer überlegt …</p>`:`<div class="xbtns"><button class="btn" type="button" data-act="Xtake" style="grid-column:1/-1">Übernehmen für ${takeP(t)} €</button></div><p class="note">Ohne Gegenbieter gibt es den festen Preis. Wer jetzt kommt, gehört dir – kein Weiterblättern.</p>`;
+ if(G.solo>=0)ctl=ai?`<p class="xlog">Der Computer überlegt …</p>`:`<div class="xbtns"><button class="btn" type="button" data-act="Xtake" style="grid-column:1/-1">Übernehmen für ${pt(takeP(t))}</button></div><p class="note">Der andere kann nicht mitgehen, darum gilt ein fester Punktepreis. Wer jetzt kommt, gehört dir – kein Weiterblättern.</p>`;
  else if(ai)ctl=`<p class="xlog">Der Computer überlegt …</p>`;
- else ctl=`<div class="xbtns">${[1,2,5].map(a=>`<button class="btn" type="button" data-act="Xbid" data-a="${a}" ${G.high+a>c?'disabled':''}>${a===1?'Biete':'+'+a+' →'} ${G.high+a} €</button>`).join('')}${G.lead>=0?`<button class="btn xpass" type="button" data-act="Xpass">Passen – ${esc(G.names[G.lead])} bekommt ihn für ${G.high} €</button>`:'<p class="note" style="grid-column:1/-1;margin:0">Du eröffnest: mindestens 1 € bieten. Passt der andere, gehört der Spieler dir.</p>'}</div>`;
+ else ctl=`<div class="xbtns">${[1,2,5].map(a=>`<button class="btn" type="button" data-act="Xbid" data-a="${a}" aria-label="${pt(G.high+a)} geben" ${G.high+a>c?'disabled':''}>${G.high?`+${a} → ${G.high+a}`:pt(a)}</button>`).join('')}${G.lead>=0?`<button class="btn xpass" type="button" data-act="Xpass">Passen – ${esc(G.names[G.lead])} bekommt ihn für ${pt(G.high)}</button>`:'<p class="note" style="grid-column:1/-1;margin:0">Du fängst an: Wie viele Punkte ist er dir wert? Passt der andere, gehört der Spieler dir.</p>'}</div>`;
  return `<div class="xbar"><span class="badge" style="--acc:${ACC}">${ICON.shirt}Spieler ${G.lot}</span><span class="cnt">${isStat()?KIND[G.kind].ic+' '+KIND[G.kind].short+' · ':''}${G.mode==='duo'?'Zu zweit':'Gegen den Computer'} · je ${SLOTS} Spieler</span></div>
- <p class="xturn">${G.solo>=0?`<b>${esc(G.names[G.solo])}</b> ${G.solo===0&&G.mode==='solo'?'brauchst':'braucht'} noch ${SLOTS-G.teams[G.solo].length} Spieler – ${full(1-G.solo)?'das andere Team ist voll':`das andere Team hat keinen Platz für ${POS[p.p]}`}.`:`Am Zug: <b>${esc(G.names[t])}</b> · Budget ${G.budget[t]} € · höchstens ${c} € für diesen Spieler`}</p>
+ <p class="xturn">${G.solo>=0?`<b>${esc(G.names[G.solo])}</b> ${G.solo===0&&G.mode==='solo'?'brauchst':'braucht'} noch ${SLOTS-G.teams[G.solo].length} Spieler – ${full(1-G.solo)?'das andere Team ist voll':`das andere Team hat keinen Platz für ${POS[p.p]}`}.`:`Am Zug: <b>${esc(G.names[t])}</b> · Budget ${pt(G.budget[t])} · höchstens ${c} für diesen Spieler`}</p>
  ${scoreboard()}
- <div class="xlot" style="--pc:${PCOL[p.p]}">${pos(p.p)}<b>${esc(p.n)}</b><small>${esc(p.c)} · ${POS[p.p]}</small>${G.solo>=0?'':`<div class="xbid">${G.lead>=0?`Höchstgebot von ${esc(G.names[G.lead])}<strong>${G.high} €</strong>`:'Noch kein Gebot<strong>–</strong>'}</div>`}</div>
+ <div class="xlot" style="--pc:${PCOL[p.p]}">${pos(p.p)}<b>${esc(p.n)}</b><small>${esc(p.c)} · ${POS[p.p]}</small>${G.solo>=0?'':`<div class="xbid">${G.lead>=0?`Vorn: ${esc(G.names[G.lead])}<strong>${pt(G.high)}</strong>`:'Noch keine Punkte<strong>–</strong>'}</div>`}</div>
  <p class="xlog" role="status">${esc(G.log)}</p>${G.egg?`<p class="xegg">${esc(G.egg)}</p>`:''}
  ${ctl}
  <div class="xteams">${G.teams.map((_,k)=>teamBox(k,false)).join('')}</div>
- <p class="note">${isStat()?`${G.kind==='red'?'Die Platzverweise bleiben':G.kind==='yel'?'Die Gelben Karten bleiben':G.kind==='mw'?'Die Marktwerte bleiben':'Die Ablösesummen bleiben'} bis zum Schluss geheim. 5 Spieler, Positionen egal. Es gewinnt die höhere Summe, bei Gleichstand das Team mit mehr Restbudget. Pro freiem Platz muss 1 € übrig bleiben.`:'Die Stärke bleibt bis zum Schluss geheim. Jedes Team: 1 Torwart, 1 Abwehr, 1 Mittelfeld, 1 Sturm und 1 Joker (Feldspieler). Jeder übrige € bringt am Ende +0,1. Pro freiem Platz muss 1 € übrig bleiben.'}</p>
+ <p class="note">${isStat()?`${G.kind==='red'?'Die Platzverweise bleiben':G.kind==='yel'?'Die Gelben Karten bleiben':G.kind==='mw'?'Die Marktwerte bleiben':'Die Ablösesummen bleiben'} bis zum Schluss geheim. 5 Spieler, Positionen egal. Es gewinnt die höhere Summe, bei Gleichstand das Team mit mehr Restbudget. Pro freiem Platz muss 1 Punkt übrig bleiben.`:'Die Stärke bleibt bis zum Schluss geheim. Jedes Team: 1 Torwart, 1 Abwehr, 1 Mittelfeld, 1 Sturm und 1 Joker (Feldspieler). Jeder übrige Punkt bringt am Ende +0,1. Pro freiem Platz muss 1 Punkt übrig bleiben.'}</p>
  <div class="xend"><div class="acts"><button class="btn ghost" type="button" data-act="Xquit">Abbrechen</button></div></div>`}
 function drawPlay(){const r=$('xroot');if(r)r.innerHTML=playHTML();else go({v:'xplay'})}
 function endHTML(){const r=G.res,st=isStat(),k=G.kind;let head,sub;
@@ -931,16 +933,16 @@ function endHTML(){const r=G.res,st=isStat(),k=G.kind;let head,sub;
  if(G.mode==='solo')sub+=st?` Dein Rekord: ${fmtV(k,(T.sbest||{})[k]||0)} · Siege gegen den Computer: ${T.wins}.`:` Deine beste Note bisher: ${fmt(T.best)} · Siege gegen den Computer: ${T.wins}.`;
  return `<div class="xend"><h2>${esc(head)}</h2><p style="margin:0">${esc(sub)}</p>
  <div class="xteams">${G.teams.map((_,k)=>teamBox(k,true)).join('')}</div>
- <p class="note">${st?esc(KIND[k].src):'Stärke ist die Meinung der Fanthron-Redaktion (Spieler auf dem Höhepunkt der Karriere), keine offiziellen Werte. Note = (Ø Stärke − 75) ÷ 2, plus 0,1 pro übrigem € (höchstens +1). „Schnäppchen“ heißt: billiger ersteigert, als die Stärke wert ist.'}</p>
+ <p class="note">${st?esc(KIND[k].src):'Stärke ist die Meinung der Fanthron-Redaktion (Spieler auf dem Höhepunkt der Karriere), keine offiziellen Werte. Note = (Ø Stärke − 75) ÷ 2, plus 0,1 pro übrigem Punkt (höchstens +1). „Schnäppchen“ heißt: für weniger Punkte geholt, als die Stärke wert ist.'}</p>
  <div class="acts"><button class="btn" type="button" data-act="Ximg">Ergebnis als Bild</button><button class="btn ghost" type="button" data-act="Xcopy">Text kopieren</button><button class="btn ghost" type="button" data-act="Xagain">Revanche</button><button class="btn ghost" type="button" data-act="Xmodes">Andere Variante</button></div>
  <button class="repb" type="button" data-act="Xrep">⚑ ${st?(isCnt(k)?'Falsche Kartenzahl melden':'Marktwert melden, der nicht passt'):'Spielerwert melden, der nicht passt'}</button></div>`}
-const STY={auction:{ic:'🔨',name:'Versteigerung',sub:'20 € Spielgeld, ihr bietet abwechselnd um jeden Spieler'},draft:{ic:'⚡',name:'Schnell-Draft',sub:'Kein Geld – wer schneller ist, wählt zuerst'}};
+const STY={auction:{ic:'🎯',name:'Punkte-Duell',sub:BUDGET+' Punkte pro Team – wer mehr Punkte gibt, bekommt den Spieler'},draft:{ic:'⚡',name:'Schnell-Draft',sub:'Ohne Budget – wer schneller ist, wählt zuerst'}};
 function infoFor(k,st){
  if(st==='draft'&&k==='team')return `<span>Jede Runde wird eine <b>Mannschaft</b> genannt – ein Verein, ein Land oder die Ballon-d'Or-Sieger, <b>über alle Jahre</b>.</span><span><b>Zu zweit:</b> Wer zuerst auf seinen Buzzer drückt, tippt zuerst einen Spieler daraus (${FIRST_T} Sek.) und schnappt sich den Besten. Dann tippt der andere einen anderen (${SECOND_T} Sek.).</span><span><b>Allein:</b> Der Computer greift nach ein paar Sekunden zu – sei schneller.</span><span>Zeit um = Platz bleibt leer. Jeder Spieler nur einmal im Spiel. Nach ${DROUNDS} Runden zählt die geheime Stärke – Note 1 bis 10.</span>`;
  if(st==='draft')return `<span>${PROUNDS} Runden. Jede Runde liegen <b>${POFFER} Spieler</b> aus – ihre ${isCnt(k)?'Karten':'Werte'} bleiben geheim.</span><span><b>Zu zweit:</b> Wer zuerst auf seinen Buzzer drückt, wählt zuerst. Der andere nimmt einen aus dem Rest.</span><span><b>Allein:</b> Der Computer greift nach 2 bis 5 Sekunden zu – sei schneller.</span><span>${goalFor(k)}</span>`;
- if(k==='team')return `<span>Jedes Team hat <b>${BUDGET} € Spielgeld</b> für <b>${SLOTS} Spieler</b>.</span><span>Ein Spieler nach dem anderen kommt unter den Hammer. Ihr bietet abwechselnd – wer passt, überlässt ihn dem Höchstbietenden. Wer eröffnet, bietet mindestens 1 €.</span><span>Aufstellung: 1 Torwart, 1 Abwehr, 1 Mittelfeld, 1 Sturm und 1 Joker. Braucht nur noch ein Team eine Position, bekommt es den nächsten Spieler zum festen Preis.</span><span>Die Stärke bleibt geheim. Am Ende bekommt jedes Team eine Note von 1 bis 10. Jeder übrige € zählt +0,1 (höchstens +1).</span>`;
- return `<span><b>${BUDGET} € Spielgeld</b> für <b>${SLOTS} Spieler</b>, Positionen egal. Ihr bietet abwechselnd – wer passt, überlässt den Spieler dem Höchstbietenden.</span><span>${goalFor(k)}</span><span>Bei Gleichstand gewinnt das Team mit mehr Restbudget.</span>`}
-function goalFor(k){return k==='red'?'Gesucht sind die <b>größten Raubeine</b>: Am Ende werden die Platzverweise der ganzen Karriere (Rot und Gelb-Rot) zusammengezählt.':k==='yel'?'Gesucht sind die <b>größten Gelb-Sünder</b>: Am Ende werden die Gelben Karten der ganzen Karriere zusammengezählt (Stand 2024).':k==='mw'?'Gesucht sind die <b>wertvollsten Spieler von heute</b>: Am Ende wird ihr Marktwert zusammengezählt – 1 Mio. € = 1 € (Fanthron-Schätzung, Stand Dezember 2026).':'Gesucht sind die <b>teuersten Transfers</b>: Am Ende wird die höchste je gezahlte Ablöse zusammengezählt – 1 Mio. € = 1 €. Vorsicht: Manche Stars haben nie Ablöse gekostet.'}
+ if(k==='team')return `<span>Jedes Team hat <b>${BUDGET} Punkte</b> für <b>${SLOTS} Spieler</b>.</span><span>Ein Spieler nach dem anderen ist dran. Ihr erhöht abwechselnd die Punkte – wer passt, überlässt ihn dem anderen. Wer anfängt, gibt mindestens 1 Punkt.</span><span>Aufstellung: 1 Torwart, 1 Abwehr, 1 Mittelfeld, 1 Sturm und 1 Joker. Braucht nur noch ein Team eine Position, bekommt es den nächsten Spieler zum festen Preis.</span><span>Die Stärke bleibt geheim. Am Ende bekommt jedes Team eine Note von 1 bis 10. Jeder übrige Punkt zählt +0,1 (höchstens +1).</span>`;
+ return `<span><b>${BUDGET} Punkte</b> für <b>${SLOTS} Spieler</b>, Positionen egal. Ihr erhöht abwechselnd die Punkte – wer passt, überlässt den Spieler dem anderen.</span><span>${goalFor(k)}</span><span>Bei Gleichstand gewinnt das Team mit mehr Restbudget.</span>`}
+function goalFor(k){return k==='red'?'Gesucht sind die <b>größten Raubeine</b>: Am Ende werden die Platzverweise der ganzen Karriere (Rot und Gelb-Rot) zusammengezählt.':k==='yel'?'Gesucht sind die <b>größten Gelb-Sünder</b>: Am Ende werden die Gelben Karten der ganzen Karriere zusammengezählt (Stand 2024).':k==='mw'?'Gesucht sind die <b>wertvollsten Spieler von heute</b>: Am Ende wird ihr Marktwert zusammengezählt – 1 Punkt entspricht etwa 1 Mio. € (Fanthron-Schätzung, Stand Dezember 2026).':'Gesucht sind die <b>teuersten Transfers</b>: Am Ende wird die höchste je gezahlte Ablöse zusammengezählt, in echten Mio. €. Vorsicht: Manche Stars haben nie Ablöse gekostet.'}
 function renderT(v){const C0='Wer baut die bessere Mannschaft?';
  const k=KIND[T.kind]?T.kind:'team',st=STY[T.style]?T.style:'auction',Ck=crumb(C0+' › '+KIND[k].name);
  if(v==='xplay'&&G&&!G.done)return Ck+`<div id="xroot">${playHTML()}</div>`;
@@ -959,11 +961,11 @@ function renderT(v){const C0='Wer baut die bessere Mannschaft?';
   <div class="sec">Zu zweit an einem Handy</div>
   <div class="xnames"><label class="sr" for="xn1">Name Spieler 1</label><input id="xn1" maxlength="16" placeholder="Spieler 1" value="${esc(T.names[0]||'')}"><label class="sr" for="xn2">Name Spieler 2</label><input id="xn2" maxlength="16" placeholder="Spieler 2" value="${esc(T.names[1]||'')}"></div>
   <button class="play" type="button" data-act="Xduo">Zu zweit spielen</button>
-  <div class="sec">Allein</div><div class="tiles"><button class="tile big" type="button" data-act="Xsolo" style="--tacc:${ACC}"><span class="ti">${ICON.shirt}</span><span><b>Gegen den Computer</b><small>${dk?'Er greift nach ein paar Sekunden zu – du musst schneller sein':k==='team'?'Er bietet nach dem Ruf der Spieler – nicht nach ihrer echten Stärke':'Er bietet nach dem Ruf – nicht nach den echten Zahlen'}${rec}</small></span></button></div>
+  <div class="sec">Allein</div><div class="tiles"><button class="tile big" type="button" data-act="Xsolo" style="--tacc:${ACC}"><span class="ti">${ICON.shirt}</span><span><b>Gegen den Computer</b><small>${dk?'Er greift nach ein paar Sekunden zu – du musst schneller sein':k==='team'?'Er entscheidet nach dem Ruf der Spieler – nicht nach ihrer echten Stärke':'Er entscheidet nach dem Ruf – nicht nach den echten Zahlen'}${rec}</small></span></button></div>
   <p class="note">Online gegen Freunde kommt nach dem Start der echten Seite.</p>`}
  const groups=[...new Set(Object.values(KIND).map(x=>x.grp))];
- return `<h1>Wer baut die bessere Mannschaft?</h1><p class="setq">Wähle ein Thema. Danach entscheidest du: Schnell-Draft oder Versteigerung.</p>
- ${groups.map(g=>`<div class="sec">${esc(g)}</div><div class="tiles">${Object.keys(KIND).filter(x=>KIND[x].grp===g).map(x=>`<button class="tile big" type="button" data-act="Xtopic" data-k="${x}" style="--tacc:${x==='red'?'#d62828':x==='yel'?'#e0b000':x==='team'?ACC:'#2b7a9e'}"><span class="ti xem">${KIND[x].ic}</span><span><b>${esc(KIND[x].name)}</b><small>${esc(KIND[x].sub.replace('ersteigert','holt'))}</small></span></button>`).join('')}</div>`).join('')}`}
+ return `<h1>Wer baut die bessere Mannschaft?</h1><p class="setq">Wähle ein Thema. Danach entscheidest du: Schnell-Draft oder Punkte-Duell.</p>
+ ${groups.map(g=>`<div class="sec">${esc(g)}</div><div class="tiles">${Object.keys(KIND).filter(x=>KIND[x].grp===g).map(x=>`<button class="tile big" type="button" data-act="Xtopic" data-k="${x}" style="--tacc:${x==='red'?'#d62828':x==='yel'?'#e0b000':x==='team'?ACC:'#2b7a9e'}"><span class="ti xem">${KIND[x].ic}</span><span><b>${esc(KIND[x].name)}</b><small>${esc(KIND[x].sub)}</small></span></button>`).join('')}</div>`).join('')}`}
 function tAct(a,b){const k=KIND[T.kind]?T.kind:'team',st=STY[T.style]?T.style:'auction';
  if(a==='Xtopic'){T.kind=b.dataset.k;save(S);go({v:'xset'})}
  else if(a==='Xstyle'){T.style=b.dataset.s;save(S);go({v:'xset'})}
@@ -1002,14 +1004,14 @@ const teamLine=t=>G.teams[t].map(p=>`${p.p} ${p.n}`).join(', ');
 const isD=()=>NAV().v==='xdend'&&DR&&DR.res;
 const isP=()=>NAV().v==='xpend'&&PD&&PD.res;
 /* Für Rote Karten, Marktwert und Schnell-Draft: Teams als Liste statt Spielfeld */
-function listData(){if(isP()){const k=PD.kind,r=PD.res;return{title:KIND[k].name+' · Draft',names:PD.names,win:PD.win,solo:PD.mode==='solo',score:r.map(x=>isCnt(k)?String(x.sum):fmtV(k,x.sum)),unit:isCnt(k)?KIND[k].unit:k==='mw'?'Marktwert heute':'Ablöse',rows:PD.teams.map(tm=>tm.map(p=>[p.n,fmtV(k,p.v)])),foot:`${PROUNDS} Runden Schnell-Draft · ${PD.mode==='duo'?'Zu zweit':'Gegen den Computer'}`,beat:`Schlag meine ${fmtV(k,PD.mode==='solo'?r[0].sum:Math.max(r[0].sum,r[1].sum))}!`}}
+function listData(){if(isP()){const k=PD.kind,r=PD.res;return{title:KIND[k].name+' · Draft',names:PD.names,win:PD.win,solo:PD.mode==='solo',score:r.map(x=>numV(x.sum)),unit:isCnt(k)?KIND[k].unit:k==='mw'?'Marktwert-Punkte':'Mio. € Ablöse',rows:PD.teams.map(tm=>tm.map(p=>[p.n,fmtV(k,p.v)])),foot:`${PROUNDS} Runden Schnell-Draft · ${PD.mode==='duo'?'Zu zweit':'Gegen den Computer'}`,beat:`Schlag meine ${fmtV(k,PD.mode==='solo'?r[0].sum:Math.max(r[0].sum,r[1].sum))}!`}}
  if(isD()){const r=DR.res;return{title:'Schnell-Draft',names:DR.names,win:DR.win,solo:DR.mode==='solo',score:r.map(x=>fmt(x.note)),unit:'von 10',rows:DR.teams.map(tm=>tm.map(p=>[p.empty?'—':p.n,p.empty?'leer':p.p+' · '+p.s])),foot:`${DROUNDS} Runden · ${DR.mode==='duo'?'Zu zweit':'Gegen den Computer'}`,beat:`Schlag meine Note ${fmt(DR.mode==='solo'?r[0].note:Math.max(r[0].note,r[1].note))}!`}}
- const k=G.kind,r=G.res;return{title:KIND[k].name,names:G.names,win:G.win,solo:G.mode==='solo',score:r.map(x=>isCnt(k)?String(x.sum):fmtV(k,x.sum)),unit:isCnt(k)?KIND[k].unit:k==='mw'?'Marktwert heute':'Ablöse',rows:G.teams.map(tm=>tm.map(p=>[p.n,fmtV(k,p.v)])),foot:`${BUDGET} € Budget · ${SLOTS} Spieler · ${G.mode==='duo'?'Zu zweit':'Gegen den Computer'}`,beat:`Schlag meine ${fmtV(k,G.mode==='solo'?r[0].sum:Math.max(r[0].sum,r[1].sum))}!`}}
+ const k=G.kind,r=G.res;return{title:KIND[k].name,names:G.names,win:G.win,solo:G.mode==='solo',score:r.map(x=>numV(x.sum)),unit:isCnt(k)?KIND[k].unit:k==='mw'?'Marktwert-Punkte':'Mio. € Ablöse',rows:G.teams.map(tm=>tm.map(p=>[p.n,fmtV(k,p.v)])),foot:`${BUDGET} Punkte Budget · ${SLOTS} Spieler · ${G.mode==='duo'?'Zu zweit':'Gegen den Computer'}`,beat:`Schlag meine ${fmtV(k,G.mode==='solo'?r[0].sum:Math.max(r[0].sum,r[1].sum))}!`}}
 async function copyText(b){if(isD()||isP()||isStat()){const d=listData();let t=`Fanthron · ${d.title}\n`;d.names.forEach((n,k)=>{t+=`${n}: ${d.score[k]} ${d.unit} (${d.rows[k].map(x=>x[0]).join(', ')})\n`});t+=`${d.foot}\n${d.beat} fanthron.de`;
   try{await navigator.clipboard.writeText(t);b.textContent='Kopiert!'}catch{b.textContent='Kopieren nicht möglich'}setTimeout(()=>b.textContent='Text kopieren',1800);return}
  const r=G.res;let t='Fanthron · Wer baut die bessere Mannschaft?\n';
  G.teams.forEach((_,k)=>{t+=`${G.names[k]}: ${fmt(r[k].note)}/10 (${teamLine(k)})\n`});
- t+=`${BUDGET} € Budget · ${SLOTS} Spieler\n${beatT()} fanthron.de`;
+ t+=`${BUDGET} Punkte Budget · ${SLOTS} Spieler\n${beatT()} fanthron.de`;
  try{await navigator.clipboard.writeText(t);b.textContent='Kopiert!'}catch{b.textContent='Kopieren nicht möglich'}setTimeout(()=>b.textContent='Text kopieren',1800)}
 async function makeListImage(){
  try{await document.fonts.load('900 80px Archivo');await document.fonts.load('600 40px Inter')}catch{}
@@ -1026,8 +1028,8 @@ async function makeListImage(){
  d.names.forEach((nm,k)=>{const y=top+k*(bh+30),win=d.win===k;
   rr(c,90,y,W-180,bh,32);c.fillStyle=win?'rgba(244,255,95,.12)':'rgba(255,255,255,.06)';c.fill();if(win){c.lineWidth=5;c.strokeStyle='#f4c400';c.stroke()}
   c.textAlign='left';c.fillStyle=TCOL[k];fit(nm,900,52,30,520);c.fillText(nm,140,y+90);
-  c.textAlign='right';c.fillStyle='#f4ff5f';fit(d.score[k],900,100,50,300);c.fillText(d.score[k],W-140,y+105);
-  c.fillStyle='rgba(255,255,255,.7)';c.font='600 30px Inter, sans-serif';c.fillText(d.unit,W-140,y+145);
+  c.textAlign='right';c.fillStyle='#f4ff5f';fit(d.score[k],900,100,50,300);c.fillText(d.score[k],W-140,y+98);
+  c.fillStyle='rgba(255,255,255,.7)';c.font='600 30px Inter, sans-serif';c.fillText(d.unit,W-140,y+150);
   d.rows[k].forEach((row,i)=>{const ry=y+215+i*78;rr(c,130,ry-50,W-260,66,16);c.fillStyle='rgba(0,0,0,.35)';c.fill();
    c.textAlign='left';c.fillStyle='#fff';let fs=36;do{c.font=`700 ${fs}px Inter, sans-serif`;fs-=2}while(c.measureText(row[0]).width>520&&fs>20);c.fillText(row[0],160,ry-5);
    c.textAlign='right';c.fillStyle='#f4ff5f';c.font='800 32px Archivo, sans-serif';c.fillText(row[1],W-160,ry-5)})});
@@ -1062,7 +1064,7 @@ async function makeTeamImage(){if(isD()||isP()||isStat())return makeListImage();
    const tw=Math.max(c.measureText(p.n).width,120)+36;rr(c,cx-tw/2,cy-34,tw,78,18);c.fillStyle='rgba(0,0,0,.6)';c.fill();
    c.fillStyle=PCOL[p.p];c.beginPath();c.arc(cx-tw/2+2,cy-34+2,14,0,Math.PI*2);c.fill();
    c.fillStyle='#fff';c.fillText(p.n,cx,cy);c.fillStyle='#f4ff5f';c.font='800 26px Archivo, sans-serif';c.fillText(`${p.p} · ${p.s}`,cx,cy+32)})});
- c.textAlign='center';c.fillStyle='rgba(255,255,255,.8)';c.font='600 40px Inter, sans-serif';c.fillText(`${BUDGET} € Budget · ${SLOTS} Spieler · ${G.mode==='duo'?'Zu zweit':'Gegen den Computer'}`,W/2,1678);
+ c.textAlign='center';c.fillStyle='rgba(255,255,255,.8)';c.font='600 40px Inter, sans-serif';c.fillText(`${BUDGET} Punkte Budget · ${SLOTS} Spieler · ${G.mode==='duo'?'Zu zweit':'Gegen den Computer'}`,W/2,1678);
  const ft=`${beatT()} fanthron.de`;let fs=50;do{c.font=`900 ${fs}px Archivo, sans-serif`;fs-=2}while(c.measureText(ft).width>820&&fs>24);const pw=c.measureText(ft).width+100;c.fillStyle='#f4c400';rr(c,W/2-pw/2,1710,pw,110,55);c.fill();c.fillStyle='#111';c.fillText(ft,W/2,1782);
  return cv}
 async function shareImg(){const cv=await makeTeamImage();
