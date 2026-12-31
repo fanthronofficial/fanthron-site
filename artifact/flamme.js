@@ -26,7 +26,7 @@ window.FanthronLegend=[
  ['lg14',3,'Wer war der erste Trainer der deutschen Nationalmannschaft?','Otto Nerz|Sepp Herberger|Helmut Schön|Fritz Walter','Nach Olympia 1936 übernahm Sepp Herberger.','Wikipedia „Otto Nerz“']];
 
 window.FanthronFlame=function(X){
-const {S,save,esc,$,go,crumb,today,yesterday,dkey,dayNum,report}=X;
+const {S,tile,save,esc,$,go,crumb,today,yesterday,dkey,dayNum,report}=X;
 /* ---------- Frage des Tages: eine pro Tag ab FQ_START, für alle gleich. Einige hängen am Datum (Geburtstage) – Reihenfolge nicht ändern.
    Danach (und davor) rotieren feste Fragen aus dem Quiz (FQ_SETS bewusst fest, neue Vereine verschieben nichts). ---------- */
 const FQ_START=Date.UTC(2027,0,2)/864e5;
@@ -121,15 +121,17 @@ function head(bump){const st=cur(),on=S.last===today(),f=$('fire');if(!f)return;
 /* ---------- Startseite ---------- */
 function msg(){const m=S.fmsg;if(!m)return '';
  return `<div class="fmsg" role="status"><span aria-hidden="true">${m.k==='saved'?'🧊':'💨'}</span><p>${m.k==='saved'?`<b>Deine Flamme lebt noch.</b> ${m.n===1?'Eine Auszeit hat':'Zwei Auszeiten haben'} deine ${T(m.st)} gerettet.`:`<b>Deine Flamme ist aus.</b> Es waren ${T(m.st)}. Alles Freigeschaltete bleibt, heute geht es neu los.`}</p><button type="button" data-act="Fx" aria-label="Hinweis schließen">✕</button></div>`}
-function strip(){const st=cur(),n=next(),p=n?Math.round(100*st/n.d):100;
- return `<button class="fstrip" type="button" data-act="Fopen"><span class="fbig${S.last===today()?'':' off'}" aria-hidden="true">🔥</span><span class="ftx"><b>${st?T(st)+' Flamme':'Flamme anzünden'}</b><small>${esc(nextLine())}</small><span class="fbar"><i style="width:${p}%"></i></span></span><span class="fgo" aria-hidden="true">›</span></button>`}
+/* Kacheln der Startseite. Die Frage klappt unter ihrer Kachel auf (fqo). */
+let fqo=false;
+const homeFire=()=>{const st=cur();return tile({em:`<span class="${S.last===today()?'':'off'}">🔥</span>`,name:st?T(st)+' Flamme':'Flamme anzünden',sub:nextLine(),acc:'#ff9f2e',act:'Fopen'})};
+const homeQ=()=>{const a=S.fd[today()];return tile({em:a?'✅':'❓',name:'Frage des Tages',sub:a?(a.ok?'Heute richtig':'Heute beantwortet'):'',go:a?'':'Beantworten',acc:'#1d3f91',act:'Fqo',attr:` aria-expanded="${fqo}" aria-controls="fq"`})};
 function card(){const n=dayNum(),d=today(),q=fqOf(n),o=mix(q[3].split('|'),n),right=q[3].split('|')[0],a=S.fd[d]&&S.fd[d].i===q[0]?S.fd[d]:null;
- return `<section class="fq" id="fq" data-d="${d}" data-n="${n}" aria-labelledby="fqT"><div class="k">Frage des Tages</div><h2 id="fqT">${esc(q[2])}</h2>
+ return `<section class="fq" id="fq"${fqo?'':' hidden'} data-d="${d}" data-n="${n}" aria-labelledby="fqT"><div class="k">Frage des Tages</div><h2 id="fqT">${esc(q[2])}</h2>
  <div class="opts" role="group" aria-label="Antworten">${o.map((x,i)=>`<button class="opt${a?(x===right?' right':x===a.a?' wrong':''):''}" type="button" data-act="Fq" data-k="${i}" ${a?'disabled':''}><span class="ok2">${'ABCD'[i]}</span><span>${esc(x)}</span></button>`).join('')}</div>
  ${a?`<div class="qfb ${a.ok?'good':'bad'}" role="status"><b>${a.ok?'Richtig!':'Leider falsch.'}</b> ${a.ok?'':`Richtig ist: ${esc(right)}. `}${esc(q[4])}<small>Quelle: ${esc(q[5])}</small></div>
  <p class="fqs">${fqStat()} Morgen kommt die nächste Frage.</p><div class="fqa"><button class="btn" type="button" data-act="Fshare">Freunde fragen</button><button class="repb" type="button" data-act="Frep">⚑ Fehler melden</button></div>`:''}</section>`}
 const fqStat=()=>{const v=Object.values(S.fd),c=v.filter(x=>x.ok).length;return `Du hast ${c} von ${v.length} ${v.length===1?'Tagesfrage':'Tagesfragen'} richtig.`};
-const homeTop=()=>msg(),homeBottom=()=>strip()+card();
+const homeTop=()=>msg();
 
 /* ---------- Seite „Flamme“ ---------- */
 function week(){let h='';for(let i=6;i>=0;i--){const k=back(i),w=new Date();w.setDate(w.getDate()-i);const c=S.days[k]?'on':S.frz.includes(k)?'fz':i?'no':'now';
@@ -164,13 +166,15 @@ function act(a,b){
  else if(a==='Fbonus'){if(S.best>=7)X.play(false,window.FanthronBonus)}
  else if(a==='Fleg'){if(S.best>=30)go({v:'qsetup',topic:'qleg'})}
  else if(a==='Fdz'){S.dz=b.dataset.k;save(S);applyDz();document.querySelectorAll('[data-act=Fdz]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ else if(a==='Fqo'){fqo=!fqo;$('fq').hidden=!fqo;b.setAttribute('aria-expanded',fqo);if(fqo)$('fq').scrollIntoView({block:'nearest'})}
  else if(a==='Fshare')share(b);
  else if(a==='Frep'){const q=fqOf(+$('fq').dataset.n);report({kind:'Frage des Tages',id:q[0],title:q[2],text:`Richtig laut Fanthron: ${q[3].split('|')[0]}\nAntworten: ${q[3].split('|').join(' / ')}\nErklärung: ${q[4]}`,src:q[5]})}
  else if(a==='Fq'){const el=$('fq'),n=+el.dataset.n,d=el.dataset.d;if(d!==today()){el.outerHTML=card();return}/* Seite lag über Mitternacht offen */
   if(S.fd[d]&&S.fd[d].i===fqOf(n)[0])return;const q=fqOf(n),o=mix(q[3].split('|'),n)[+b.dataset.k],ok=o===q[3].split('|')[0];
-  S.fd[d]={i:q[0],a:o,ok};save(S);el.outerHTML=card();$('fq').querySelector('.btn').focus({preventScroll:true});
+  S.fd[d]={i:q[0],a:o,ok};save(S);el.outerHTML=card();document.querySelector('[data-act=Fqo]').outerHTML=homeQ();$('fq').querySelector('.btn').focus({preventScroll:true});
   window.FanthronStats?.track('game_end',{mode:'frage',topic:q[0],n:ok?1:0,of:1})}}
 function checkHash(){if(location.hash!=='#frage')return false;try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ fqo=true;const q=$('fq');if(q){q.hidden=false;document.querySelector('[data-act=Fqo]')?.setAttribute('aria-expanded',true)}
  const f=()=>$('fq')?.scrollIntoView({block:'start'});f();document.fonts?.ready.then(f);return true}
 
 const st=document.createElement('style');st.textContent=`
@@ -179,12 +183,8 @@ const st=document.createElement('style');st.textContent=`
 .fmsg{display:flex;gap:12px;align-items:center;margin:14px 0 0;padding:10px 6px 10px 14px;border-radius:14px;border:2px solid var(--line)}
 .fmsg p{margin:0;flex:1;font-size:15px;line-height:1.4}.fmsg>span{font-size:24px}
 .fmsg button{flex:none;width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:16px;cursor:pointer}
-.fstrip{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:12px 16px;text-align:left;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
-.fstrip:hover{border-color:var(--ink)}.fbig{font-size:34px;line-height:1}.off{filter:grayscale(1);opacity:.55}
+.off{filter:grayscale(1);opacity:.55}
 .fire.off{filter:none;opacity:1}
-.ftx{flex:1}.ftx b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:19px;line-height:1.2}.ftx small{display:block;font-size:14px;color:var(--soft)}
-.fbar{display:block;height:8px;margin-top:8px;border-radius:4px;background:var(--line);overflow:hidden}.fbar i{display:block;height:100%;border-radius:4px;background:#ff9600}
-.fgo{font-size:26px;color:var(--soft)}
 .fq{margin-top:12px;padding:18px;border-radius:18px;border:2px solid var(--line);background:var(--card);scroll-margin-top:12px}
 .fq .k{font-size:13px;font-weight:600;color:var(--soft)}
 .fq h2{font-family:Inter,system-ui,sans-serif;font-stretch:100%;font-size:clamp(19px,4.6vw,23px);line-height:1.3;font-weight:600;margin:4px 0 0;text-wrap:pretty}
@@ -207,8 +207,8 @@ const st=document.createElement('style');st.textContent=`
 .fcel h2{text-align:center!important;font-size:30px!important}.fcel p{font-size:16px;color:var(--ink)}
 .fcx{padding:14px 0 6px;font-size:84px;line-height:1}.fcx svg{display:block;width:84px;margin:0 auto -8px;animation:fdrop .6s .25s cubic-bezier(.2,1.4,.4,1) both}.fcx span{display:inline-block;animation:fpop .6s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes fdrop{from{opacity:0;transform:translateY(-60px)}}@keyframes fpop{from{opacity:0;transform:scale(.3)}}
-:is(.fstrip,.fmsg button):focus-visible{outline:3px solid #f4c400;outline-offset:2px}
+.fmsg button:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
 `;document.head.appendChild(st);
 applyDz();
-return{settle,cur,done,endLine,head,homeTop,homeBottom,page,celebrate,act,checkHash,REW};
+return{settle,cur,done,endLine,head,homeTop,homeQ,homeFire,card,page,celebrate,act,checkHash,REW};
 };

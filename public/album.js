@@ -87,7 +87,7 @@ const SAY={
  'brehme':['🥶','Elf Meter, null Nerven.'],
  'eusebio':['🐆','Der Panther ist los.']
 };
-window.FanthronAlbum=({S,save,esc,go,crumb,$,nav,LISTS,isTeam,TOPICS,rank})=>{
+window.FanthronAlbum=({S,tile,save,esc,go,crumb,$,nav,LISTS,isTeam,TOPICS,rank})=>{
 /* Sonderkarten: [id, Name, Unterzeile, Fakt, Bedingung, Prüfung]. Je zwei Quellen, geprüft am 31.12.2026:
    Beckenbauer: fifa.com, dfb.de · Maradona: fifa.com, web.de · Jaschin: si.com, Wikipedia · Iniesta: guinnessworldrecords.com, evangelisch.de
    Götze: tt.com, si.com · Brehme: dfb.de, fifa.com · Maldini: uefa.com, acmilan.com · Eusébio: espn.com, uefa.com */
@@ -145,9 +145,8 @@ function render(){const f=nav().f||'all',ok=(h)=>f==='all'||(f==='has')===!!h;
  <div class="chips" role="group" aria-label="Karten filtern">${fb('all','Alle')}${fb('has','Gesammelt')}${fb('miss','Fehlt noch')}</div>
  ${secs||'<p class="setq">Hier ist noch nichts. Spiel eine Liste im Ranking, dann füllt sich dein Album.</p>'}
  <p class="note">Dein Album ist nur auf diesem Gerät gespeichert.</p>`}
-/* nach render(): Kachel auf der Startseite */
-function after(v){check();if(v!=='home')return;const b=document.createElement('button');b.type='button';b.className='tile albh';b.dataset.act='Aopen';b.style.setProperty('--tacc','#b8860b');
- b.innerHTML=`<span class="ti" aria-hidden="true">🏅</span><span><b>Sammelalbum</b><small>${count()} von ${TOTAL} Legenden-Karten</small></span>`;$('start').append(b)}
+const tileH=()=>{check();return tile({em:'🏅',nm:'Sammel&shy;album',name:'Sammelalbum',sub:`${count()} von ${TOTAL} Karten`,acc:'#0f6b4f',act:'Aopen'})};
+function after(){check()}
 function sheet(cls,h){document.querySelector('.sheet')?.remove();const last=document.activeElement,d=document.createElement('div');d.className='sheet';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','acT');
  d.innerHTML=`<div class="box abox ${cls}">${h}<div class="acts"><button class="btn ghost" type="button" data-x>Schließen</button></div></div>`;
  const close=()=>{d.remove();last?.focus?.()};
@@ -163,7 +162,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 const st=document.createElement('style');st.textContent=`
 .ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
 .ac{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:176px;min-width:0;padding:14px;border-radius:14px;border:3px solid var(--ab);background:var(--panel);background-image:radial-gradient(120% 70% at 50% -10%,var(--ag),transparent 65%);color:#e9f2ea;font:inherit;text-align:left}
-button.ac{cursor:pointer}button.ac:focus-visible,.albh:focus-visible,.albt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button.ac{cursor:pointer}button.ac:focus-visible,.albt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .ac.g,.abox.g{--ab:#e8b923;--ag:#e8b92355}.ac.s,.abox.s{--ab:#b9c4cc;--ag:#b9c4cc40}.ac.b,.abox.b{--ab:#b0713a;--ag:#b0713a45}.ac.x,.abox.x{--ab:#f4ff5f;--ag:#f4ff5f3a}
 .ac b{font-family:Archivo,sans-serif;font-stretch:100%;font-weight:900;font-size:19px;line-height:1.1;overflow-wrap:anywhere;hyphens:auto}
 .ac{position:relative}.ae{position:absolute;top:10px;right:12px;font-size:26px;line-height:1}.ac:not(.off)>small:first-of-type{padding-right:34px;min-height:28px;overflow-wrap:anywhere}
@@ -177,6 +176,6 @@ button.ac{cursor:pointer}button.ac:focus-visible,.albh:focus-visible,.albt:focus
 .abox{border:4px solid var(--ab)}.sheet .box.abox h2{text-align:center;font-size:30px}.sheet .abox .aft{color:var(--ink);font-size:17px}
 .arl{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;text-align:left;font-size:14px}.arl li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--line)}
 .albe{margin-top:16px;padding-top:14px;border-top:2px solid var(--line)}.albe p{margin:2px 0 10px}
-.albh{margin-top:14px;min-height:76px}.albh .ti{font-size:24px}
+
 .albt{position:fixed;z-index:24;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;width:min(calc(100% - 24px),420px);padding:12px 16px;border-radius:14px;border:2px solid #f4ff5f;background:#0b2216;color:#fff;font:inherit;font-size:15px;text-align:left;cursor:pointer;box-shadow:0 14px 40px -10px #000c}.albt b{display:block;color:#f4ff5f}.albt>span:first-child{font-size:26px}`;document.head.append(st);
-return{end,render,after}};
+return{end,render,after,tile:tileH}};

@@ -3,7 +3,7 @@
    Spieler und Hinweise stehen in secret-data.js (tools/secret_build.py). Stand nur im Gerät: S.gs[Montag]={g:[[Tag,Tipp],…],ok:Tag}.
    Wird von index.html mit FanthronSecret({...}) gestartet. Views beginnen mit 'g', Aktionen mit 'G'. */
 window.FanthronSecret=function(X){
-const {S,save,esc,go,crumb,party,$,report,norm,lev,tol,SITE}=X;
+const {S,tile,save,esc,go,crumb,party,$,report,norm,lev,tol,SITE}=X;
 const DATA=window.FANTHRON_SECRET||{start:'2027-01-04',weeks:[]};
 const PTS=[100,80,60,40,30,20];
 const DAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
@@ -27,11 +27,6 @@ const isHit=(p,g)=>{const n=norm(g);return keysOf(p).some(k=>k===n||(n.length>=4
 let msg=null;
 
 function css(){if($('gcss'))return;const s=document.createElement('style');s.id='gcss';s.textContent=`
-.gcard{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:16px;border-radius:18px;border:2px solid var(--line);background:light-dark(#fff,#0f2a1b);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.gcard:hover{border-color:var(--ink)}.gcard:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
-.gcard .gq{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--panel);color:var(--lite);font:900 32px/1 Archivo,sans-serif}
-.gcard b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:20px;line-height:1.15}
-.gcard small{display:block;font-size:14px;line-height:1.4;color:var(--soft);margin-top:3px}
 .gbox{margin-top:14px;padding:18px;border-radius:18px;background:var(--panel);color:#e9f2ea;background-image:radial-gradient(120% 80% at 50% -20%,#ffffff1c,transparent 60%)}
 .gname{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:clamp(26px,7.4vw,40px);line-height:1.1;color:var(--lite);margin:0;overflow-wrap:anywhere}
 .gsub{margin:4px 0 0;font-size:14px;color:#ffffffb8}
@@ -52,15 +47,15 @@ function css(){if($('gcss'))return;const s=document.createElement('style');s.id=
 css();
 
 /* Karte auf der Startseite */
-function card(){const {w,d}=now();let t;
+function card(){const {w,d}=now();let t,open=false;
  if(w>=DATA.weeks.length||!DATA.weeks.length)return '';
  if(w<0)t=`Startet am Montag, ${dm(START)}. Jeden Tag ein neuer Hinweis.`;
  else{const s=st(w),done=s.ok!==undefined,today=s.g.some(x=>x[0]===d);
   t=d===6?`Heute ist Auflösung${done?`: du hattest ${pts(w)} Punkte`:''}.`
    :done?`Gelöst am ${DAYS[s.ok]}: ${pts(w)} Punkte. Auflösung am Sonntag.`
    :today?'Dein Tipp für heute ist weg. Morgen kommt der nächste Hinweis.'
-   :`Hinweis ${d+1} von 6 ist da. Heute gibt es ${PTS[d]} Punkte.`}
- return `<button class="gcard" type="button" data-act="Gopen"><span class="gq" aria-hidden="true">?</span><span><b>Geheimspieler der Woche</b><small>${t}</small></span></button>`}
+   :(open=true,`Hinweis ${d+1} von 6 ist da. Heute gibt es ${PTS[d]} Punkte.`)}
+ return tile({em:'🕵️',nm:'Geheim&shy;spieler',name:'Geheimspieler',sub:t.split(/(?<!\d)\. /)[0].replace(/\.$/,''),go:open?'Tippen':'',acc:'#4a2a86',act:'Gopen'})}
 
 const testBar=()=>!TEST?'':`<div class="gtest"><b>Nur in der Vorschau:</b> Tag auswählen<br><select id="gtday" aria-label="Testtag">${DATA.weeks.map((_,w)=>DAYS.map((n,d)=>`<option value="${w*7+d}"${testDay===w*7+d?' selected':''}>Woche ${w+1}, ${n}</option>`).join('')).join('')}</select><button class="btn ghost" type="button" data-act="Gtest">Tag ansehen</button> <button class="btn ghost" type="button" data-act="Greset">Tipps löschen</button></div>`;
 

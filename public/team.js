@@ -2,7 +2,7 @@
    Spielerpool oben (eigene Bewertung, keine Fremddaten), Ablauf darunter.
    Wird von index.html mit FanthronTeam({...}) gestartet. Views beginnen mit 'x', Aktionen mit 'X'. */
 window.FanthronTeam=function(X){
-const {S,save,esc,go,crumb,ICON,rr,party,$}=X;const NAV=X.nav;
+const {S,tile,save,esc,go,crumb,ICON,rr,party,$}=X;const NAV=X.nav;
 ICON.shirt='<svg viewBox="0 0 24 24"><path d="M8.5 3 3 6l2.2 5 2.3-1.1V21h9V9.9l2.3 1.1L21 6l-5.5-3c-.6 1.6-1.9 2.6-3.5 2.6S9.1 4.6 8.5 3z" fill="#fff"/></svg>';
 
 /* ---------- Spielerpool ----------
@@ -646,7 +646,7 @@ if(!document.getElementById('xstyle3')){const st=document.createElement('style')
 .xdai div{height:8px;border-radius:999px;background:var(--line);overflow:hidden}.xdai i{display:block;height:100%;width:0;background:#3dd6f5}
 .xdgot{margin:6px 0 0;padding:8px 12px;border-radius:12px;border-left:6px solid var(--tc);background:light-dark(#fff,#ffffff0d);font-size:16px}
 .xt li .xv{min-width:44px}
-.tile .xem{font-size:26px;background:transparent}.xsty .tile{position:relative}.xsty .tile[aria-pressed=true]{border-color:#f4c400;box-shadow:0 0 0 2px #f4c40066}.xok{position:absolute;top:10px;right:12px;font-weight:900;color:#1f9a4f;font-size:20px}
+.prow .xem{font-size:26px;background:transparent}.xsty .prow{position:relative}.xsty .prow[aria-pressed=true]{border-color:#f4c400;box-shadow:0 0 0 2px #f4c40066}.xok{position:absolute;top:10px;right:12px;font-weight:900;color:#1f9a4f;font-size:20px}
 .xoff .xc{min-height:110px}.xoff .xc.tk{opacity:1;border-width:3px}.xoff .xc em{color:inherit}
 `;document.head.appendChild(st)}
 
@@ -954,16 +954,16 @@ function renderT(v){const C0='Wer baut die bessere Mannschaft?';
   const rec=k==='team'?(dk?(T.dbest?` · Bestnote ${fmt(T.dbest)}`:''):(T.best?` · Bestnote ${fmt(T.best)}`:'')):((T.sbest||{})[k]?` · Rekord ${fmtV(k,T.sbest[k])}`:'');
   return Ck+`<h1>${KIND[k].ic} ${esc(KIND[k].name)}</h1>
   <div class="sec">Spielweise</div>
-  <div class="tiles xsty">${Object.keys(STY).map(x=>`<button class="tile" type="button" data-act="Xstyle" data-s="${x}" aria-pressed="${st===x}" style="--tacc:${st===x?'#f4c400':'var(--line)'}"><span class="ti xem">${STY[x].ic}</span><span><b>${STY[x].name}</b><small>${k==='team'&&x==='draft'?'Verein oder Land wird genannt – wer zuerst einen Spieler tippt, bekommt ihn':STY[x].sub}</small></span>${st===x?'<span class="xok">✓</span>':''}</button>`).join('')}</div>
+  <div class="prows xsty">${Object.keys(STY).map(x=>`<button class="prow" type="button" data-act="Xstyle" data-s="${x}" aria-pressed="${st===x}" style="--tacc:${st===x?'#f4c400':'var(--line)'}"><span class="ti xem">${STY[x].ic}</span><span><b>${STY[x].name}</b><small>${k==='team'&&x==='draft'?'Verein oder Land wird genannt – wer zuerst einen Spieler tippt, bekommt ihn':STY[x].sub}</small></span>${st===x?'<span class="xok">✓</span>':''}</button>`).join('')}</div>
   <div class="xinfo">${infoFor(k,st)}</div>
   <div class="sec">Zu zweit an einem Handy</div>
   <div class="xnames"><label class="sr" for="xn1">Name Spieler 1</label><input id="xn1" maxlength="16" placeholder="Spieler 1" value="${esc(T.names[0]||'')}"><label class="sr" for="xn2">Name Spieler 2</label><input id="xn2" maxlength="16" placeholder="Spieler 2" value="${esc(T.names[1]||'')}"></div>
   <button class="play" type="button" data-act="Xduo">Zu zweit spielen</button>
-  <div class="sec">Allein</div><div class="tiles"><button class="tile big" type="button" data-act="Xsolo" style="--tacc:${ACC}"><span class="ti">${ICON.shirt}</span><span><b>Gegen den Computer</b><small>${dk?'Er greift nach ein paar Sekunden zu – du musst schneller sein':k==='team'?'Er bietet nach dem Ruf der Spieler – nicht nach ihrer echten Stärke':'Er bietet nach dem Ruf – nicht nach den echten Zahlen'}${rec}</small></span></button></div>
+  <div class="sec">Allein</div><div class="prows"><button class="prow" type="button" data-act="Xsolo" style="--tacc:${ACC}"><span class="ti">${ICON.shirt}</span><span><b>Gegen den Computer</b><small>${dk?'Er greift nach ein paar Sekunden zu – du musst schneller sein':k==='team'?'Er bietet nach dem Ruf der Spieler – nicht nach ihrer echten Stärke':'Er bietet nach dem Ruf – nicht nach den echten Zahlen'}${rec}</small></span></button></div>
   <p class="note">Online gegen Freunde kommt nach dem Start der echten Seite.</p>`}
  const groups=[...new Set(Object.values(KIND).map(x=>x.grp))];
  return `<h1>Wer baut die bessere Mannschaft?</h1><p class="setq">Wähle ein Thema. Danach entscheidest du: Schnell-Draft oder Versteigerung.</p>
- ${groups.map(g=>`<div class="sec">${esc(g)}</div><div class="tiles">${Object.keys(KIND).filter(x=>KIND[x].grp===g).map(x=>`<button class="tile big" type="button" data-act="Xtopic" data-k="${x}" style="--tacc:${x==='red'?'#d62828':x==='yel'?'#e0b000':x==='team'?ACC:'#2b7a9e'}"><span class="ti xem">${KIND[x].ic}</span><span><b>${esc(KIND[x].name)}</b><small>${esc(KIND[x].sub.replace('ersteigert','holt'))}</small></span></button>`).join('')}</div>`).join('')}`}
+ ${groups.map(g=>`<div class="sec">${esc(g)}</div><div class="tiles">${Object.keys(KIND).filter(x=>KIND[x].grp===g).map(x=>tile({k:x,act:'Xtopic',em:KIND[x].ic,name:KIND[x].name,sub:KIND[x].sub.replace('ersteigert','holt'),acc:x==='red'?'#d62828':x==='yel'?'#e0b000':x==='team'?'#0f7a5a':'#2b7a9e'})).join('')}</div>`).join('')}`}
 function tAct(a,b){const k=KIND[T.kind]?T.kind:'team',st=STY[T.style]?T.style:'auction';
  if(a==='Xtopic'){T.kind=b.dataset.k;save(S);go({v:'xset'})}
  else if(a==='Xstyle'){T.style=b.dataset.s;save(S);go({v:'xset'})}
