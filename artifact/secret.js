@@ -47,15 +47,15 @@ function css(){if($('gcss'))return;const s=document.createElement('style');s.id=
 css();
 
 /* Karte auf der Startseite */
-function card(){const {w,d}=now();let t;
+function card(){const {w,d}=now();let t,open=false;
  if(w>=DATA.weeks.length||!DATA.weeks.length)return '';
  if(w<0)t=`Startet am Montag, ${dm(START)}. Jeden Tag ein neuer Hinweis.`;
  else{const s=st(w),done=s.ok!==undefined,today=s.g.some(x=>x[0]===d);
   t=d===6?`Heute ist Auflösung${done?`: du hattest ${pts(w)} Punkte`:''}.`
    :done?`Gelöst am ${DAYS[s.ok]}: ${pts(w)} Punkte. Auflösung am Sonntag.`
    :today?'Dein Tipp für heute ist weg. Morgen kommt der nächste Hinweis.'
-   :`Hinweis ${d+1} von 6 ist da. Heute gibt es ${PTS[d]} Punkte.`}
- return tile({em:'🕵️',nm:'Geheim&shy;spieler',name:'Geheimspieler',sub:t.split(/(?<!\d)\. /)[0].replace(/\.$/,''),acc:'#4a2a86',act:'Gopen'})}
+   :(open=true,`Hinweis ${d+1} von 6 ist da. Heute gibt es ${PTS[d]} Punkte.`)}
+ return tile({em:'🕵️',nm:'Geheim&shy;spieler',name:'Geheimspieler',sub:t.split(/(?<!\d)\. /)[0].replace(/\.$/,''),go:open?'Tippen':'',acc:'#4a2a86',act:'Gopen'})}
 
 const testBar=()=>!TEST?'':`<div class="gtest"><b>Nur in der Vorschau:</b> Tag auswählen<br><select id="gtday" aria-label="Testtag">${DATA.weeks.map((_,w)=>DAYS.map((n,d)=>`<option value="${w*7+d}"${testDay===w*7+d?' selected':''}>Woche ${w+1}, ${n}</option>`).join('')).join('')}</select><button class="btn ghost" type="button" data-act="Gtest">Tag ansehen</button> <button class="btn ghost" type="button" data-act="Greset">Tipps löschen</button></div>`;
 

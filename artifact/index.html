@@ -114,6 +114,10 @@ h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:14px 0 8px;font-weight
 .tile small{display:block;font-size:14px;line-height:1.3;hyphens:auto;-webkit-hyphens:auto;margin-top:3px}
 .tile .cnt2{font-weight:600}
 .tile:disabled{cursor:default;background:var(--line);color:var(--soft)}
+.tile .pr{display:block;height:6px;margin-top:8px;border-radius:3px;background:#ffffff4d;overflow:hidden}.tile .pr i{display:block;height:100%;border-radius:3px;background:#fff}
+.tile .go{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;background:#f4c400;color:#111;font-weight:700;font-size:14px;line-height:1.3}
+.lucky,.nextl{display:block;width:100%;min-height:54px;font-size:17px;margin:12px 0 0;line-height:1.25}
+.dl{display:flex;flex-wrap:wrap;gap:0 18px}
 .tiles.cls{grid-template-columns:repeat(3,1fr)}
 .tile.cl{min-height:92px;padding:11px;border-radius:14px;gap:4px}
 .tile .ab{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:22px;line-height:1.1}
@@ -121,7 +125,7 @@ h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:14px 0 8px;font-weight
 .tile.cl small{font-size:12px;margin-top:2px}
 @media(max-width:599px){.tiles:not(.cls,.home)>.tile:last-child:nth-child(odd),.home>.tile:last-child:nth-child(even){grid-column:1/-1;min-height:104px}}
 @media(min-width:600px){.tiles{grid-template-columns:repeat(3,1fr)}.tiles.cls{grid-template-columns:repeat(5,1fr)}.tiles.home{grid-template-columns:repeat(4,1fr)}}
-:is(.setq,h1,.chips)+.tiles{margin-top:12px}
+:is(.setq,h1,.chips,.lucky)+.tiles{margin-top:12px}
 @media(max-width:350px){.tile{padding:12px}.tile b{font-size:17px}.tile.cl{padding:9px}.tile .ab{font-size:19px}.tile.cl b{font-size:12px}}
 .find{width:100%;min-height:48px;margin:6px 0 0;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 .find:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
@@ -287,7 +291,8 @@ html:has(.menu[open]){overflow:hidden}
 <h2 id="endT"></h2>
 <p id="endS" style="margin:0"></p>
 <div id="endF"></div>
-<div class="acts"><button class="btn" id="img" type="button">Ergebnis als Bild</button><button class="btn" id="rduel" type="button">Freund herausfordern</button><button class="btn ghost" id="copy" type="button">Text kopieren</button><button class="btn ghost" id="again" type="button">Nochmal spielen</button><button class="btn ghost" id="back" type="button">Andere Liste</button></div>
+<button class="btn nextl" id="nextl" type="button"></button>
+<div class="acts"><button class="btn ghost" id="img" type="button">Ergebnis als Bild</button><button class="btn ghost" id="rduel" type="button">Freund herausfordern</button><button class="btn ghost" id="copy" type="button">Text kopieren</button><button class="btn ghost" id="again" type="button">Nochmal spielen</button><button class="btn ghost" id="back" type="button">Andere Liste</button></div>
 </div>
 <p class="src" id="src"></p>
 <button class="repb" id="rep" type="button" hidden>⚑ Fehler in dieser Liste melden</button>
@@ -622,12 +627,16 @@ const TOPICS=[
    {id:'bar',name:'FC Barcelona',sub:'In Arbeit',ic:'ball',acc:'#a50044'}]}];
 const BONUS=window.FanthronBonus;const byId=id=>LISTS.find(l=>l.id===id)||(BONUS&&BONUS.id===id?BONUS:undefined);
 let nav={v:'home'};
+const topN=ids=>{const g=ids.filter(id=>S.rk[id]!=null).length,N=ids.length;return{n:g===N?`✓ Alle ${N} gespielt`:g?`${g} von ${N} gespielt`:N+(N===1?' Liste':' Listen'),pr:g/N}};
 const crumb=(txt)=>`<div class="crumb"><button class="backb" type="button" data-act="back">← Zurück</button><span>${txt}</span></div>`;
 /* Kachelfarbe: weiße Schrift, Farbe bei Bedarf so weit abgedunkelt, dass sie lesbar bleibt; helle Farben (Gelb) bekommen dunkle Schrift */
 const lum=c=>{const [r,g,b]=c.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
 const tcol=hex=>{const h=hex.length===4?hex.replace(/[^#]/g,'$&$&'):hex;let c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));if(lum(c)>.3)return{bg:h,dk:true};while(1.05/(lum(c)+.05)<4.6)c=c.map(x=>x*.96);return{bg:`rgb(${c.map(Math.round).join(' ')})`}};
-/* Kachel: ic = Symbol aus ICON oder em = Emoji, ab = Vereinskürzel (kleine Kachel), n = Anzahl, cnt = eigener Stand, act leer = „Bald“ */
-const tile=o=>{const c=tcol(o.acc||'#1f7a3f');return `<button class="tile${o.ab?' cl':''}${c.dk?' dk':''}" type="button" ${o.act?`data-act="${o.act}" ${o.k?`data-k="${o.k}"`:`data-id="${o.id||''}"`}`:'disabled'}${o.ab?` data-find="${esc((o.ab+' '+o.name).toLowerCase())}"`:''}${o.attr||''} style="--tacc:${c.bg}">${o.ab?`<span class="ab" aria-hidden="true">${o.ab}</span>`:`<span class="ti" aria-hidden="true">${o.em||ICON[o.ic]||ICON.ball}</span>`}<span class="tx"><b>${o.nm||esc(o.name)}</b>${o.n||o.sub?`<small>${esc(o.n||o.sub)}</small>`:''}${o.cnt?`<small class="cnt2">${esc(o.cnt)}</small>`:''}</span></button>`};
+/* Kachel: ic = Symbol aus ICON oder em = Emoji, ab = Vereinskürzel (kleine Kachel), n = Anzahl, cnt = eigener Stand, pr = Fortschritt 0 bis 1, go = gelber Knopf für etwas, das heute offen ist, act leer = „Bald“ */
+const tile=o=>{const c=tcol(o.acc||'#1f7a3f');return `<button class="tile${o.ab?' cl':''}${c.dk?' dk':''}" type="button" ${o.act?`data-act="${o.act}" ${o.k?`data-k="${o.k}"`:`data-id="${o.id||''}"`}`:'disabled'}${o.ab?` data-find="${esc((o.ab+' '+o.name).toLowerCase())}"`:''}${o.attr||''} style="--tacc:${c.bg}">${o.ab?`<span class="ab" aria-hidden="true">${o.ab}</span>`:`<span class="ti" aria-hidden="true">${o.em||ICON[o.ic]||ICON.ball}</span>`}<span class="tx"><b>${o.nm||esc(o.name)}</b>${o.n||o.sub?`<small>${esc(o.n||o.sub)}</small>`:''}${o.cnt?`<small class="cnt2">${esc(o.cnt)}</small>`:''}${o.pr?`<span class="pr" aria-hidden="true"><i style="width:${Math.round(o.pr*100)}%"></i></span>`:''}${o.go?`<span class="go">${o.go}</span>`:''}</span></button>`};
+/* Bestes Ergebnis je Ranking-Liste (nur auf diesem Gerät) und die nächste Liste: erst ungespielte in Reihenfolge des Tagesplans, dann die schwächste */
+S.rk=S.rk||{};
+const nextList=()=>{const o=[...new Set([...PLAN,...LISTS.map(l=>l.id)])].map(id=>LISTS.find(l=>l.id===id)).filter(l=>l&&l!==L&&l!==dailyList());return o.find(l=>S.rk[l.id]==null)||o.sort((a,b)=>S.rk[a.id]/a.p.length-S.rk[b.id]/b.p.length)[0]};
 const setLine=()=>`${S.time?S.time+' Sekunden':'Ohne Zeit'} · ${S.hints?'mit Tipps':'ohne Tipps'}`;
 function render(){
  if(nav.v[0]!=='x')MX.stopT();document.body.dataset.v=nav.v;updTabs();
@@ -637,19 +646,18 @@ function render(){
  if(v==='home'){
   const dl=dailyList(),played=S.days[today()];
   h=`<h1 class="sr">Wie gut kennst du Fußball?</h1>${FL.homeTop()}
-  <div class="day"><div class="k">Tagesliste von heute · für alle gleich</div><div class="t">${esc(dl.tab)}</div>
+  <div class="day"><div class="k">${played?`✓ Tagesliste: ${played.n} von ${played.N} geschafft`:'Tagesliste von heute · für alle gleich'}</div><div class="t">${esc(played?'Als Nächstes: '+nextList().tab:dl.tab)}</div>
   ${played?'':'<p class="dhow">Errate die Top 5. Drei Fehlversuche, Tipps helfen dir.</p>'}
-  <button class="play" type="button" data-act="daily">${played?'Nochmal üben':'▶ Jetzt spielen'}</button>
-  ${played?`<div><small>Heute: ${played.n}/${played.N} geschafft. Nochmal zählt als Übung.</small></div>`:''}
-  <button class="linkb" type="button" data-act="dailySetup">${setLine()} · ändern</button></div>
+  <button class="play" type="button" data-act="${played?'next':'daily'}">▶ ${played?'Weiter':'Jetzt spielen'}</button>
+  <div class="dl"><button class="linkb" type="button" data-act="dailySetup">${setLine()} · ändern</button>${played?'<button class="linkb" type="button" data-act="daily">Tagesliste nochmal</button>':''}</div></div>
   <div class="tiles home">${FL.homeQ()}${GX.card()}${FL.card()}${FL.homeFire()}${AL.tile()}</div>`;
  }else if(v==='topics'){
-  h=`<h1>Ranking</h1><p class="setq">Wähle ein Thema. Jede Liste: fünf Namen erraten, drei Fehlversuche.</p>
-  <div class="tiles">${TOPICS.map(t=>tile({...t,n:t.ids.length+' Listen',nm:t.id==='nt'?'National&shy;teams':'',act:'topic'})).join('')}</div>`;
+  h=`<h1>Ranking</h1><p class="setq">Wähle ein Thema. Jede Liste: fünf Namen erraten, drei Fehlversuche.</p><button class="btn lucky" type="button" data-act="next">▶ Direkt spielen: ${esc(nextList().tab)}</button>
+  <div class="tiles">${TOPICS.map(t=>tile({...t,...topN(t.ids),nm:t.id==='nt'?'National&shy;teams':'',act:'topic'})).join('')}</div>`;
  }else if(v==='clubs'){
   const t=TOPICS.find(x=>x.id===nav.topic);
   h=crumb('Ranking › '+esc(t.name))+`<h1>${esc(t.name)}</h1><p class="setq">Wähle deinen Verein.</p>
-  <div class="tiles">${t.clubs.map(c=>tile({...c,n:c.ids?c.ids.length+(c.ids.length===1?' Liste':' Listen'):'Bald',act:c.ids?'club':null})).join('')}</div>`;
+  <div class="tiles">${t.clubs.map(c=>tile({...c,...(c.ids?topN(c.ids):{n:'Bald'}),act:c.ids?'club':null})).join('')}</div>`;
  }else if(v==='lists'){
   const t=TOPICS.find(x=>x.id===nav.topic),c=nav.club&&t.clubs?t.clubs.find(x=>x.id===nav.club):null;
   const all=(c||t).ids.map(byId),f=nav.f||'all',both=all.some(isTeam)&&all.some(l=>!isTeam(l));
@@ -657,7 +665,7 @@ function render(){
   const fb=(k,txt)=>`<button class="tab" type="button" data-act="filt" data-f="${k}" aria-pressed="${f===k}">${txt}</button>`;
   h=crumb('Ranking › '+esc(t.name)+(c?' › '+esc(c.name):''))+`<h1>${esc(c?c.name:t.name)}</h1>
   ${both?`<div class="chips" role="group" aria-label="Listen filtern">${fb('all','Alle')}${fb('p','Spieler')}${fb('t','Vereine & Länder')}</div>`:''}
-  <div class="tiles">${shown.map(l=>tile({id:l.id,name:l.tab,nm:esc(t.id==='cl'?l.tab.replace(/^Champions League: /,''):l.tab).replace('Rekordtor','Rekord&shy;tor'),ic:l.ic,acc:l.acc,act:'list'})).join('')}</div>`;
+  <div class="tiles">${shown.map(l=>tile({id:l.id,name:l.tab,nm:esc(t.id==='cl'?l.tab.replace(/^Champions League: /,''):l.tab).replace('Rekordtor','Rekord&shy;tor'),n:S.rk[l.id]==null?'':(S.rk[l.id]===l.p.length?'✓ ':'Bestwert ')+S.rk[l.id]+'/'+l.p.length,ic:l.ic,acc:l.acc,act:'list'})).join('')}</div>`;
  }else if(v==='setup'){
   const l=nav.daily?dailyList():byId(nav.list);
   const tp=nav.daily?null:TOPICS.find(x=>x.id===nav.topic),cl=tp&&nav.club&&tp.clubs?tp.clubs.find(x=>x.id===nav.club):null;
@@ -695,6 +703,7 @@ $('start').addEventListener('click',e=>{const b=e.target.closest('[data-act]');i
  else if(a==='filt')go({...nav,f:b.dataset.f});
  else if(a==='list')go({v:'setup',topic:nav.topic,club:nav.club,f:nav.f,list:b.dataset.id});
  else if(a==='daily')play(true);
+ else if(a==='next')play(false,nextList());
  else if(a==='dailySetup')go({v:'setup',daily:true});
  else if(a==='time'){S.time=+b.dataset.t;save(S);render()}
  else if(a==='hints'){S.hints=b.dataset.h==='1';save(S);render()}
@@ -766,6 +775,7 @@ function draw(pop){
 function giveHint(){const i=L.p.findIndex((_,k)=>!found.has(k)&&!hints.has(k));if(i>=0)hints.add(i);return i}
 function finish(){if(done)return;done=true;stopTimer();$('timer').classList.remove('low');$('guess').disabled=true;$('give').disabled=true;draw();
  const n=found.size,N=L.p.length,all=n===N;
+ S.rk[L.id]=Math.max(S.rk[L.id]||0,n);save(S);$('nextl').textContent='▶ Nächste Liste: '+nextList().tab;
  const fr=ranked?FL.done({n,N,id:L.id}):null;if(fr)fireUpd(true);
  $('endT').textContent=all?'Perfekt – Thron gesichert!':n>=3?`${n} von ${N} – stark!`:`${n} von ${N}`;
  let s=all?'Du kennst die Liste komplett.':'Die fehlenden Namen sind jetzt auf der Tafel aufgedeckt.';
@@ -784,6 +794,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();if(done)return;const 
  if(lives>0&&useHints){const h=giveHint();$('msg').textContent=h>=0?`Nicht auf der Liste. Tipp für Platz ${rank(L.p[h],h)} ist aufgedeckt.`:'Nicht auf der Liste.'}else $('msg').textContent='Nicht auf der Liste.';
  $('msg').className='msg bad';draw();if(lives<=0)finish();});
 $('give').addEventListener('click',finish);
+$('nextl').addEventListener('click',()=>play(false,nextList()));
 $('again').addEventListener('click',()=>start(L,false));
 $('rep').addEventListener('click',()=>report({kind:'Ranking-Liste',id:L.id,title:L.tab,text:L.q+'\n'+L.p.map((pl,i)=>`${rank(pl,i)}. ${pl[0]} – ${pl[1]} ${L.unit}`).join('\n'),src:L.src}));
 

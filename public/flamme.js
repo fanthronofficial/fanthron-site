@@ -124,7 +124,7 @@ function msg(){const m=S.fmsg;if(!m)return '';
 /* Kacheln der Startseite. Die Frage klappt unter ihrer Kachel auf (fqo). */
 let fqo=false;
 const homeFire=()=>{const st=cur();return tile({em:`<span class="${S.last===today()?'':'off'}">🔥</span>`,name:st?T(st)+' Flamme':'Flamme anzünden',sub:nextLine(),acc:'#ff9f2e',act:'Fopen'})};
-const homeQ=()=>{const a=S.fd[today()];return tile({em:a?'✅':'❓',name:'Frage des Tages',sub:a?(a.ok?'Heute richtig':'Heute beantwortet'):'Heute offen',acc:'#1d3f91',act:'Fqo',attr:` aria-expanded="${fqo}" aria-controls="fq"`})};
+const homeQ=()=>{const a=S.fd[today()];return tile({em:a?'✅':'❓',name:'Frage des Tages',sub:a?(a.ok?'Heute richtig':'Heute beantwortet'):'',go:a?'':'Beantworten',acc:'#1d3f91',act:'Fqo',attr:` aria-expanded="${fqo}" aria-controls="fq"`})};
 function card(){const n=dayNum(),d=today(),q=fqOf(n),o=mix(q[3].split('|'),n),right=q[3].split('|')[0],a=S.fd[d]&&S.fd[d].i===q[0]?S.fd[d]:null;
  return `<section class="fq" id="fq"${fqo?'':' hidden'} data-d="${d}" data-n="${n}" aria-labelledby="fqT"><div class="k">Frage des Tages</div><h2 id="fqT">${esc(q[2])}</h2>
  <div class="opts" role="group" aria-label="Antworten">${o.map((x,i)=>`<button class="opt${a?(x===right?' right':x===a.a?' wrong':''):''}" type="button" data-act="Fq" data-k="${i}" ${a?'disabled':''}><span class="ok2">${'ABCD'[i]}</span><span>${esc(x)}</span></button>`).join('')}</div>
