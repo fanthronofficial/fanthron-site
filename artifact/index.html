@@ -314,6 +314,8 @@ html:has(.menu[open]){overflow:hidden}
 <script src="flamme.js"></script>
 <script src="quiz.js"></script>
 <script src="team.js"></script>
+<script src="secret-data.js"></script>
+<script src="secret.js"></script>
 
 <style>
 /* Bild-Vorschau */
@@ -577,6 +579,7 @@ const MODES=[{id:'home',tab:'Start',name:'Tagesliste',v:'home',svg:TI('<path d="
  {id:'quiz',tab:'Quiz',name:'Quiz',v:'qtopics',svg:TI('<circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 1 1 4 2.6c-.9.5-1.3 1-1.3 2"/><path d="M12 16.8v.1"/>')},
  {id:'club',tab:'Verein',name:'Kenne deinen Verein',v:'qk',svg:TI('<path d="M12 3l8 2.5v6c0 5-3.4 8-8 9.8-4.6-1.8-8-4.8-8-9.8v-6z"/>')},
  {id:'team',tab:'Mannschaft',name:'Wer baut die bessere Mannschaft?',v:'xhome',svg:TI('<path d="M8.5 3.5L3 6.5l1.8 4.6 2.2-.7v10h10v-10l2.2.7L21 6.5l-5.5-3a3.6 3.6 0 0 1-7 0z"/>')},
+ {id:'secret',name:'Geheimspieler der Woche',v:'gweek',svg:TI('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>')},
  {id:'duel',name:'Vereinsduell',svg:TI('<path d="M4 4l11 11M20 4L9 15M4 17l3 3M20 17l-3 3M6 18l3-3M18 18l-3-3"/>')}];
 const TOPICS=[
  {id:'cl',name:'Champions League',sub:'Tore, Titel, Finals, Rekordspieler',ic:'ball',acc:'#1f5fd1',ids:['cl','clt','clv','cln','clfin','clc','cls','clco']},
@@ -606,7 +609,7 @@ function render(){
   ${played?'':'<p class="dhow">Errate die Top 5. Drei Fehlversuche, Tipps helfen dir.</p>'}
   <button class="play" type="button" data-act="daily">${played?'Nochmal üben':'▶ Jetzt spielen'}</button>
   <div><small>${played?`Heute: ${played.n}/${played.N} geschafft – nochmal zählt als Übung`:'Heute noch nicht gespielt'} · ${setLine()}</small></div>
-  <button class="linkb" type="button" data-act="dailySetup">Zeit und Tipps einstellen</button></div>${FL.homeBottom()}`;
+  <button class="linkb" type="button" data-act="dailySetup">Zeit und Tipps einstellen</button></div>${FL.homeBottom()}${GX.card()}`;
  }else if(v==='topics'){
   h=`<h1>Ranking</h1><p class="setq">Wähle ein Thema. Jede Liste: fünf Namen erraten, drei Fehlversuche.</p>
   <div class="tiles">${TOPICS.map(t=>tile({...t,sub:t.sub+' · '+t.ids.length+' Listen',big:true,act:'topic'})).join('')}</div>`;
@@ -635,6 +638,7 @@ function render(){
  if(v==='flame')h=FL.page();
  if(v[0]==='q')h=QZ.renderQ(v);
  if(v[0]==='x')h=MX.renderT(v);
+ if(v[0]==='g')h=GX.renderG();
  $('start').innerHTML=h;scrollTo({top:0});
 }
 /* Zurück: jeder Wechsel bekommt einen Verlaufseintrag, damit auch der Zurück-Knopf von Handy/Browser eine Ebene hochgeht */
@@ -645,6 +649,7 @@ $('start').addEventListener('click',e=>{const b=e.target.closest('[data-act]');i
  if(a[0]==='F'){FL.act(a,b);return}
  if(a[0]==='Q'){QZ.qAct(a,b);return}
  if(a[0]==='X'){MX.tAct(a,b);return}
+ if(a[0]==='G'){GX.gAct(a,b);return}
  if(a==='back'&&nav.v[0]==='x'){MX.tBack();return}
  if(a==='back'&&nav.v[0]==='q'){QZ.qBack();return}
  if(a==='back')go(nav.v==='setup'?(nav.daily?{v:'home'}:{v:'lists',topic:nav.topic,club:nav.club,f:nav.f}):nav.v==='lists'?(nav.club?{v:'clubs',topic:nav.topic}:{v:'topics'}):nav.v==='clubs'?{v:'topics'}:{v:'home'});
@@ -658,7 +663,7 @@ $('start').addEventListener('click',e=>{const b=e.target.closest('[data-act]');i
  else if(a==='hints'){S.hints=b.dataset.h==='1';save(S);render()}
  else if(a==='play')play(!!nav.daily,nav.daily?null:byId(nav.list));});
 /* Untere Leiste und Seitenmenü */
-const section=()=>{const v=nav.v;return v==='flame'||nav.topic==='qleg'?'home':v[0]==='x'?'team':v==='qk'||v[0]==='q'&&nav.k?'club':v[0]==='q'?'quiz':v==='home'||nav.daily?'home':'ranking'};
+const section=()=>{const v=nav.v;return v==='flame'||nav.topic==='qleg'?'home':v[0]==='x'?'team':v[0]==='g'?'secret':v==='qk'||v[0]==='q'&&nav.k?'club':v[0]==='q'?'quiz':v==='home'||nav.daily?'home':'ranking'};
 $('tabs').firstChild.innerHTML=MODES.filter(m=>m.tab).map(m=>`<button type="button" data-sec="${m.id}"><span>${m.svg}</span>${m.tab}</button>`).join('');
 $('mmodes').innerHTML=MODES.map(m=>`<button class="mi" type="button" ${m.v?`data-sec="${m.id}"`:'disabled'}><span class="me">${m.svg}</span><span>${m.name}</span>${m.v?'':'<span class="soon">Bald</span>'}</button>`).join('');
 function updTabs(){const s=section();document.querySelectorAll('[data-sec]').forEach(b=>b.dataset.sec===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
@@ -832,7 +837,9 @@ const FL=FanthronFlame({S,save,esc,$,go,crumb,today,yesterday,dkey,dayNum,report
 const QZ=window.FanthronQuiz?FanthronQuiz({S,save,esc,go,crumb,tile,ICON,pad,rr,party,$,render,report,nav:()=>nav}):{renderQ:()=>'<p class="setq">Quiz konnte nicht geladen werden.</p>',qAct(){},qBack(){go({v:'home'})},stopQ(){}};
 /* Modus „Wer baut die bessere Mannschaft?“ aus team.js */
 const MX=window.FanthronTeam?FanthronTeam({S,save,esc,go,crumb,ICON,rr,party,$,report,nav:()=>nav}):{renderT:()=>'<p class="setq">Modus konnte nicht geladen werden.</p>',tAct(){},tBack(){go({v:'home'})},stopT(){}};
-render();(QZ.checkHash&&QZ.checkHash())||checkTop5()||FL.checkHash();
+/* „Geheimspieler der Woche“ aus secret.js */
+const GX=window.FanthronSecret?FanthronSecret({S,save,esc,go,crumb,party,$,report,render,norm,lev,tol,SITE}):{renderG:()=>'<p class="setq">Geheimspieler konnte nicht geladen werden.</p>',gAct(){},card:()=>'',checkHash:()=>false};
+render();(QZ.checkHash&&QZ.checkHash())||GX.checkHash()||checkTop5()||FL.checkHash();
 }
 </script>
 <style>
