@@ -8,3 +8,10 @@ compatibility_date = "2026-12-01"
 binding = "STATS_DB"
 database_name = "fanthron-stats"
 database_id = "13109fc1-ffea-46bb-a28c-8f312727836f"
+
+# Vorschau-Adressen (<branch>.fanthron.pages.dev) schreiben in eine eigene Test-Datenbank,
+# damit Tests nie in den echten Zahlen landen.
+[[env.preview.d1_databases]]
+binding = "STATS_DB"
+database_name = "fanthron-preview"
+database_id = "4009b698-979c-4828-a004-4eb390eb839b"
