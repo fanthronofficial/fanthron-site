@@ -3,6 +3,7 @@
 
 Aufruf:  python3 tools/build.py            (echte Seite)
          python3 tools/build.py --preview  (Branch-Vorschau mit Testknöpfen, nie nach main)
+         python3 tools/build.py --design   (Branch-Vorschau mit Design-Umschalter, nie nach main)
 
 Was passiert:
 - Alle Dateien aus artifact/ werden 1:1 nach public/ kopiert.
@@ -109,6 +110,10 @@ def main() -> None:
         s = must_replace(s, "STATS_URL=''", "STATS_URL='/api/stats'", "STATS_URL")
         cmp = OUT / "compare.js"
         cmp.write_text(must_replace(cmp.read_text(encoding="utf-8"), "CMP_URL=''", "CMP_URL='/api/daily'", "CMP_URL"), encoding="utf-8")
+    if "--design" in sys.argv:
+        css, js = (ROOT / "tools" / "design-preview.html").read_text(encoding="utf-8").split("<script>")
+        s = must_replace(s, "</head>", css + "</head>", "</head>")
+        s = must_replace(s, "render();(QZ.checkHash", js.split("</script>")[0] + "render();(QZ.checkHash", "Startaufruf")
     if "--preview" in sys.argv:
         s = must_replace(s, "</body>", (ROOT / "tools" / "preview.html").read_text(encoding="utf-8") + "</body>", "</body>")
     idx.write_text(s, encoding="utf-8")
