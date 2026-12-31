@@ -2,7 +2,7 @@
    Seite und Skripte: erst Netz (immer aktuell), bei Funkloch aus dem Speicher.
    Schriften, Icons, Bilder: aus dem Speicher (ändern sich kaum). Bei Änderungen an Schriften/Icons VERSION erhöhen. */
 const VERSION='fanthron-3';
-const CORE=['/','/index.html','/quiz.js','/team.js','/album.js','/compare.js','/manifest.json','/fonts/archivo-latin.woff2','/fonts/inter-latin.woff2','/icons/icon-192.png'];
+const CORE=['/','/index.html','/flamme.js','/quiz.js','/team.js','/album.js','/compare.js','/manifest.json','/fonts/archivo-latin.woff2','/fonts/inter-latin.woff2','/icons/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);

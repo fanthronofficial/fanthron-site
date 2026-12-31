@@ -35,7 +35,7 @@ function toast(names){if(!names.length)return;$('albT')?.remove();const b=docume
 const check=()=>toast(special());
 /* Ende einer Ranking-Runde: nur selbst erratene Namen zählen */
 function end(L,found){$('albEnd')?.remove();const neu=[],rec=[];
- if(!isTeam(L))[...found].forEach(i=>{const n=L.p[i][0],r=add(n,L.id);if(r===2)neu.push(n);else if(r===1)rec.push(n)});
+ if(!isTeam(L))[...found].forEach(i=>{const n=L.p[i][0];if(!P[n]?.recs.some(x=>x.l===L))return;const r=add(n,L.id);if(r===2)neu.push(n);else if(r===1)rec.push(n)});
  if(neu.length||rec.length)save(S);const sp=special();neu.push(...sp);
  if(!neu.length&&!rec.length)return;
  const d=document.createElement('div');d.id='albEnd';d.className='albe';

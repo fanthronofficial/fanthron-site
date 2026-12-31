@@ -1014,8 +1014,8 @@ async function copyText(b){if(isD()||isP()||isStat()){const d=listData();let t=`
 async function makeListImage(){
  try{await document.fonts.load('900 80px Archivo');await document.fonts.load('600 40px Inter')}catch{}
  const d=listData(),W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
- let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d2a19');g.addColorStop(1,'#04110a');c.fillStyle=g;c.fillRect(0,0,W,H);
- c.fillStyle=ACC;c.fillRect(0,0,W,18);
+ let g=c.createLinearGradient(0,0,0,H);{const k=window.FanthronLook?.g||['#0d2a19','#04110a'];g.addColorStop(0,k[0]);g.addColorStop(1,k[1])}c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle=ACC;c.fillRect(0,0,W,18);window.FanthronLook?.crown(c,W);
  c.font='900 64px Archivo, Impact, sans-serif';const a='FAN',b='THRON',wa=c.measureText(a).width,wb=c.measureText(b).width;
  c.textAlign='left';c.fillStyle='#fff';c.fillText(a,W/2-(wa+wb)/2,150);c.fillStyle='#f4ff5f';c.fillText(b,W/2-(wa+wb)/2+wa,150);
  c.textAlign='center';c.fillStyle='rgba(255,255,255,.75)';c.font='600 40px Inter, sans-serif';c.fillText('Wer baut die bessere Mannschaft? · '+d.title,W/2,215,980);
@@ -1037,9 +1037,9 @@ async function makeListImage(){
 async function makeTeamImage(){if(isD()||isP()||isStat())return makeListImage();
  try{await document.fonts.load('900 80px Archivo');await document.fonts.load('600 40px Inter')}catch{}
  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
- let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d2a19');g.addColorStop(1,'#04110a');c.fillStyle=g;c.fillRect(0,0,W,H);
+ let g=c.createLinearGradient(0,0,0,H);{const k=window.FanthronLook?.g||['#0d2a19','#04110a'];g.addColorStop(0,k[0]);g.addColorStop(1,k[1])}c.fillStyle=g;c.fillRect(0,0,W,H);
  g=c.createRadialGradient(W/2,-200,50,W/2,-200,1300);g.addColorStop(0,'rgba(255,251,224,.35)');g.addColorStop(1,'rgba(255,251,224,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
- c.fillStyle=ACC;c.fillRect(0,0,W,18);
+ c.fillStyle=ACC;c.fillRect(0,0,W,18);window.FanthronLook?.crown(c,W);
  c.font='900 64px Archivo, Impact, sans-serif';const a='FAN',b='THRON',wa=c.measureText(a).width,wb=c.measureText(b).width;
  c.textAlign='left';c.fillStyle='#fff';c.fillText(a,W/2-(wa+wb)/2,150);c.fillStyle='#f4ff5f';c.fillText(b,W/2-(wa+wb)/2+wa,150);
  c.textAlign='center';c.fillStyle='rgba(255,255,255,.75)';c.font='600 40px Inter, sans-serif';c.fillText('Wer baut die bessere Mannschaft?',W/2,215);
