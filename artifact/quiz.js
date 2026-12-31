@@ -1,7 +1,7 @@
 /* Fanthron – Quiz-Modus. Fragen oben in QSETS, Ablauf darunter.
    Wird von index.html mit FanthronQuiz({...}) gestartet. */
 window.FanthronQuiz=function(X){
-const {S,save,esc,go,crumb,tile,ICON,pad,rr,party,$,render}=X;const report=X.report||(()=>{});const NAV=X.nav;
+const {S,save,esc,go,crumb,tile,ICON,pad,rr,party,$,render}=X;const report=X.report||(()=>{});const NAV=X.nav;const LN=()=>X.learn&&X.learn();
 /* ---------- Quiz: Fragen ----------
    [id, Stufe 1–3, Frage, 'richtig|falsch|falsch|falsch', Erklärung, Quelle]. Antworten werden beim Spielen gemischt. */
 const QSETS={
@@ -153,7 +153,306 @@ const QSETS={
  ['fb17',2,'Welcher Brasilianer gewann 2005 als Barça-Spieler den Ballon d’Or?','Ronaldinho|Rivaldo|Ronaldo|Neymar','Ein Jahr später gewann Barça die Champions League.','France Football / UEFA.com, Ballon d’Or'],
  ['fb18',3,'Welcher Barça-Spieler gewann 1999 den Ballon d’Or?','Rivaldo|Luís Figo|Patrick Kluivert|Ronaldinho','Figo gewann ihn ein Jahr später – da schon bei Real.','France Football / UEFA.com, Ballon d’Or'],
  ['fb19',3,'Wie viele Titel gewann Barça unter Pep Guardiola (2008–2012)?','14|9|11|17','Darunter zweimal die Champions League.','fcbarcelona.com, Pep Guardiola'],
- ['fb20',3,'Wie oft ist der FC Barcelona spanischer Meister? (Stand 2026)','29|26|27|33','Zuletzt 2025 und 2026.','Wikipedia „List of Spanish football champions“']]
+ ['fb20',3,'Wie oft ist der FC Barcelona spanischer Meister? (Stand 2026)','29|26|27|33','Zuletzt 2025 und 2026.','Wikipedia „List of Spanish football champions“']],
+ qs04:[ // FC Schalke 04
+ ['s0401',1,'In welchem Jahr wurde der FC Schalke 04 gegründet?','1904|1900|1909|1924','Am 4. Mai 1904. Die 04 im Namen erinnert daran.','Wikipedia, FC Schalke 04 / bundesliga.com, 10 Dinge über Schalke'],
+ ['s0402',1,'Wie heißt das Stadion von Schalke 04 mit Sponsorennamen?','Veltins-Arena|Signal Iduna Park|BayArena|MHPArena','Eröffnet im Sommer 2001, damals als Arena AufSchalke.','Wikipedia, FC Schalke 04 / schalke04.de, Meilensteine'],
+ ['s0403',1,'Schalkes Spieler heißen „die Knappen“. Was ist ein Knappe?','Ein Bergmann|Ein Schmied|Ein Fischer|Ein Müller','Viele Spieler und Fans arbeiteten früher in den Zechen.','bundesliga.com, 10 Dinge über Schalke / Wikipedia (engl.), FC Schalke 04'],
+ ['s0404',1,'Welche Vereinsfarben hat Schalke 04?','Blau und Weiß|Rot und Weiß|Schwarz und Gelb|Grün und Weiß','Bis 1924 spielte der Verein in Rot und Gelb.','bundesliga.com, 10 Dinge über Schalke / Wikipedia, FC Schalke 04'],
+ ['s0405',1,'Wie heißt das Maskottchen von Schalke 04?','Erwin|Hennes|Jünter|Fritzle','Ein Knappe, also ein Bergmann, und kein Tier.','Stuttgarter Zeitung, Maskottchen / bundesliga.com, Erwin'],
+ ['s0406',1,'In welchem Jahr wurde Schalke zum „Meister der Herzen“?','2001|1997|2005|2010','Bayern traf in Hamburg in der Nachspielzeit zum 1:1 und nahm Schalke den Titel weg.','dfb.de, Meister der Herzen / Wikipedia, FC Schalke 04'],
+ ['s0407',2,'Wie viele deutsche Meistertitel hat Schalke 04?','7|5|6|8','1934, 1935, 1937, 1939, 1940, 1942 und 1958.','Wikipedia, FC Schalke 04 / bundesliga.com, 10 Dinge über Schalke'],
+ ['s0408',2,'In welchem Jahr wurde Schalke zum letzten Mal deutscher Meister?','1958|1942|1972|1965','3:0 im Finale gegen den Hamburger SV.','schalke04.de, Meilensteine / Wikipedia, FC Schalke 04'],
+ ['s0409',2,'Unter welchem Trainer gewann Schalke 1997 den UEFA-Pokal?','Huub Stevens|Jörg Berger|Ralf Rangnick|Felix Magath','Die Mannschaft ist bis heute als „Eurofighter“ bekannt.','dfb.de Datencenter, Finale 1997 / sport1.de, Stevens'],
+ ['s0410',2,'Gegen wen gewann Schalke 1997 das UEFA-Pokal-Finale?','Inter Mailand|AC Mailand|Juventus Turin|AS Monaco','Im Elfmeterschießen in Mailand, 4:1.','UEFA.com, UEFA-Pokal 1996/97 / schalke04.de, Meilensteine'],
+ ['s0411',2,'Wen besiegte Schalke 2011 im DFB-Pokal-Finale mit 5:0?','MSV Duisburg|FC Bayern|Bayer Leverkusen|Werder Bremen','Es war Schalkes fünfter Pokalsieg.','dfb.de, alle Pokalsieger / schalke04.de, Meilensteine'],
+ ['s0412',2,'In welchem Stadion spielte Schalke von 1973 bis 2001?','Parkstadion|Glückauf-Kampfbahn|Ruhrstadion|Stadion Rote Erde','Gebaut wurde es für die WM 1974.','Wikipedia, FC Schalke 04 / schalke04.de, Meilensteine'],
+ ['s0413',2,'Von welchem Verein kam Raúl 2010 zu Schalke 04?','Real Madrid|Atlético Madrid|FC Barcelona|FC Valencia','Mit Schalke gewann er 2011 den DFB-Pokal.','bundesliga.com, Raúl / UEFA.com, Raúl zu Schalke'],
+ ['s0414',2,'Wer schoss die meisten Bundesliga-Tore für Schalke 04?','Klaus Fischer|Klaas-Jan Huntelaar|Ebbe Sand|Raúl','182 Tore. Berühmt war er für seine Fallrückzieher.','bundesliga.com, 10 Dinge über Schalke / Wikipedia (engl.), Klaus Fischer'],
+ ['s0415',2,'Wie heißt der berühmte Kurzpass-Stil der alten Schalker Meistermannschaft?','Schalker Kreisel|Schalker Walze|Schalker Karussell|Schalker Riegel','Benannt nach dem Spielzeug, weil der Ball ständig kreiste.','Wikipedia (engl.), FC Schalke 04 / schalke04.de, Meilensteine'],
+ ['s0416',3,'Unter welchem Namen wurde Schalke 1904 gegründet?','Westfalia Schalke|Borussia Schalke|Germania Gelsenkirchen|Union Schalke','Schalke 04 heißt der Verein erst seit 1924.','schalke04.de, Meilensteine / Wikipedia, FC Schalke 04'],
+ ['s0417',3,'Wer verwandelte 1997 im UEFA-Pokal-Finale den entscheidenden Elfmeter für Schalke?','Marc Wilmots|Olaf Thon|Ingo Anderbrügge|Martin Max','Alle vier Schalker Schützen trafen, Wilmots als Letzter.','dfb.de Datencenter, Finale 1997 / Wikipedia, FC Schalke 04'],
+ ['s0418',3,'Gegen wen gewann Schalke 1958 das Finale um die deutsche Meisterschaft?','Hamburger SV|1. FC Nürnberg|Borussia Dortmund|1. FC Köln','3:0. Es ist bis heute Schalkes letzter Meistertitel.','schalke04.de, Meilensteine / Wikipedia (engl.), Deutsche Meisterschaft 1958'],
+ ['s0419',3,'Mit welchem Ergebnis gewann Schalke 2011 im Champions-League-Viertelfinale bei Inter Mailand?','5:2|3:1|2:0|4:3','Im Halbfinale war dann gegen Manchester United Schluss.','sport1.de, Wunder von Mailand / Wikipedia (engl.), Champions League 2010/11'],
+ ['s0420',3,'Wie hieß Schalkes Stadion vor dem Umzug ins Parkstadion?','Glückauf-Kampfbahn|Stadion Rote Erde|Stadion am Zoo|Grugastadion','Eröffnet 1928.','Wikipedia, FC Schalke 04 / schalke04.de, Meilensteine'],
+ ],
+ qsge:[ // Eintracht Frankfurt
+ ['sge01',1,'In welchem Jahr wurde Eintracht Frankfurt gegründet?','1899|1904|1909|1920','Am 8. März 1899 entstand der Vorgängerverein Frankfurter FC Victoria.','Wikipedia, Eintracht Frankfurt / eintracht.de, 125 Jahre'],
+ ['sge02',1,'Welches Tier ist Attila, das lebende Maskottchen der Eintracht?','Steinadler|Falke|Uhu|Weißkopfseeadler','Vor Heimspielen dreht er oft eine Runde im Stadion.','Stuttgarter Zeitung, Maskottchen / Wikipedia, Eintracht Frankfurt'],
+ ['sge03',1,'Gegen wen gewann Frankfurt 2022 das Finale der Europa League?','Glasgow Rangers|FC Barcelona|West Ham United|FC Sevilla','1:1 nach Verlängerung, 5:4 im Elfmeterschießen.','UEFA.com, Finale 2022 / Wikipedia, Eintracht Frankfurt'],
+ ['sge04',1,'Wie heißt das Frankfurter Stadion mit Sponsorennamen?','Deutsche Bank Park|Allianz Arena|Volkswagen Arena|Mewa Arena','So heißt es seit 2020.','hessenschau.de, Waldstadion / Wikipedia, Eintracht Frankfurt'],
+ ['sge05',1,'Gegen wen gewann Frankfurt 2018 das DFB-Pokal-Finale mit 3:1?','FC Bayern|Borussia Dortmund|RB Leipzig|FC Schalke 04','Es war der erste Titel seit 30 Jahren.','dfb.de, alle Pokalsieger / eintracht.de, Titel und Rekorde'],
+ ['sge06',1,'Welcher Frankfurter Torwart hielt 2022 im Elfmeterschießen des Europa-League-Finals gegen Aaron Ramsey?','Kevin Trapp|Lukas Hrádecký|Frederik Rønnow|Oka Nikolov','Danach verwandelte Borré den entscheidenden Elfmeter.','UEFA.com, Finale 2022 / hessenschau.de, Finale 2022'],
+ ['sge07',2,'Unter welchem Trainer gewann Frankfurt 2022 die Europa League?','Oliver Glasner|Adi Hütter|Niko Kovač|Dino Toppmöller','Die Eintracht verlor im ganzen Wettbewerb kein Spiel.','bundesliga.com, Vereinsporträt Frankfurt / UEFA.com, Finale 2022'],
+ ['sge08',2,'Welcher Trainer gewann mit Frankfurt 2018 den DFB-Pokal?','Niko Kovač|Adi Hütter|Armin Veh|Thomas Schaaf','Danach wechselte er zum Finalgegner FC Bayern.','bundesliga.com, Vereinsporträt Frankfurt / dfb.de, Pokalfinale 2018'],
+ ['sge09',2,'In welchem Jahr wurde Eintracht Frankfurt deutscher Meister?','1959|1954|1966|1974','Es ist bis heute der einzige Meistertitel des Vereins.','eintracht.de, Titel und Rekorde / Wikipedia, Eintracht Frankfurt'],
+ ['sge10',2,'Welcher Frankfurter hat die meisten Bundesliga-Spiele aller Zeiten?','Karl-Heinz „Charly“ Körbel|Jürgen Grabowski|Bernd Hölzenbein|Alexander Meier','Er spielte von 1972 bis 1991 nur für die Eintracht.','eintracht.de, Titel und Rekorde / bundesliga.com, Vereinsporträt Frankfurt'],
+ ['sge11',2,'Gegen welchen Bundesligisten gewann Frankfurt 1980 das UEFA-Pokal-Finale?','Borussia Mönchengladbach|1. FC Köln|VfB Stuttgart|Hamburger SV','2:3 und 1:0. Das Auswärtstor entschied.','eintracht.de, Titel und Rekorde / Wikipedia, Eintracht Frankfurt'],
+ ['sge12',2,'Wie wird das Frankfurter Stadion traditionell genannt?','Waldstadion|Parkstadion|Mainstadion|Riederwaldstadion','Es liegt im Frankfurter Stadtwald.','hessenschau.de, Waldstadion / Wikipedia, Eintracht Frankfurt'],
+ ['sge13',2,'Welchen Verein warf Frankfurt 2022 im Viertelfinale der Europa League mit einem 3:2 auswärts raus?','FC Barcelona|Real Betis|West Ham United|Atlético Madrid','Kostić traf im Camp Nou doppelt.','UEFA.com, Barcelona – Frankfurt / ESPN, Barcelona – Frankfurt'],
+ ['sge14',2,'Wer schoss 2020/21 mit 28 Bundesliga-Toren einen Frankfurter Vereinsrekord?','André Silva|Luka Jović|Sébastien Haller|Anthony Yeboah','Der alte Rekord von Bernd Hölzenbein stand bei 26.','eintracht.de, André Silva / Wikipedia (engl.), Rekorde Eintracht'],
+ ['sge15',2,'Wer verwandelte 2022 im Finale der Europa League den entscheidenden Elfmeter für Frankfurt?','Rafael Borré|Filip Kostić|Daichi Kamada|Ajdin Hrustić','Er hatte auch schon das 1:1 geschossen.','hessenschau.de, Finale 2022 / UEFA.com, Finale 2022'],
+ ['sge16',3,'Gegen wen gewann Frankfurt 1959 das Finale um die deutsche Meisterschaft?','Kickers Offenbach|1. FC Köln|Hamburger SV|1. FC Nürnberg','5:3 nach Verlängerung in Berlin, gegen den Nachbarn.','eintracht.de, Titel und Rekorde / Wikipedia, Eintracht Frankfurt'],
+ ['sge17',3,'Wie viele Bundesliga-Spiele machte Karl-Heinz Körbel?','602|581|568|632','Rekord, alle für Eintracht Frankfurt.','eintracht.de, Titel und Rekorde / Wikipedia, Eintracht Frankfurt'],
+ ['sge18',3,'Wer schoss 1980 im Rückspiel des UEFA-Pokal-Finals das 1:0 für Frankfurt?','Fred Schaub|Bernd Hölzenbein|Cha Bum-kun|Bernd Nickel','In der 81. Minute gegen Gladbach.','eintracht.de, Titel und Rekorde / Wikipedia, Eintracht Frankfurt'],
+ ['sge19',3,'Wer schoss Frankfurt 1988 mit einem Freistoß zum DFB-Pokal-Sieg gegen Bochum?','Lajos Détári|Uwe Bein|Andreas Möller|Jørn Andersen','1:0 in der 81. Minute.','eintracht.de, Titel und Rekorde / dfb.de Datencenter, Pokalfinale 1988'],
+ ['sge20',3,'Wer schoss die meisten Bundesliga-Tore für Eintracht Frankfurt?','Bernd Hölzenbein|Alexander Meier|Anthony Yeboah|Jürgen Grabowski','160 Tore.','eintracht.de, Titel und Rekorde / bundesliga.com, Vereinsporträt Frankfurt'],
+ ],
+ qkoe:[ // 1. FC Köln
+ ['koe01',1,'In welchem Jahr wurde der 1. FC Köln gegründet?','1948|1901|1919|1963','Am 13. Februar 1948.','fc.de, Historie / Wikipedia, 1. FC Köln'],
+ ['koe02',1,'Welches Tier ist Hennes, das Maskottchen des 1. FC Köln?','Geißbock|Esel|Schafbock|Hirsch','Er lebt im Kölner Zoo.','fc.de, Hennes / bundesliga.com, Köln und der Dom'],
+ ['koe03',1,'Wie heißt das Kölner Stadion mit Sponsorennamen?','RheinEnergieStadion|BayArena|Merkur Spiel-Arena|ista-Borussia-Park','Viele Fans sagen weiter Müngersdorfer Stadion.','Wikipedia (engl.), 1. FC Köln / bundesliga.com, Köln und der Dom'],
+ ['koe04',1,'Welches Bauwerk ist im Wappen des 1. FC Köln zu sehen?','Kölner Dom|Hohenzollernbrücke|Kölner Rathaus|Severinstorburg','Dazu der Geißbock.','FIFA.com, 70 Jahre 1. FC Köln / bundesliga.com, Köln und der Dom'],
+ ['koe05',1,'Welcher Weltmeister von 2014 kam aus der Jugend des 1. FC Köln?','Lukas Podolski|Thomas Müller|Mario Götze|Bastian Schweinsteiger','Mit zehn Jahren kam er zum FC, 2003 folgte das Bundesliga-Debüt.','bundesliga.com, Podolski / sport1.de, Podolskis Abschied'],
+ ['koe06',1,'Wie heißt die Hymne des 1. FC Köln?','Mer stonn zo dir, FC Kölle|You’ll Never Walk Alone|Stern des Südens|Blau und Weiß, wie lieb ich dich','Die Melodie stammt vom schottischen Lied „Loch Lomond“.','bundesliga.com, Köln und der Dom / fotoeins.com, FC-Hymne'],
+ ['koe07',2,'Nach wem ist der Geißbock Hennes benannt?','Hennes Weisweiler|Hans Schäfer|Franz Kremer|Hennes Löhr','Weisweiler war 1950 Spielertrainer in Köln.','fc.de, Hennes / FIFA.com, 70 Jahre 1. FC Köln'],
+ ['koe08',2,'In welchem Jahr wurde der 1. FC Köln erster Meister der Bundesliga-Geschichte?','1964|1963|1965|1967','Gleich in der ersten Bundesliga-Saison 1963/64.','FIFA.com, 70 Jahre 1. FC Köln / Wikipedia, 1. FC Köln'],
+ ['koe09',2,'Wie viele deutsche Meistertitel hat der 1. FC Köln?','3|2|4|5','1962, 1964 und 1978.','FIFA.com, 70 Jahre 1. FC Köln / Wikipedia, 1. FC Köln'],
+ ['koe10',2,'In welchem Jahr gewann der 1. FC Köln das Double?','1978|1964|1968|1983','Meisterschaft und DFB-Pokal in einer Saison.','fc.de, Historie / dfb.de, Saison 1977/78'],
+ ['koe11',2,'Welcher Trainer holte mit dem 1. FC Köln 1978 das Double?','Hennes Weisweiler|Rinus Michels|Udo Lattek|Christoph Daum','Vorher war er mit Gladbach dreimal Meister geworden.','FIFA.com, 70 Jahre 1. FC Köln / Wikipedia, 1. FC Köln'],
+ ['koe12',2,'Wie oft hat der 1. FC Köln den DFB-Pokal gewonnen? (Stand 2026)','4|2|3|5','1968, 1977, 1978 und 1983.','dfb.de, alle Pokalsieger / FIFA.com, 70 Jahre 1. FC Köln'],
+ ['koe13',2,'Gegen wen verlor der 1. FC Köln 1986 das UEFA-Pokal-Finale?','Real Madrid|FC Barcelona|Inter Mailand|FC Liverpool','1:5 in Madrid, 2:0 in Berlin.','UEFA.com, UEFA-Pokal 1985/86 / Wikipedia, 1. FC Köln'],
+ ['koe14',2,'Wodurch schied der 1. FC Köln 1965 nach drei Unentschieden gegen Liverpool aus?','Münzwurf|Elfmeterschießen|Auswärtstorregel|Losziehung aus der Trommel','Es war ein Viertelfinale der Champions League. Der erste Wurf musste sogar wiederholt werden.','liverpoolfc.com, Münzwurf 1965 / Wikipedia (engl.), 1. FC Köln'],
+ ['koe15',2,'Wie viele Tore schoss Dieter Müller 1977 in einem Bundesliga-Spiel gegen Werder Bremen?','6|4|5|7','Beim 7:2. Das ist bis heute Rekord.','bundesliga.com, Dieter Müller / dfb.de, Saison 1977/78'],
+ ['koe16',3,'Wer schoss 1983 das Siegtor für Köln im DFB-Pokal-Finale?','Pierre Littbarski|Klaus Allofs|Klaus Fischer|Stephan Engels','1:0 in der 68. Minute.','dfb.de Datencenter, Pokalfinale 1983 / bundesliga.com, Kölns Jahrhundertelf'],
+ ['koe17',3,'Gegen welchen Verein gewann der 1. FC Köln 1983 das DFB-Pokal-Finale?','Fortuna Köln|Fortuna Düsseldorf|Hertha BSC|VfL Bochum','Ein reines Kölner Finale, im eigenen Stadion.','dfb.de, alle Pokalsieger / Wikipedia, 1. FC Köln'],
+ ['koe18',3,'Wer war der erste Präsident des 1. FC Köln?','Franz Kremer|Hennes Weisweiler|Hans Schäfer|Wolfgang Overath','Unter ihm wurde der FC 1964 Meister.','fc.de, Historie / Wikipedia, 1. FC Köln'],
+ ['koe19',3,'Welche zwei Vereine schlossen sich 1948 zum 1. FC Köln zusammen?','Kölner BC 01 und SpVgg Sülz 07|VfL Köln 99 und Mülheimer SV|Fortuna Köln und Viktoria Köln|SpVgg Sülz 07 und VfL Köln 99','Am 13. Februar 1948.','fc.de, Historie / Wikipedia, 1. FC Köln'],
+ ['koe20',3,'Gegen wen machte Köln am letzten Spieltag 1977/78 mit einem 5:0 die Meisterschaft klar?','FC St. Pauli|Hamburger SV|MSV Duisburg|Werder Bremen','Gladbach gewann gleichzeitig 12:0, es fehlten drei Tore.','dfb.de, Saison 1977/78 / bundesliga.com, Gladbach – BVB 12:0'],
+ ],
+ qhsv:[ // Hamburger SV
+ ['hsv01',1,'Wie heißt das Stadion des Hamburger SV?','Volksparkstadion|Millerntor-Stadion|Weserstadion|Ostseestadion','Am Millerntor spielt der FC St. Pauli.','Wikipedia, Hamburger SV / bundesliga.com, Vereinsporträt HSV'],
+ ['hsv02',1,'Welchen Spitznamen bekam der HSV, weil er von 1963 bis 2018 immer in der Bundesliga spielte?','Dino|Löwe|Adler|Elefant','Kein anderes Gründungsmitglied der Bundesliga hielt sich so lange ohne Abstieg.','bundesliga.com, Vereinsporträt HSV / Wikipedia, Hamburger SV'],
+ ['hsv03',1,'Welcher HSV-Stürmer war 1964 der erste Torschützenkönig der Bundesliga?','Uwe Seeler|Charly Dörfel|Horst Hrubesch|Manfred Kaltz','Er schoss 30 Tore.','bundesliga.com, Vereinsporträt HSV / Wikipedia (engl.), Hamburger SV'],
+ ['hsv04',1,'In welchem Jahr stieg der HSV zum ersten Mal aus der Bundesliga ab?','2018|2014|2016|2020','Nach fast 55 Jahren in der Bundesliga.','Wikipedia, Hamburger SV / bundesliga.com, Vereinsporträt HSV'],
+ ['hsv05',1,'Welche Farbe haben die Hosen, nach denen der HSV einen Spitznamen hat?','Rot|Blau|Schwarz|Weiß','Die „Rothosen“.','bundesliga.com, Vereinsporträt HSV / Wikipedia, Hamburger SV'],
+ ['hsv06',1,'In welchem Jahr stieg der HSV wieder in die Bundesliga auf?','2025|2022|2023|2024','Mit einem 6:1 gegen Ulm, nach sieben Jahren.','hsv.de, Aufstieg 2025 / Wikipedia (engl.), Hamburger SV'],
+ ['hsv07',2,'Nach wem ist das HSV-Maskottchen Dino Hermann benannt?','Masseur Hermann Rieger|Trainer Ernst Happel|Torwart Uli Stein|Stürmer Horst Hrubesch','Rieger war ab 1978 beim HSV und ein Fanliebling.','hannover96.de, HSV-Porträt / Wikipedia (engl.), Hamburger SV'],
+ ['hsv08',2,'Gegen wen gewann der HSV 1983 das Champions-League-Finale?','Juventus Turin|Real Madrid|FC Liverpool|Aston Villa','1:0 in Athen.','Wikipedia, Hamburger SV / sport1.de, Finale 1983'],
+ ['hsv09',2,'Wer schoss 1983 das Siegtor im Champions-League-Finale für den HSV?','Felix Magath|Horst Hrubesch|Manfred Kaltz|Jürgen Milewski','In der 8. Minute.','Wikipedia, Hamburger SV / sport1.de, Finale 1983'],
+ ['hsv10',2,'Welcher Trainer gewann 1983 mit dem HSV die Champions League?','Ernst Happel|Branko Zebec|Udo Lattek|Kuno Klötzer','Der Österreicher hatte sie 1970 schon mit Feyenoord geholt.','sport1.de, Finale 1983 / Wikipedia, Hamburger SV'],
+ ['hsv11',2,'Von welchem Verein kam Kevin Keegan 1977 zum HSV?','FC Liverpool|Manchester United|Newcastle United|FC Southampton','Mit dem HSV wurde er 1979 deutscher Meister.','hsv.de, Kevin Keegan / Wikipedia, Hamburger SV'],
+ ['hsv12',2,'Wie oft gewann Kevin Keegan als HSV-Spieler den Ballon d’Or?','2|1|3|Nie','1978 und 1979.','bundesliga.com, Ballon-d’Or-Sieger / Wikipedia (engl.), Hamburger SV'],
+ ['hsv13',2,'Wie viele deutsche Meistertitel hat der Hamburger SV?','6|4|5|7','1923, 1928, 1960, 1979, 1982 und 1983.','hannover96.de, HSV-Porträt / Wikipedia, Hamburger SV'],
+ ['hsv14',2,'Welchen Europapokal gewann der HSV 1977?','Europapokal der Pokalsieger|UEFA-Pokal|Champions League|Messestädte-Pokal','Es war der erste Europapokal-Sieg des Vereins.','bundesliga.com, Vereinsporträt HSV / Wikipedia, Hamburger SV'],
+ ['hsv15',2,'Wer hat die meisten Bundesliga-Spiele für den HSV gemacht?','Manfred Kaltz|Uwe Seeler|Felix Magath|Ditmar Jakobs','581 Spiele. Bekannt war er für seine „Bananenflanken“.','bundesliga.com, Vereinsporträt HSV / Wikipedia (engl.), Manfred Kaltz'],
+ ['hsv16',3,'In welcher Stadt gewann der HSV 1983 das Champions-League-Finale?','Athen|Rom|Paris|London','Im Olympiastadion.','sport1.de, Finale 1983 / Wikipedia, Hamburger SV'],
+ ['hsv17',3,'Gegen wen gewann der HSV 1977 das Finale im Europapokal der Pokalsieger?','RSC Anderlecht|Atlético Madrid|FC Southampton|SSC Neapel','2:0 in Amsterdam.','UEFA.com, HSV gegen Anderlecht / Wikipedia (engl.), Hamburger SV'],
+ ['hsv18',3,'In welchem Jahr verzichtete der HSV auf den deutschen Meistertitel?','1922|1919|1925|1930','Gegen Nürnberg gab es auch im zweiten Endspiel keinen regulären Sieger.','hsv.de, Endspiel 1922 / Wikipedia, Hamburger SV'],
+ ['hsv19',3,'Wie viele Bundesliga-Spiele in Folge blieb der HSV von 1982 bis 1983 ungeschlagen?','36|28|32|41','Der Rekord hielt bis 2013, dann war Bayern besser.','RSSSF, 36 Spiele ungeschlagen / Wikipedia (engl.), Hamburger SV'],
+ ['hsv20',3,'Gegen wen gewann der HSV 1987 das DFB-Pokal-Finale?','Stuttgarter Kickers|VfB Stuttgart|Borussia Mönchengladbach|1. FC Kaiserslautern','3:1. Es war der dritte Pokalsieg des Vereins.','dfb.de, alle Pokalsieger / Wikipedia, Hamburger SV'],
+ ],
+ qvfb:[ // VfB Stuttgart
+ ['vfb01',1,'Welches Gründungsjahr trägt der VfB Stuttgart?','1893|1900|1904|1912','Am 9. September 1893 als FV Stuttgart gegründet.','Wikipedia, VfB Stuttgart / UEFA.com, Porträt VfB'],
+ ['vfb02',1,'Wie heißt das Stadion des VfB Stuttgart mit Sponsorennamen?','MHPArena|SNP Arena|Europa-Park Stadion|WWK Arena','Früher hieß es Neckarstadion.','bundesliga.com, Vereinsporträt VfB / Wikipedia (engl.), VfB Stuttgart'],
+ ['vfb03',1,'Welches Tier ist Fritzle, das Maskottchen des VfB Stuttgart?','Krokodil|Pferd|Drache|Löwe','Seit 1992 beim VfB.','vfb.de, Fritzle / Stuttgarter Zeitung, 30 Jahre Fritzle'],
+ ['vfb04',1,'Welche Farbe hat der Brustring auf dem weißen VfB-Trikot?','Rot|Schwarz|Gelb|Blau','Zum ersten Mal getragen wurde er 1925.','bundesliga.com, 100 Jahre Brustring / vfb.de, 100 Jahre roter Brustring'],
+ ['vfb05',1,'Gegen welchen Drittligisten gewann der VfB 2025 das DFB-Pokal-Finale?','Arminia Bielefeld|1. FC Saarbrücken|Dynamo Dresden|Energie Cottbus','4:2 in Berlin.','dfb.de, Pokalfinale 2025 / Wikipedia (engl.), VfB Stuttgart'],
+ ['vfb06',1,'In welchem Jahr wurde der VfB Stuttgart zuletzt deutscher Meister?','2007|1992|2003|2009','2:1 gegen Cottbus am letzten Spieltag.','bundesliga.com, Meister 2007 / Wikipedia, VfB Stuttgart'],
+ ['vfb07',1,'Unter welchem Trainer gewann der VfB 2025 den DFB-Pokal?','Sebastian Hoeneß|Pellegrino Matarazzo|Bruno Labbadia|Tim Walter','2023 hatte er den VfB in der Relegation gerettet.','bundesliga.com, Pokalsieg 2025 / Wikipedia (engl.), Sebastian Hoeneß'],
+ ['vfb08',2,'Wie viele deutsche Meistertitel hat der VfB Stuttgart?','5|3|4|6','1950, 1952, 1984, 1992 und 2007.','Wikipedia, VfB Stuttgart / bundesliga.com, Vereinsporträt VfB'],
+ ['vfb09',2,'Welcher Trainer wurde 2007 mit dem VfB Meister?','Armin Veh|Giovanni Trapattoni|Felix Magath|Markus Babbel','Die Mannschaft um Khedira und Gomez war noch sehr jung.','bundesliga.com, Meister 2007 / Wikipedia, VfB Stuttgart'],
+ ['vfb10',2,'Welcher Trainer wurde 1992 mit dem VfB Meister?','Christoph Daum|Arie Haan|Jürgen Sundermann|Winfried Schäfer','Am letzten Spieltag mit einem 2:1 in Leverkusen.','vfb.de, 16. Mai 1992 / Wikipedia, VfB Stuttgart'],
+ ['vfb11',2,'Wer bildete mit Krassimir Balakow und Fredi Bobic das „magische Dreieck“?','Giovane Élber|Jürgen Klinsmann|Cacau|Kevin Kurányi','1997 schoss er beide Tore im Pokalfinale.','dfb.de, Pokalsieg 1997 / Wikipedia, VfB Stuttgart'],
+ ['vfb12',2,'Gegen wen gewann der VfB 1997 das DFB-Pokal-Finale?','Energie Cottbus|Karlsruher SC|1. FC Kaiserslautern|FC Bayern','2:0 durch zwei Tore von Élber.','dfb.de, alle Pokalsieger / Wikipedia, VfB Stuttgart'],
+ ['vfb13',2,'Welcher spätere Bundestrainer holte 1997 mit dem VfB den DFB-Pokal?','Joachim Löw|Jürgen Klinsmann|Hansi Flick|Rudi Völler','Es war sein erster großer Titel als Trainer.','dfb.de, Pokalsieg 1997 / Stuttgarter Zeitung, Pokalsieg 1997'],
+ ['vfb14',2,'Wie viele Bundesliga-Tore schoss Serhou Guirassy 2023/24 für den VfB?','28|24|26|31','Vereinsrekord. Vorher hatte ihn Mario Gomez mit 24.','vfb.de, Guirassy / Wikipedia (engl.), Guirassy'],
+ ['vfb15',3,'Welcher Trainer wurde 1984 mit dem VfB Meister?','Helmut Benthaus|Jürgen Sundermann|Otto Barić|Willi Entenmann','Es war der erste Titel seit 32 Jahren.','vfb.de, 26. Mai 1984 / Wikipedia, VfB Stuttgart'],
+ ['vfb16',3,'Mit welchem Verein schloss sich der FV Stuttgart 1912 zum VfB zusammen?','Kronen-Club Cannstatt|Stuttgarter Kickers|Stuttgarter SC|Sportfreunde Stuttgart','Am 2. April 1912.','vfb.de, Fusion 1912 / Wikipedia, VfB Stuttgart'],
+ ['vfb17',3,'Gegen wen verlor der VfB 1998 das Finale im Europapokal der Pokalsieger?','FC Chelsea|Lazio Rom|Real Saragossa|Paris Saint-Germain','0:1 in Stockholm durch ein Tor von Gianfranco Zola.','Wikipedia (engl.), Finale 1998 / UEFA.com, Porträt VfB'],
+ ['vfb18',3,'Gegen wen verlor der VfB 1989 das UEFA-Pokal-Finale?','SSC Neapel|Inter Mailand|Juventus Turin|AC Florenz','1:2 und 3:3 gegen das Team von Diego Maradona.','UEFA.com, UEFA-Pokal 1988/89 / Wikipedia, VfB Stuttgart'],
+ ['vfb19',3,'Wer schoss 2007 am letzten Spieltag das 2:1 gegen Cottbus zur Meisterschaft?','Sami Khedira|Thomas Hitzlsperger|Mario Gomez|Cacau','Hitzlsperger hatte zum 1:1 getroffen.','bundesliga.com, Meister 2007 / vfb.de, 19. Mai 2007'],
+ ['vfb20',3,'Welcher VfB-Spieler ist als „einarmige Legende“ bekannt?','Robert Schlienz|Erwin Waldner|Karl Allgöwer|Guido Buchwald','1948 verlor er bei einem Autounfall den linken Unterarm. Meister wurde er 1950 und 1952.','Stuttgarter Zeitung, Schlienz / Wikipedia (engl.), Robert Schlienz'],
+ ],
+ qbmg:[ // Borussia Mönchengladbach
+ ['bmg01',1,'In welchem Jahr wurde Borussia Mönchengladbach gegründet?','1900|1904|1909|1893','Am 1. August 1900.','Wikipedia, Borussia Mönchengladbach / UEFA.com, Zehn Fakten zu Gladbach'],
+ ['bmg02',1,'Welchen Spitznamen hat die Mannschaft von Borussia Mönchengladbach?','Die Fohlen|Die Löwen|Die Wölfe|Die Zebras','Er entstand in den 1960ern wegen der jungen, wilden Spielweise.','Wikipedia, Borussia Mönchengladbach / bundesliga.com, Vereinsporträt Gladbach'],
+ ['bmg03',1,'Wie heißt das Stadion von Borussia Mönchengladbach mit Sponsorennamen?','ista-Borussia-Park|Signal Iduna Park|BayArena|SNP Arena','Eröffnet 2004 als Borussia-Park. Den Sponsor im Namen gibt es seit der Saison 2026/27.','bundesliga.com, Stadien 2026/27 / stadionwelt.de, Namensrecht Gladbach'],
+ ['bmg04',1,'Wie heißt das Maskottchen von Borussia Mönchengladbach?','Jünter|Hennes|Erwin|Emma','Ein Fohlen, benannt nach Günter Netzer.','Wikipedia (engl.), Jünter / Stuttgarter Zeitung, 30 Jahre Fritzle'],
+ ['bmg05',1,'Welcher Gladbacher wechselte sich 1973 im DFB-Pokal-Finale selbst ein und schoss das Siegtor?','Günter Netzer|Jupp Heynckes|Berti Vogts|Rainer Bonhof','Zum 2:1 gegen Köln. Danach ging er zu Real Madrid.','sport1.de, Netzer 1973 / UEFA.com, Zehn Fakten zu Gladbach'],
+ ['bmg06',1,'Zu welchem Verein wechselte Marco Reus 2012 von Gladbach?','Borussia Dortmund|FC Bayern|FC Arsenal|FC Schalke 04','Für rund 17 Millionen Euro.','Wikipedia (engl.), Marco Reus / sport1.de, von Gladbach zum BVB'],
+ ['bmg07',2,'Wie hieß Gladbachs Stadion bis 2004?','Bökelbergstadion|Rheinstadion|Grenzlandstadion|Georg-Melches-Stadion','Dort spielte die Mannschaft der 1970er-Jahre.','Wikipedia, Borussia Mönchengladbach / UEFA.com, Zehn Fakten zu Gladbach'],
+ ['bmg08',2,'Wie viele deutsche Meistertitel hat Borussia Mönchengladbach?','5|3|4|6','1970, 1971, 1975, 1976 und 1977.','UEFA.com, Zehn Fakten zu Gladbach / Wikipedia, Borussia Mönchengladbach'],
+ ['bmg09',2,'Welcher Trainer führte Gladbach 1970 zum ersten Meistertitel?','Hennes Weisweiler|Udo Lattek|Jupp Heynckes|Bernd Krauss','Er war von 1964 bis 1975 Trainer in Gladbach.','t-online.de, Gladbach 1970 / Wikipedia (engl.), Hennes Weisweiler'],
+ ['bmg10',2,'Gegen wen spielte Gladbach 1971 beim berühmten „Büchsenwurfspiel“?','Inter Mailand|Real Madrid|FC Liverpool|AC Mailand','Eine Getränkedose flog aufs Feld, das Spiel wurde annulliert.','t-online.de, Büchsenwurf / Wikipedia, Borussia Mönchengladbach'],
+ ['bmg11',2,'Welchen Verein besiegte Gladbach 1978 mit 12:0?','Borussia Dortmund|FC Schalke 04|Eintracht Braunschweig|Werder Bremen','Bis heute der höchste Sieg der Bundesliga-Geschichte.','bundesliga.com, Gladbach – BVB 12:0 / Wikipedia, Borussia Mönchengladbach'],
+ ['bmg12',2,'Wie oft gewann Borussia Mönchengladbach den UEFA-Pokal?','2|1|3|4','1975 und 1979.','UEFA.com, Zehn Fakten zu Gladbach / Wikipedia, Borussia Mönchengladbach'],
+ ['bmg13',2,'Gegen wen verlor Gladbach 1977 das Champions-League-Finale?','FC Liverpool|FC Bayern|Ajax Amsterdam|Real Madrid','1:3 in Rom.','Wikipedia, Borussia Mönchengladbach / bundesliga.com, Vereinsporträt Gladbach'],
+ ['bmg14',2,'Wer schoss die meisten Bundesliga-Tore für Borussia Mönchengladbach?','Jupp Heynckes|Allan Simonsen|Günter Netzer|Herbert Laumen','195 Tore. Später wurde er als Trainer mit Bayern Triple-Sieger.','bundesliga.com, Vereinsporträt Gladbach / Wikipedia (engl.), Jupp Heynckes'],
+ ['bmg15',2,'Welcher Gladbacher gewann 1977 den Ballon d’Or?','Allan Simonsen|Günter Netzer|Berti Vogts|Jupp Heynckes','Der Däne lag knapp vor Kevin Keegan.','Wikipedia (engl.), Ballon d’Or 1977 / bundesliga.com, Ballon-d’Or-Sieger'],
+ ['bmg16',3,'Gegen wen spielte Gladbach 1971, als am Bökelberg der Torpfosten brach?','Werder Bremen|FC Bayern|1. FC Köln|Hamburger SV','Das Spiel wurde für Bremen gewertet. Meister wurde Gladbach trotzdem.','dfb.de, Pfostenbruch / Wikipedia, Borussia Mönchengladbach'],
+ ['bmg17',3,'Welches Ergebnis wurde nach dem Büchsenwurf 1971 annulliert?','7:1|5:0|4:2|6:3','Das Wiederholungsspiel in Berlin endete 0:0, Gladbach schied aus.','t-online.de, Büchsenwurf / bundesliga.com, Vereinsporträt Gladbach'],
+ ['bmg18',3,'Wie viele Tore schoss Jupp Heynckes beim 12:0 von 1978?','5|3|4|6','Es war sein letztes Bundesliga-Spiel.','bundesliga.com, Gladbach – BVB 12:0 / dfb.de, Heynckes-Interview'],
+ ['bmg19',3,'Gegen wen gewann Gladbach 1979 das UEFA-Pokal-Finale?','Roter Stern Belgrad|Twente Enschede|Eintracht Frankfurt|MSV Duisburg','1:1 und 1:0. Simonsen traf per Elfmeter.','UEFA.com, UEFA-Pokal 1978/79 / Wikipedia, Borussia Mönchengladbach'],
+ ['bmg20',3,'Wer machte die meisten Bundesliga-Spiele für Borussia Mönchengladbach?','Berti Vogts|Uwe Kamps|Jupp Heynckes|Christian Hochstätter','419 Spiele von 1965 bis 1979.','bundesliga.com, Vereinsporträt Gladbach / dfb.de Datencenter, Berti Vogts'],
+ ],
+ qb04:[ // Bayer 04 Leverkusen
+ ['b0401',1,'In welchem Jahr wurde Bayer 04 Leverkusen gegründet?','1904|1899|1909|1912','Am 1. Juli 1904 als Werksverein der Firma Bayer.','bayer04.de, Zeitleiste / Wikipedia (engl.), Bayer 04 Leverkusen'],
+ ['b0402',1,'Welchen Spitznamen hat die Mannschaft von Bayer Leverkusen?','Werkself|Fohlen|Knappen|Störche','Der Name kommt vom Bayer-Werk.','UEFA.com, Leverkusen / Wikipedia (engl.), Bayer 04 Leverkusen'],
+ ['b0403',1,'Wie heißt das Stadion von Bayer Leverkusen?','BayArena|Volksparkstadion|ista-Borussia-Park|Rheinstadion','So heißt es seit 1998.','bayer04.de, Zeitleiste / Wikipedia (engl.), Bayer 04 Leverkusen'],
+ ['b0404',1,'Welches Tier ist das Maskottchen von Bayer Leverkusen?','Ein Löwe|Ein Adler|Ein Elch|Ein Wolf','Er heißt Brian the Lion.','Stuttgarter Zeitung, Maskottchen 2019 / Stuttgarter Zeitung, 30 Jahre Fritzle'],
+ ['b0405',1,'Welcher Trainer führte Leverkusen 2024 zur ersten deutschen Meisterschaft?','Xabi Alonso|Peter Bosz|Roger Schmidt|Gerardo Seoane','Entschieden war es am 29. Spieltag mit einem 5:0 gegen Bremen.','Berliner Zeitung, Meister 2024 / Wikipedia (engl.), Bayer 04 Leverkusen'],
+ ['b0406',1,'Gegen wen verlor Leverkusen 2002 das Champions-League-Finale?','Real Madrid|Manchester United|Juventus Turin|FC Barcelona','1:2 in Glasgow.','bayer04.de, Zeitleiste / Wikipedia (engl.), Bayer 04 Leverkusen'],
+ ['b0407',2,'In welchem Jahr gewann Leverkusen den UEFA-Pokal?','1988|1979|1993|1997','Es war der erste große Titel des Vereins.','bayer04.de, Zeitleiste / UEFA.com, Leverkusen'],
+ ['b0408',2,'Gegen wen gewann Leverkusen 1988 das UEFA-Pokal-Finale?','Espanyol Barcelona|SSC Neapel|Benfica Lissabon|RSC Anderlecht','Nach einem 0:3 im Hinspiel im Elfmeterschießen.','UEFA.com, UEFA-Pokal 1987/88 / dfb.de Datencenter, Rückspiel 1988'],
+ ['b0409',2,'Wer schoss die meisten Tore für Bayer Leverkusen?','Ulf Kirsten|Stefan Kießling|Rudi Völler|Dimitar Berbatow','Er spielte von 1990 bis 2003 für Leverkusen.','bundesliga.com, Vereinsporträt Leverkusen / Wikipedia (engl.), Bayer 04 Leverkusen'],
+ ['b0410',2,'Bei welchem Verein verspielte Leverkusen im Mai 2000 am letzten Spieltag die Meisterschaft?','SpVgg Unterhaching|SC Freiburg|Hansa Rostock|TSV 1860 München','0:2 verloren, ein Punkt hätte gereicht. Meister wurde Bayern.','bayer04.de, Unterhaching / Wikipedia (engl.), Bayer 04 Leverkusen'],
+ ['b0411',2,'Gegen wen gewann Leverkusen 2024 das DFB-Pokal-Finale?','1. FC Kaiserslautern|SC Freiburg|1. FC Saarbrücken|Fortuna Düsseldorf','1:0. Damit war das Double perfekt.','dfb.de, alle Pokalsieger / bayer04.de, Zeitleiste'],
+ ['b0412',2,'Gegen wen verlor Leverkusen 2024 das Europa-League-Finale?','Atalanta Bergamo|AS Rom|FC Liverpool|FC Sevilla','0:3. Es war die einzige Niederlage der ganzen Saison.','bayer04.de, Zeitleiste / Wikipedia (engl.), Bayer 04 Leverkusen'],
+ ['b0413',2,'Welcher Leverkusener erzielte 2013 in Hoffenheim das „Phantomtor“?','Stefan Kießling|Sidney Sam|Lars Bender|Gonzalo Castro','Der Ball rutschte durch ein Loch im Außennetz.','sport1.de, Phantomtor / lto.de, Phantomtor'],
+ ['b0414',2,'Gegen wen verlor Leverkusen 2002 das DFB-Pokal-Finale?','FC Schalke 04|FC Bayern|Werder Bremen|1. FC Köln','2:4 in Berlin.','dfb.de, alle Pokalsieger / bayer04.de, Zeitleiste'],
+ ['b0415',2,'Wie viele Pflichtspiele verlor Leverkusen in der Saison 2023/24?','1|0|2|4','Nur das Europa-League-Finale. 51 Spiele in Folge blieb das Team ungeschlagen.','bayer04.de, Zeitleiste / Wikipedia (engl.), Bayer 04 Leverkusen'],
+ ['b0416',3,'Gegen welche Mannschaft gewann Leverkusen 1993 das DFB-Pokal-Finale?','Hertha BSC Amateure|Hannover 96|1. FC Köln|Borussia Mönchengladbach','1:0. Hertha war mit der zweiten Mannschaft im Finale.','dfb.de, alle Pokalsieger / bayer04.de, Zeitleiste'],
+ ['b0417',3,'Wer war beim UEFA-Pokal-Sieg 1988 Trainer von Leverkusen?','Erich Ribbeck|Christoph Daum|Dragoslav Stepanović|Rinus Michels','Später war er Bundestrainer.','UEFA.com, UEFA-Pokal 1987/88 / dfb.de Datencenter, Rückspiel 1988'],
+ ['b0418',3,'Wer schoss im UEFA-Pokal-Rückspiel 1988 das 3:0 für Leverkusen?','Cha Bum-kun|Tita|Falko Götz|Herbert Waas','In der 81. Minute. Das rettete Leverkusen in die Verlängerung.','UEFA.com, UEFA-Pokal 1987/88 / dfb.de Datencenter, Rückspiel 1988'],
+ ['b0419',3,'Wer machte die meisten Bundesliga-Spiele für Leverkusen?','Rüdiger Vollborn|Stefan Kießling|Ulf Kirsten|Carsten Ramelow','401 Spiele. Der Torwart gewann 1988 den UEFA-Pokal und 1993 den DFB-Pokal.','bundesliga.com, Vereinsporträt Leverkusen / Wikipedia (engl.), Bayer 04 Leverkusen'],
+ ['b0420',3,'Gegen welchen Drittligisten schied Leverkusen 2022 in der ersten Runde des DFB-Pokals aus?','SV Elversberg|1. FC Saarbrücken|Dynamo Dresden|VfL Osnabrück','3:4. Vier Jahre später spielte Elversberg selbst in der Bundesliga.','bayer04.de, 3:4 in Elversberg / worldfootball.net, DFB-Pokal 2022/23'],
+ ],
+ qsvw:[ // Werder Bremen
+ ['svw01',1,'In welchem Jahr wurde Werder Bremen gegründet?','1899|1904|1887|1909','Am 4. Februar 1899.','Wikipedia (engl.), Werder Bremen / bundesliga.com, Club-Info Bremen'],
+ ['svw02',1,'Wie heißt das Stadion von Werder Bremen?','Weserstadion|Volksparkstadion|Nordseestadion|Westfalenstadion','Es liegt direkt an der Weser.','bundesliga.com, Vereinsporträt Bremen / Wikipedia (engl.), Werder Bremen'],
+ ['svw03',1,'Welche Farben hat Werder Bremen?','Grün und Weiß|Blau und Weiß|Rot und Weiß|Schwarz und Gelb','Der Spitzname lautet „Die Grün-Weißen“.','bundesliga.com, Vereinsporträt Bremen / Wikipedia (engl.), Werder Bremen'],
+ ['svw04',1,'In welchem Jahr gewann Werder Bremen das Double aus Meisterschaft und DFB-Pokal?','2004|1993|1999|2009','Die Meisterschaft war nach einem 3:1 bei Bayern perfekt.','bundesliga.com, Vereinsporträt Bremen / sport1.de, Ailton'],
+ ['svw05',1,'Welcher Bremer wurde 2004 mit 28 Toren Torschützenkönig?','Ailton|Miroslav Klose|Ivan Klasnić|Johan Micoud','Sein Spitzname war „Kugelblitz“.','sport1.de, Ailton / bundesliga.com, Double 2004'],
+ ['svw06',1,'Welcher Trainer war von 1981 bis 1995 bei Werder Bremen?','Otto Rehhagel|Thomas Schaaf|Udo Lattek|Felix Magath','Danach ging er zum FC Bayern.','bundesliga.com, Vereinsporträt Bremen / Wikipedia (engl.), Werder Bremen'],
+ ['svw07',2,'Wie viele deutsche Meistertitel hat Werder Bremen?','4|3|5|6','1965, 1988, 1993 und 2004.','bundesliga.com, Vereinsporträt Bremen / bundesliga.com, Club-Info Bremen'],
+ ['svw08',2,'Wie oft gewann Werder Bremen den DFB-Pokal?','6|4|5|8','1961, 1991, 1994, 1999, 2004 und 2009. (Stand 2026)','dfb.de, alle Pokalsieger / bundesliga.com, Club-Info Bremen'],
+ ['svw09',2,'Welcher Trainer holte 2004 mit Werder das Double?','Thomas Schaaf|Otto Rehhagel|Wolfgang Sidka|Felix Magath','Er trainierte Werder von 1999 bis 2013.','sport1.de, Ailton / Wikipedia (engl.), Werder Bremen'],
+ ['svw10',2,'Gegen wen gewann Werder 1992 das Finale im Europapokal der Pokalsieger?','AS Monaco|AC Parma|FC Brügge|Atlético Madrid','2:0 in Lissabon.','werder.de, Chronik 1988 bis 1995 / Wikipedia (engl.), Werder Bremen'],
+ ['svw11',2,'Gegen wen gewann Werder 2009 das DFB-Pokal-Finale?','Bayer Leverkusen|Hamburger SV|FC Bayern|Borussia Dortmund','1:0 durch ein Tor von Mesut Özil.','dfb.de, alle Pokalsieger / bundesliga.com, Vereinsporträt Bremen'],
+ ['svw12',2,'Wer schoss die meisten Bundesliga-Tore für Werder Bremen?','Claudio Pizarro|Marco Bode|Ailton|Rudi Völler','109 Tore.','bundesliga.com, Vereinsporträt Bremen / bundesliga.com, Pizarro'],
+ ['svw13',2,'Gegen wen gewann Werder 1999 das DFB-Pokal-Finale im Elfmeterschießen?','FC Bayern|VfB Stuttgart|1. FC Köln|VfL Wolfsburg','Trainer Thomas Schaaf war da erst wenige Wochen im Amt.','dfb.de, alle Pokalsieger / bundesliga.com, Vereinsporträt Bremen'],
+ ['svw14',2,'Gegen wen verlor Werder 2009 das UEFA-Pokal-Finale?','Schachtar Donezk|ZSKA Moskau|FC Sevilla|Zenit St. Petersburg','1:2 nach Verlängerung in Istanbul.','UEFA.com, Finale 2009 / Wikipedia (engl.), Werder Bremen'],
+ ['svw15',3,'Wer verschoss 1986 gegen Bayern den Elfmeter, der Werder die Meisterschaft kostete?','Michael Kutzop|Rudi Völler|Norbert Meier|Bruno Pezzey','Der Ball ging an den Pfosten, es blieb beim 0:0.','sport1.de, Kutzop / dfb.de, Saison 1985/86'],
+ ['svw16',3,'Gegen wen verlor Werder 1986 am letzten Spieltag und damit den Titel?','VfB Stuttgart|Hamburger SV|Borussia Mönchengladbach|1. FC Köln','1:2. Bayern wurde wegen der besseren Tordifferenz Meister.','sport1.de, Kutzop / dfb.de, Saison 1985/86'],
+ ['svw17',3,'Gegen wen gewann Werder 1994 das DFB-Pokal-Finale?','Rot-Weiss Essen|Hertha BSC|1. FC Köln|Eintracht Frankfurt','3:1 in Berlin.','dfb.de, alle Pokalsieger / dfb.de Datencenter, Pokalfinale 1994'],
+ ['svw18',3,'Gegen welchen Zweitligisten gewann Werder 2004 das DFB-Pokal-Finale?','Alemannia Aachen|MSV Duisburg|1. FC Union Berlin|Energie Cottbus','3:2 in Berlin.','dfb.de, alle Pokalsieger / bundesliga.com, Double 2004'],
+ ['svw19',3,'Gegen wen gewann Werder 1991 das DFB-Pokal-Finale im Elfmeterschießen?','1. FC Köln|Eintracht Frankfurt|Hannover 96|FC Schalke 04','Nach 120 Minuten stand es 1:1.','dfb.de, alle Pokalsieger / werder.de, Chronik 1988 bis 1995'],
+ ['svw20',3,'In welchem Jahr gewann Werder zum ersten Mal den DFB-Pokal?','1961|1955|1965|1991','2:0 gegen Kaiserslautern.','dfb.de, alle Pokalsieger / bundesliga.com, Club-Info Bremen'],
+ ],
+ qscf:[ // SC Freiburg
+ ['scf01',1,'Wie heißt das Stadion des SC Freiburg?','Europa-Park Stadion|Weserstadion|Volksparkstadion|WWK Arena','Der SC spielt dort seit 2021.','bundesliga.com, Vereinsporträt Freiburg / Wikipedia (engl.), SC Freiburg'],
+ ['scf02',1,'Welches Tier ist das Maskottchen des SC Freiburg?','Ein Fuchs|Ein Bär|Ein Hirsch|Ein Wolf','Es heißt Füchsle.','Stuttgarter Zeitung, Maskottchen 2019 / Stuttgarter Zeitung, 30 Jahre Fritzle'],
+ ['scf03',1,'Welcher Trainer war von Ende 2011 bis 2024 beim SC Freiburg?','Christian Streich|Volker Finke|Robin Dutt|Julian Schuster','Vorher war er dort lange Jugendtrainer.','bundesliga.com, Vereinsporträt Freiburg / Wikipedia (engl.), SC Freiburg'],
+ ['scf04',1,'In welchem Jahr wurde der SC Freiburg gegründet?','1904|1899|1912|1920','Zum Verein wuchsen zwei Freiburger Klubs von 1904 zusammen.','bundesliga.com, Club-Info Freiburg / Wikipedia (engl.), SC Freiburg'],
+ ['scf05',2,'In welchem Stadion spielte der SC Freiburg bis 2021?','Dreisamstadion|Bruchwegstadion|Rosenaustadion|Wildparkstadion','Fast 70 Jahre lang war es die Heimat des SC.','bundesliga.com, Vereinsporträt Freiburg / bundesliga.com, Abschied vom Dreisamstadion'],
+ ['scf06',2,'In welchem Jahr stieg der SC Freiburg zum ersten Mal in die Bundesliga auf?','1993|1978|1985|2003','Trainer war Volker Finke.','bundesliga.com, Vereinsporträt Freiburg / bundesliga.com, Club-Info Freiburg'],
+ ['scf07',2,'Wie viele Jahre am Stück war Volker Finke Trainer in Freiburg?','16|8|11|20','Von 1991 bis 2007.','bundesliga.com, Vereinsporträt Freiburg / bundesliga.com, Abschied vom Dreisamstadion'],
+ ['scf08',2,'Welcher spätere Bundestrainer war lange Freiburgs Rekordtorschütze?','Joachim Löw|Berti Vogts|Jürgen Klinsmann|Hansi Flick','2020 überholte ihn Nils Petersen, 2026 zog Vincenzo Grifo mit Petersen gleich.','bundesliga.com, Club-Info Freiburg / bundesliga.com, Grifo'],
+ ['scf09',2,'Gegen wen verlor Freiburg 2022 das DFB-Pokal-Finale?','RB Leipzig|FC Bayern|Borussia Dortmund|Eintracht Frankfurt','Im Elfmeterschießen. Es war Freiburgs erstes Pokalfinale.','dfb.de, alle Pokalsieger / bundesliga.com, Vereinsporträt Freiburg'],
+ ['scf10',2,'Gegen wen verlor Freiburg 2026 das Europa-League-Finale?','Aston Villa|Tottenham Hotspur|AS Rom|FC Porto','0:3 in Istanbul.','UEFA.com, Finale 2026 / zdfheute.de, Finale 2026'],
+ ['scf11',3,'Auf welchem Platz beendete Freiburg die Bundesliga-Saison 1994/95?','Platz 3|Platz 2|Platz 5|Platz 7','Es war erst die zweite Bundesliga-Saison des Vereins.','bundesliga.com, Vereinsporträt Freiburg / bundesliga.com, Abschied vom Dreisamstadion'],
+ ['scf12',3,'Wer trainierte Freiburg im Europa-League-Finale 2026?','Julian Schuster|Christian Streich|Robin Dutt|Marcus Sorg','Er übernahm 2024 von Christian Streich.','UEFA.com, Finale 2026 / Wikipedia (engl.), SC Freiburg'],
+ ],
+ qm05:[ // 1. FSV Mainz 05
+ ['m0501',1,'Wofür steht die „05“ im Namen von Mainz 05?','Für das Gründungsjahr 1905|Für den ersten Aufstieg 2005|Für fünf Gründungsmitglieder|Für die Postleitzahl','Gegründet im März 1905.','bundesliga.com, Vereinsporträt Mainz / Wikipedia (engl.), Mainz 05'],
+ ['m0502',1,'Wie heißt das Stadion von Mainz 05?','MEWA Arena|SNP Arena|WWK Arena|BayArena','Eröffnet 2011, damals als Coface Arena. (Stand 2026)','mainz05.de, Fakten / Wikipedia (engl.), Mainz 05'],
+ ['m0503',1,'Welcher Trainer führte Mainz zum ersten Bundesliga-Aufstieg?','Jürgen Klopp|Thomas Tuchel|Wolfgang Frank|Martin Schmidt','2004, nach zwei knapp verpassten Aufstiegen.','bundesliga.com, Mainz in der 2. Liga / bundesliga.com, Klopp in Mainz'],
+ ['m0504',1,'Zu welchem Verein ging Jürgen Klopp 2008 nach seiner Zeit in Mainz?','Borussia Dortmund|FC Liverpool|FC Bayern|Bayer Leverkusen','Dort wurde er 2011 und 2012 Meister.','bundesliga.com, Vereinsporträt Mainz / bundesliga.com, Klopp in Mainz'],
+ ['m0505',2,'In welchem Jahr stieg Mainz 05 zum ersten Mal in die Bundesliga auf?','2004|1997|2002|2009','Nach 14 Jahren am Stück in der 2. Bundesliga.','bundesliga.com, Vereinsporträt Mainz / mainz05.de, Fakten'],
+ ['m0506',2,'Welcher Trainer übernahm Mainz 2009 kurz vor dem ersten Spieltag?','Thomas Tuchel|Jürgen Klopp|Sandro Schwarz|Bo Svensson','Vorher war er mit der Mainzer U19 Deutscher Meister geworden.','bundesliga.com, Vereinsporträt Mainz / Wikipedia (engl.), Mainz 05'],
+ ['m0507',2,'Wie viele Spiele gewann Mainz zum Start der Saison 2010/11 in Folge?','7|4|5|9','Damit stellte Mainz den damaligen Startrekord der Bundesliga ein.','UEFA.com, Startrekord Mainz / Wikipedia (engl.), Mainz 05'],
+ ['m0508',2,'Was war Jürgen Klopp direkt vor seinem Start als Mainzer Trainer 2001?','Spieler in Mainz|Trainer in Frankfurt|TV-Experte|Jugendtrainer in Stuttgart','Er wurde zu Karneval vom Spieler zum Trainer.','sport1.de, Klopp und der Rosenmontag / bundesliga.com, Klopp in Mainz'],
+ ['m0509',2,'Wie hieß das alte Stadion von Mainz 05?','Stadion am Bruchweg|Stadion am Bieberer Berg|Dreisamstadion|Ludwigsparkstadion','Dort spielte Mainz bis 2011.','Wikipedia (engl.), Mainz 05 / bundesliga.com, Club-Info Mainz'],
+ ['m0510',2,'Auf welchem Platz beendete Mainz die Saison 2010/11?','Platz 5|Platz 3|Platz 7|Platz 9','Damit qualifizierte sich Mainz für die Europa League.','mainz05.de, Fakten / bundesliga.com, Vereinsporträt Mainz'],
+ ['m0511',3,'Gegen wen machte Mainz am letzten Spieltag 2004 den Aufstieg perfekt?','Eintracht Trier|Alemannia Aachen|Karlsruher SC|Energie Cottbus','3:0. Mit 54 Punkten reichte es für Platz drei.','bundesliga.com, Mainz in der 2. Liga / bundesliga.com, Klopp in Mainz'],
+ ['m0512',3,'Welcher Verein stieg 2003 statt Mainz wegen eines Tores mehr auf?','Eintracht Frankfurt|Alemannia Aachen|Greuther Fürth|MSV Duisburg','Frankfurt traf in der Nachspielzeit des letzten Spieltags.','bundesliga.com, Mainz in der 2. Liga / bundesliga.com, Klopp in Mainz'],
+ ['m0513',3,'Wie viele Zweitliga-Spiele machte Jürgen Klopp für Mainz?','325|128|211|402','Das ist Vereinsrekord in der 2. Bundesliga.','bundesliga.com, Mainz in der 2. Liga / bundesliga.com, Klopp in Mainz'],
+ ['m0514',3,'Wen löste Jürgen Klopp 2001 als Trainer in Mainz ab?','Eckhard Krautzun|Wolfgang Frank|Jörn Andersen|René Vandereycken','Klopps erstes Spiel war ein 1:0 gegen Duisburg.','bundesliga.com, Vereinsporträt Mainz / sport1.de, Klopp und der Rosenmontag'],
+ ],
+ qfca:[ // FC Augsburg
+ ['fca01',1,'Wie heißt das Stadion des FC Augsburg?','WWK Arena|MEWA Arena|SNP Arena|Allianz Arena','Eröffnet 2009. (Stand 2026)','Wikipedia (engl.), FC Augsburg / bundesliga.com, Club-Info Augsburg'],
+ ['fca02',1,'Welchen Spitznamen hat der FC Augsburg?','Fuggerstädter|Domstädter|Löwen|Kraichgauer','Er kommt von der Augsburger Kaufmannsfamilie Fugger.','bundesliga.com, Vereinsporträt Augsburg / bundesliga.com, Club-Info Augsburg'],
+ ['fca03',1,'In welchem Jahr stieg Augsburg zum ersten Mal in die Bundesliga auf?','2011|2006|2009|2014','Seit der Saison 2011/12 spielt der FCA in der Bundesliga.','bundesliga.com, Vereinsporträt Augsburg / fcaugsburg.de, Geschichte'],
+ ['fca04',2,'In welchem Jahr wurde der Verein gegründet, aus dem der FC Augsburg entstand?','1907|1899|1919|1945','Am 8. August 1907 als FC Alemannia.','Wikipedia (engl.), FC Augsburg / fcaugsburg.de, Geschichte'],
+ ['fca05',2,'Welcher Trainer führte Augsburg 2011 in die Bundesliga?','Jos Luhukay|Markus Weinzierl|Holger Fach|Manuel Baum','Danach kam Markus Weinzierl.','bundesliga.com, Club-Info Augsburg / fcaugsburg.de, Aufstieg 2011'],
+ ['fca06',2,'Auf welchem Platz beendete Augsburg die Saison 2014/15?','Platz 5|Platz 3|Platz 7|Platz 9','Es ist die beste Platzierung der Vereinsgeschichte.','bundesliga.com, Vereinsporträt Augsburg / Wikipedia (engl.), FC Augsburg'],
+ ['fca07',2,'Gegen wen schied Augsburg 2016 in der Europa League aus?','FC Liverpool|Manchester United|Athletic Bilbao|FC Sevilla','0:0 zu Hause und 0:1 in Anfield.','bundesliga.com, Vereinsporträt Augsburg / Wikipedia (engl.), FC Augsburg'],
+ ['fca08',2,'In welchem Stadion spielte Augsburg vor dem Umzug 2009?','Rosenaustadion|Grünwalder Stadion|Donaustadion|Frankenstadion','Es wurde auf Trümmerschutt des Zweiten Weltkriegs gebaut.','Wikipedia (engl.), FC Augsburg / fcaugsburg.de, Geschichte'],
+ ['fca09',2,'Welcher Nationalspieler aus Augsburg wurde in Italien mit Bologna und Juventus Meister?','Helmut Haller|Karl-Heinz Schnellinger|Uwe Seeler|Wolfgang Overath','1973 kehrte er nach Augsburg zurück.','bundesliga.com, Vereinsporträt Augsburg / Wikipedia (engl.), FC Augsburg'],
+ ['fca10',2,'Welcher Trainer führte Augsburg 2015 in die Europa League?','Markus Weinzierl|Jos Luhukay|Dirk Schuster|Heiko Herrlich','2016 wechselte er zu Schalke.','Wikipedia (engl.), FC Augsburg / bundesliga.com, Club-Info Augsburg'],
+ ['fca11',3,'Wer schoss 2011 das Tor zum ersten Bundesliga-Aufstieg?','Stephan Hain|Michael Thurk|Sascha Mölders|Daniel Baier','In der 85. Minute zum 2:1.','bundesliga.com, Vereinsporträt Augsburg / fcaugsburg.de, Aufstieg 2011'],
+ ['fca12',3,'Gegen wen machte Augsburg 2011 den Aufstieg perfekt?','FSV Frankfurt|VfL Bochum|Greuther Fürth|Hertha BSC','2:1 am 8. Mai 2011.','fcaugsburg.de, Geschichte / fcaugsburg.de, Aufstieg 2011'],
+ ['fca13',3,'Durch die Fusion mit welchem Verein entstand 1969 der FC Augsburg?','Schwaben Augsburg|TSV Gersthofen|SSV Ulm|TSV 1860 München','Der Ballspiel-Club Augsburg und die Fußballer von Schwaben schlossen sich zusammen.','bundesliga.com, Vereinsporträt Augsburg / fcaugsburg.de, Geschichte'],
+ ],
+ qfcu:[ // 1. FC Union Berlin
+ ['fcu01',1,'Welchen Spitznamen hat Union Berlin?','Die Eisernen|Die Alte Dame|Die Veilchen|Die Kiezkicker','Der Schlachtruf lautet „Eisern Union“.','bundesliga.com, Vereinsporträt Union / visitberlin.de, Union Berlin'],
+ ['fcu02',1,'Wie heißt das Stadion von Union Berlin?','Stadion An der Alten Försterei|Jahnstadion|Poststadion|Mommsenstadion','Eröffnet wurde es 1920.','bundesliga.com, Vereinsporträt Union / visitberlin.de, Union Berlin'],
+ ['fcu03',1,'Welche Farben hat Union Berlin?','Rot und Weiß|Blau und Weiß|Grün und Weiß|Schwarz und Gelb','Bis 1951 spielte der Vorgängerverein in Blau und Weiß.','visitberlin.de, Union Berlin / Wikipedia (engl.), Union Berlin'],
+ ['fcu04',1,'In welchem Jahr stieg Union zum ersten Mal in die Bundesliga auf?','2019|2001|2016|2022','In der Relegation gegen Stuttgart.','bundesliga.com, Vereinsporträt Union / fc-union-berlin.de, Geschichte'],
+ ['fcu05',1,'Welcher Trainer führte Union in die Bundesliga und in die Champions League?','Urs Fischer|Steffen Baumgart|Jens Keller|Nenad Bjelica','Der Schweizer war von 2018 bis 2023 Trainer.','bundesliga.com, Vereinsporträt Union / Wikipedia (engl.), Union Berlin'],
+ ['fcu06',2,'Was für eine Figur ist Unions Maskottchen Keule?','Ein Ritter|Ein Bär|Ein Förster|Ein Drache','Ritter Keule gibt es seit 2000.','Stuttgarter Zeitung, Maskottchen 2019 / Stuttgarter Zeitung, 30 Jahre Fritzle'],
+ ['fcu07',2,'In welchem Jahr wurde der 1. FC Union Berlin unter diesem Namen gegründet?','1966|1906|1945|1990','Am 20. Januar 1966.','fc-union-berlin.de, Geschichte / Wikipedia (engl.), Union Berlin'],
+ ['fcu08',2,'Gegen wen verlor Union 2001 das DFB-Pokal-Finale?','FC Schalke 04|FC Bayern|Bayer Leverkusen|Werder Bremen','0:2. Union spielte damals in der Regionalliga.','dfb.de, alle Pokalsieger / Wikipedia (engl.), Union Berlin'],
+ ['fcu09',2,'Wer half 2008 beim Umbau des Stadions An der Alten Försterei mit?','Über 2.000 Fans|Die Bundeswehr|Die Spieler von Hertha|Studenten der TU Berlin','Sie arbeiteten freiwillig auf der Baustelle.','The Berliner, Union-Fans / Wikipedia (engl.), Union Berlin'],
+ ['fcu10',2,'Wer wurde 2026 bei Union die erste Cheftrainerin der Bundesliga?','Marie-Louise Eta|Sabrina Wittmann|Imke Wübbenhorst|Inka Grings','Sie übernahm im April bis zum Saisonende.','deutschland.de, Eta / bundesliga.com, Eta'],
+ ['fcu11',2,'Auf welchen spanischen Verein traf Union 2023 in der Champions League?','Real Madrid|FC Barcelona|Atlético Madrid|FC Sevilla','Es war Unions erste Saison in dem Wettbewerb.','fc-union-berlin.de, Auslosung 2023 / Wikipedia (engl.), Union Berlin'],
+ ['fcu12',3,'Welcher portugiesische Verein war 2023 Unions Gegner in der Champions League?','SC Braga|FC Porto|Benfica Lissabon|Sporting Lissabon','Dazu kamen Real Madrid und Neapel.','fc-union-berlin.de, Auslosung 2023 / Wikipedia (engl.), Union Berlin'],
+ ['fcu13',3,'In welchem Jahr gewann Union den DDR-Pokal?','1968|1974|1959|1986','2:1 im Finale gegen Carl Zeiss Jena.','fc-union-berlin.de, Geschichte / Wikipedia (engl.), Union Berlin'],
+ ['fcu14',3,'Wie viele Arbeitsstunden leisteten Unions Fans beim Stadionumbau ungefähr?','140.000|5.000|20.000|1.000.000','Mehr als 2.000 Freiwillige halfen mit.','visitberlin.de, Alte Försterei / The Berliner, Union-Fans'],
+ ],
+ qtsg:[ // TSG Hoffenheim
+ ['tsg01',1,'In welcher Stadt spielt die TSG Hoffenheim?','Sinsheim|Heidelberg|Heilbronn|Mannheim','Hoffenheim ist ein Stadtteil von Sinsheim.','bundesliga.com, Vereinsporträt Hoffenheim / Wikipedia (engl.), TSG Hoffenheim'],
+ ['tsg02',1,'Welcher Unternehmer machte Hoffenheim groß?','Dietmar Hopp|Dietrich Mateschitz|Martin Kind|Klaus-Michael Kühne','Er ist Mitgründer von SAP und spielte früher selbst im Verein.','bundesliga.com, Vereinsporträt Hoffenheim / bundesliga.com, 10 Dinge über Hoffenheim'],
+ ['tsg03',1,'In welchem Jahr stieg Hoffenheim zum ersten Mal in die Bundesliga auf?','2008|2004|2011|2013','Nach nur einer Saison in der 2. Bundesliga.','bundesliga.com, Vereinsporträt Hoffenheim / Wikipedia (engl.), TSG Hoffenheim'],
+ ['tsg04',1,'Welches Tier ist Hoffenheims Maskottchen Hoffi?','Ein Elch|Ein Bär|Ein Hase|Ein Löwe','Der Name kommt von Hoffenheim.','Stuttgarter Zeitung, Maskottchen 2019 / Stuttgarter Zeitung, 30 Jahre Fritzle'],
+ ['tsg05',1,'Wer wurde 2016 in Hoffenheim mit 28 Jahren Bundesliga-Trainer?','Julian Nagelsmann|Domenico Tedesco|Thomas Tuchel|Sandro Wagner','Er war der jüngste feste Cheftrainer der Bundesliga-Geschichte.','bundesliga.com, Vereinsporträt Hoffenheim / bundesliga.com, 10 Dinge über Hoffenheim'],
+ ['tsg06',2,'Welcher Trainer führte Hoffenheim von der dritten Liga in die Bundesliga?','Ralf Rangnick|Hansi Flick|Holger Stanislawski|Markus Gisdol','Zwei Aufstiege in zwei Jahren.','bundesliga.com, Vereinsporträt Hoffenheim / bundesliga.com, 10 Dinge über Hoffenheim'],
+ ['tsg07',2,'Auf welchem Platz stand Hoffenheim zur Winterpause seiner ersten Bundesliga-Saison?','Platz 1|Platz 5|Platz 9|Platz 15','Am Ende wurde es Platz sieben.','bundesliga.com, Vereinsporträt Hoffenheim / bundesliga.com, 10 Dinge über Hoffenheim'],
+ ['tsg08',2,'Wer schoss die meisten Bundesliga-Tore für Hoffenheim?','Andrej Kramarić|Vedad Ibišević|Sejad Salihović|Roberto Firmino','Der Kroate spielt seit 2016 für die TSG. (Stand 2026)','bundesliga.com, Vereinsporträt Hoffenheim / Wikipedia (engl.), TSG Hoffenheim'],
+ ['tsg09',2,'Welcher Brasilianer spielte bis 2015 in Hoffenheim und ging dann zum FC Liverpool?','Roberto Firmino|Philippe Coutinho|Joelinton|Luiz Gustavo','2013/14 schoss er 16 Bundesliga-Tore.','bundesliga.com, 10 Dinge über Hoffenheim / UEFA.com, Firmino'],
+ ['tsg10',2,'Gegen wen kassierte Hoffenheim 2013 das „Phantomtor“?','Bayer Leverkusen|Borussia Dortmund|FC Bayern|VfL Wolfsburg','Kießlings Kopfball ging durch ein Loch im Netz. Das Tor zählte.','sport1.de, Phantomtor / lto.de, Phantomtor'],
+ ['tsg11',2,'In welchem Jahr wurde die TSG Hoffenheim gegründet?','1899|1909|1921|1945','Damals als Turnverein.','bundesliga.com, Vereinsporträt Hoffenheim / Wikipedia (engl.), TSG Hoffenheim'],
+ ['tsg12',3,'Gegen wen rettete sich Hoffenheim 2013 in der Relegation?','1. FC Kaiserslautern|Karlsruher SC|Fortuna Düsseldorf|1. FC Köln','Vorher gelang ein Sieg am letzten Spieltag in Dortmund.','bundesliga.com, 10 Dinge über Hoffenheim / Wikipedia (engl.), TSG Hoffenheim'],
+ ['tsg13',3,'Welcher spätere Bundestrainer war vor Ralf Rangnick lange Trainer in Hoffenheim?','Hansi Flick|Joachim Löw|Jürgen Klinsmann|Rudi Völler','Er führte den Verein in die Regionalliga.','bundesliga.com, Vereinsporträt Hoffenheim / bundesliga.com, 10 Dinge über Hoffenheim'],
+ ['tsg14',3,'In welcher Saison spielte Hoffenheim erstmals in der Gruppenphase der Champions League?','2018/19|2014/15|2016/17|2020/21','In einer Gruppe mit Manchester City, Lyon und Schachtar Donezk.','bundesliga.com, 10 Dinge über Hoffenheim / Wikipedia (engl.), TSG Hoffenheim'],
+ ],
+ qrbl:[ // RB Leipzig
+ ['rbl01',1,'In welchem Jahr wurde RB Leipzig gegründet?','2009|1999|2005|2013','Der Verein übernahm das Startrecht eines Fünftligisten.','Wikipedia (engl.), RB Leipzig / UEFA.com, Leipzig'],
+ ['rbl02',1,'Wofür steht „RB“ im Vereinsnamen offiziell?','RasenBallsport|Red Bull|Rot-Blau|Reichsbahn','Der Name spielt auf Red Bull an.','Wikipedia (engl.), RB Leipzig / bundesliga.com, Club-Info Leipzig'],
+ ['rbl03',1,'Wie heißt das Stadion von RB Leipzig?','Red Bull Arena|Ostseestadion|Rudolf-Harbig-Stadion|BayArena','Knapp 48.000 Plätze.','bundesliga.com, Stadien 2026/27 / leipzig.de, Red Bull Arena'],
+ ['rbl04',1,'Welches Tier ist Leipzigs Maskottchen Bulli?','Ein Bulle|Ein Löwe|Ein Bär|Eine Bulldogge','Passend zum Spitznamen „Die Roten Bullen“.','Stuttgarter Zeitung, 30 Jahre Fritzle / Stuttgarter Zeitung, Maskottchen 2019'],
+ ['rbl05',1,'In welchem Jahr stieg RB Leipzig in die Bundesliga auf?','2016|2012|2014|2018','Nur sieben Jahre nach der Gründung.','bundesliga.com, Vereinsporträt Leipzig / Wikipedia (engl.), RB Leipzig'],
+ ['rbl06',2,'Welchen Platz belegte Leipzig in seiner ersten Bundesliga-Saison?','Platz 2|Platz 4|Platz 6|Platz 10','Trainer war Ralph Hasenhüttl.','bundesliga.com, Vereinsporträt Leipzig / bundesliga.com, Leipzig 2016/17'],
+ ['rbl07',2,'Wie hieß das Leipziger Stadion bis 2010?','Zentralstadion|Bruno-Plache-Stadion|Alfred-Kunze-Sportpark|Ostseestadion','2006 war es ein WM-Stadion.','leipzig.de, Red Bull Arena / Wikipedia (engl.), RB Leipzig'],
+ ['rbl08',2,'Gegen wen gewann Leipzig 2022 zum ersten Mal den DFB-Pokal?','SC Freiburg|Borussia Dortmund|Eintracht Frankfurt|FC Bayern','Im Elfmeterschießen, nach einem 1:1.','dfb.de, alle Pokalsieger / Wikipedia (engl.), RB Leipzig'],
+ ['rbl09',2,'Gegen wen gewann Leipzig 2023 das DFB-Pokal-Finale?','Eintracht Frankfurt|VfB Stuttgart|SC Freiburg|1. FC Union Berlin','2:0. Damit verteidigte Leipzig den Titel.','dfb.de, alle Pokalsieger / Wikipedia (engl.), RB Leipzig'],
+ ['rbl10',2,'Wer schoss die meisten Bundesliga-Tore für RB Leipzig?','Timo Werner|Yussuf Poulsen|Christopher Nkunku|Emil Forsberg','Er kam 2016 vom VfB Stuttgart. (Stand 2026)','bundesliga.com, Vereinsporträt Leipzig / bundesliga.com, Abschied Werner'],
+ ['rbl11',2,'Gegen wen verlor Leipzig 2020 das Halbfinale der Champions League?','Paris Saint-Germain|FC Bayern|Manchester City|FC Liverpool','0:3 in Lissabon.','UEFA.com, Leipzig / Wikipedia (engl.), RB Leipzig'],
+ ['rbl12',3,'Von welchem Verein übernahm RB Leipzig 2009 das Startrecht in der Oberliga?','SSV Markranstädt|Sachsen Leipzig|VfB Leipzig|Chemie Leipzig','Markranstädt liegt gleich neben Leipzig.','bundesliga.com, Vereinsporträt Leipzig / Wikipedia (engl.), RB Leipzig'],
+ ['rbl13',3,'Welcher Leipziger schoss im Supercup 2023 alle drei Tore gegen Bayern?','Dani Olmo|Xavi Simons|Loïs Openda|Timo Werner','Leipzig gewann in München 3:0.','bundesliga.com, Supercup 2023 / fcbayern.com, Supercup 2023'],
+ ['rbl14',3,'Gegen wen verlor Leipzig 2019 sein erstes DFB-Pokal-Finale?','FC Bayern|Borussia Dortmund|SC Freiburg|Eintracht Frankfurt','0:3 in Berlin.','dfb.de, alle Pokalsieger / bundesliga.com, Club-Info Leipzig'],
+ ],
+ qsve:[ // SV Elversberg
+ ['sve01',1,'In welchem Bundesland liegt Elversberg?','Saarland|Rheinland-Pfalz|Hessen|Baden-Württemberg','Die Gemeinde heißt Spiesen-Elversberg.','bundesliga.com, 10 Dinge über Elversberg / deutschland.de, Elversberg'],
+ ['sve02',1,'In welchem Jahr stieg Elversberg zum ersten Mal in die Bundesliga auf?','2026|2023|2024|2025','Als Zweiter der 2. Bundesliga.','bundesliga.com, Aufstieg Elversberg / deutschland.de, Elversberg'],
+ ['sve03',1,'Wie viele Einwohner hat Spiesen-Elversberg ungefähr?','13.000|3.000|45.000|90.000','Die ganze Gemeinde würde in fast jedes Bundesliga-Stadion passen.','deutschland.de, Elversberg / zdfheute.de, Dorfklub Elversberg'],
+ ['sve04',1,'Wie heißt das Stadion der SV Elversberg mit Sponsorennamen?','Ursapharm-Arena an der Kaiserlinde|Ludwigsparkstadion|Waldstadion Homburg|Ellenfeldstadion','Dort spielt der Verein seit 1983. (Stand 2026)','bundesliga.com, Aufstieg Elversberg / deutschland.de, Elversberg'],
+ ['sve05',2,'Welcher Trainer stieg 2026 mit Elversberg in die Bundesliga auf?','Vincent Wagner|Horst Steffen|Frank Schmidt|Ralf Kettemann','Es war seine erste Saison im Verein.','bundesliga.com, Aufstieg Elversberg / deutschland.de, Elversberg'],
+ ['sve06',2,'Gegen wen gewann Elversberg 2026 sein allererstes Bundesliga-Spiel?','Bayer Leverkusen|Borussia Dortmund|1. FC Köln|SC Freiburg','3:2 am 29. August 2026.','breaking-news-saarland.de, 3:2 gegen Leverkusen / hylo.sport, 3:2 gegen Leverkusen'],
+ ['sve07',2,'Gegen wen verlor Elversberg 2025 die Relegation zur Bundesliga?','1. FC Heidenheim|VfL Wolfsburg|FC St. Pauli|Holstein Kiel','Das entscheidende Tor fiel in der letzten Minute.','bundesliga.com, Aufstieg Elversberg / Wikipedia (engl.), SV Elversberg'],
+ ['sve08',2,'Welcher spätere Nationalspieler war 2022/23 an Elversberg ausgeliehen?','Nick Woltemade|Florian Wirtz|Deniz Undav|Maximilian Beier','Er kam von Werder Bremen und wurde Spieler der Saison in der 3. Liga.','dfb.de, Spieler der Saison / dfb.de, Interview Woltemade'],
+ ['sve09',2,'Welchen Bundesligisten warf Elversberg 2022 aus dem DFB-Pokal?','Bayer Leverkusen|FC Schalke 04|Hertha BSC|VfB Stuttgart','4:3 in der ersten Runde.','bayer04.de, 3:4 in Elversberg / worldfootball.net, DFB-Pokal 2022/23'],
+ ['sve10',2,'In welchem Jahr wurde die SV Elversberg gegründet?','1907|1921|1946|1968','Damals als FC Germania Elversberg.','bundesliga.com, Aufstieg Elversberg / Wikipedia (engl.), SV Elversberg'],
+ ['sve11',3,'Wer schoss das erste Bundesliga-Tor für Elversberg?','Lukas Petkov|Cole Campbell|David Mokwa|Fisnik Asllani','In der 8. Minute gegen Leverkusen.','breaking-news-saarland.de, 3:2 gegen Leverkusen / hylo.sport, 3:2 gegen Leverkusen'],
+ ['sve12',3,'Welcher Trainer führte Elversberg 2023 in die 2. Bundesliga?','Horst Steffen|Vincent Wagner|Michael Wiesinger|Roland Seitz','2025 wechselte er zu Werder Bremen.','dfb.de, Interview Woltemade / Wikipedia (engl.), SV Elversberg'],
+ ['sve13',3,'Wie heißt der Präsident der SV Elversberg?','Dominik Holzer|Dietmar Hopp|Bernd Huf|Nils-Ole Book','Sein Vater Frank war vor ihm Präsident. (Stand 2026)','bundesliga.com, Aufstieg Elversberg / Wikipedia (engl.), SV Elversberg'],
+ ],
+ qscp:[ // SC Paderborn 07
+ ['scp01',1,'Wer schoss 2014 für Paderborn ein Tor aus über 80 Metern?','Moritz Stoppelkamp|Elias Kachunga|Uwe Hünemeier|Alban Meha','Es ist das weiteste Tor der Bundesliga-Geschichte.','bundesliga.com, Vereinsporträt Paderborn / Wikipedia (engl.), SC Paderborn'],
+ ['scp02',1,'Wie heißt das Stadion des SC Paderborn?','Home Deluxe Arena|SchücoArena|Vonovia Ruhrstadion|Merkur Spiel-Arena','Früher hieß es Benteler-Arena. (Stand 2026)','teutoburgerwald.de, Home Deluxe Arena / Wikipedia (engl.), Stadion Paderborn'],
+ ['scp03',1,'In welchem Jahr stieg Paderborn zum ersten Mal in die Bundesliga auf?','2014|2005|2010|2019','Nach einer Saison ging es wieder runter.','bundesliga.com, Vereinsporträt Paderborn / Wikipedia (engl.), SC Paderborn'],
+ ['scp04',1,'Gegen wen gewann Paderborn 2026 die Relegation zur Bundesliga?','VfL Wolfsburg|Hamburger SV|1. FC Heidenheim|FC St. Pauli','2:1 nach Verlängerung im Rückspiel.','mainz05.de, Paderborn im Porträt / zdfheute.de, Relegation 2026'],
+ ['scp05',2,'Gegen wen schoss Moritz Stoppelkamp 2014 sein Rekordtor?','Hannover 96|FC Bayern|Hamburger SV|1. FC Köln','Paderborn gewann 2:0.','bundesliga.com, Vereinsporträt Paderborn / Wikipedia (engl.), SC Paderborn'],
+ ['scp06',2,'Welcher Trainer stieg 2014 mit Paderborn in die Bundesliga auf?','André Breitenreiter|Steffen Baumgart|Roger Schmidt|Stefan Effenberg','2015 wechselte er zu Schalke.','bundesliga.com, Vereinsporträt Paderborn / Wikipedia (engl.), SC Paderborn'],
+ ['scp07',2,'Welcher Trainer führte Paderborn 2018 und 2019 zu zwei Aufstiegen in Folge?','Steffen Baumgart|Lukas Kwasniok|André Breitenreiter|Stefan Effenberg','Von der 3. Liga bis in die Bundesliga.','bundesliga.com, Vereinsporträt Paderborn / Wikipedia (engl.), SC Paderborn'],
+ ['scp08',2,'Welcher Trainer stieg 2026 mit Paderborn in die Bundesliga auf?','Ralf Kettemann|Lukas Kwasniok|Vincent Wagner|Steffen Baumgart','Es war seine erste Saison als Cheftrainer im Profifußball.','mainz05.de, Paderborn im Porträt / Wikipedia (engl.), SC Paderborn'],
+ ['scp09',2,'Welcher Schiedsrichter manipulierte 2004 das Pokalspiel Paderborn gegen den HSV?','Robert Hoyzer|Felix Brych|Markus Merk|Herbert Fandel','Paderborn gewann 4:2. Danach flog der Wettskandal auf.','sport1.de, zehn Jahre nach Hoyzer / Wikipedia (engl.), SC Paderborn'],
+ ['scp10',3,'Wer schoss 2026 in der Verlängerung das Siegtor in der Relegation?','Laurin Curda|Filip Bilbija|Felix Götze|Sven Michel','In der 100. Minute gegen Wolfsburg.','mainz05.de, Paderborn im Porträt / zdfheute.de, Relegation 2026'],
+ ['scp11',3,'Aus ungefähr welcher Entfernung traf Moritz Stoppelkamp 2014 gegen Hannover?','82 Meter|61 Meter|70 Meter|95 Meter','Die Straße vor dem Stadion heißt seitdem Stoppelkamp-Allee.','bundesliga.com, Vereinsporträt Paderborn / sport1.de, weitestes Tor'],
+ ['scp12',3,'In welchem Jahr entstand der heutige Verein durch eine Fusion?','1985|1907|1963|1997','Der TuS Schloss Neuhaus und der FC Paderborn schlossen sich zusammen.','bundesliga.com, Vereinsporträt Paderborn / Wikipedia (engl.), SC Paderborn'],
+ ['scp13',3,'Welcher Verein verlor 2017 seine Lizenz und rettete so Paderborn vor der Regionalliga?','TSV 1860 München|Alemannia Aachen|VfR Aalen|Kickers Offenbach','Zwei Jahre später spielte Paderborn in der Bundesliga.','bundesliga.com, Vereinsporträt Paderborn / bundesliga.com, Rückkehr Paderborn'],
+ ],
 };
 
 /* ---------- Quiz: Ablauf ---------- */
@@ -161,10 +460,29 @@ const QTOPICS=[
  {id:'qcl',name:'Champions League',sub:'Finals, Rekorde, Legenden',ic:'ball',acc:'#1f5fd1',sets:['qcl']},
  {id:'qde',name:'Bundesliga & DFB',sub:'Meister, Rekorde, Pokal',ic:'goal',acc:'#d0202b',sets:['qde']},
  {id:'qwc',name:"WM, EM & Ballon d'Or",sub:'Turniere und Weltfußballer',ic:'gold',acc:'#0f7a5a',sets:['qwc']},
- {id:'qvr',name:'Vereine',sub:'Bayern, BVB, Real, Barça',ic:'goal',acc:'#1f7a3f',sets:['qfcb','qbvb','qrma','qbar'],
-  clubs:[{id:'qfcb',name:'FC Bayern',ic:'goal',acc:'#dc052d'},{id:'qbvb',name:'Borussia Dortmund',ic:'goal',acc:'#c9a400'},
-   {id:'qrma',name:'Real Madrid',ic:'ball',acc:'#4b4f9a'},{id:'qbar',name:'FC Barcelona',ic:'ball',acc:'#a50044'}]},
- {id:'qmix',name:'Mix',sub:'Alles durcheinander',ic:'cup',acc:'#5b3cc4',sets:Object.keys(QSETS)}];
+ {id:'qvr',name:'Vereine',sub:'Alle 18 Bundesligisten, Real, Barça',ic:'goal',acc:'#1f7a3f',sets:['qfcb','qbvb','qfca','qsvw','qsve','qsge','qscf','qhsv','qtsg','qkoe','qrbl','qb04','qm05','qbmg','qscp','qs04','qvfb','qfcu','qrma','qbar'],
+  clubs:[{id:'qfcb',name:'FC Bayern',ic:'goal',acc:'#dc052d',g:'Bundesliga'},
+   {id:'qbvb',name:'Borussia Dortmund',ic:'goal',acc:'#c9a400',g:'Bundesliga'},
+   {id:'qfca',name:'FC Augsburg',ic:'goal',acc:'#a8322d',g:'Bundesliga'},
+   {id:'qsvw',name:'Werder Bremen',ic:'goal',acc:'#1d8a4e',g:'Bundesliga'},
+   {id:'qsve',name:'SV Elversberg',ic:'goal',acc:'#2f3f4a',g:'Bundesliga'},
+   {id:'qsge',name:'Eintracht Frankfurt',ic:'goal',acc:'#c8102e',g:'Bundesliga'},
+   {id:'qscf',name:'SC Freiburg',ic:'goal',acc:'#8f1d22',g:'Bundesliga'},
+   {id:'qhsv',name:'Hamburger SV',ic:'goal',acc:'#0a4f9e',g:'Bundesliga'},
+   {id:'qtsg',name:'TSG Hoffenheim',ic:'goal',acc:'#1c63b7',g:'Bundesliga'},
+   {id:'qkoe',name:'1. FC Köln',ic:'goal',acc:'#d3202a',g:'Bundesliga'},
+   {id:'qrbl',name:'RB Leipzig',ic:'goal',acc:'#c4122f',g:'Bundesliga'},
+   {id:'qb04',name:'Bayer Leverkusen',ic:'goal',acc:'#b3151b',g:'Bundesliga'},
+   {id:'qm05',name:'Mainz 05',ic:'goal',acc:'#b5123a',g:'Bundesliga'},
+   {id:'qbmg',name:'Borussia M’gladbach',ic:'goal',acc:'#23754a',g:'Bundesliga'},
+   {id:'qscp',name:'SC Paderborn',ic:'goal',acc:'#0b5fa5',g:'Bundesliga'},
+   {id:'qs04',name:'FC Schalke 04',ic:'goal',acc:'#0a4ea2',g:'Bundesliga'},
+   {id:'qvfb',name:'VfB Stuttgart',ic:'goal',acc:'#b8292f',g:'Bundesliga'},
+   {id:'qfcu',name:'Union Berlin',ic:'goal',acc:'#b01020',g:'Bundesliga'},
+   {id:'qrma',name:'Real Madrid',ic:'ball',acc:'#4b4f9a',g:'International'},
+   {id:'qbar',name:'FC Barcelona',ic:'ball',acc:'#a50044',g:'International'}]},
+ /* Mix: feste Auswahl, sonst bestünde er zu zwei Dritteln aus Fragen zu einzelnen Vereinen */
+ {id:'qmix',name:'Mix',sub:'Alles durcheinander',ic:'cup',acc:'#5b3cc4',sets:['qcl','qde','qwc','qfcb','qbvb','qrma','qbar']}];
 const QN=10,QTIMES=[0,10,15,20],LVL=['','Leicht','Mittel','Schwer'];
 /* Ballwissen: 0–1000 wie beim Boxautomaten. = Anteil der möglichen Punkte (Leicht 1, Mittel 2, Schwer 3) × 1000 */
 const TIERS=[[950,'Legende','Der Thron gehört dir.'],[850,'Weltklasse','Da wackelt der Thron schon.'],[700,'Nationalspieler','Du gehörst in den Kader.'],
@@ -190,19 +508,27 @@ S.qtime=S.qtime??15;S.qs=S.qs||{};S.qseen=S.qseen||[];
 /* Lokaler Wissensstand pro Thema: beantwortet, richtig, Punkte, Bestwert (nur auf diesem Gerät) */
 const qStat=id=>S.qs[id]||{a:0,c:0,p:0,best:0};
 const qStatLine=id=>{const s=qStat(id);return s.a?`${Math.round(100*s.c/s.a)} % richtig · ${s.a} beantwortet`:''};
-const qFind=id=>QTOPICS.find(t=>t.id===id);
+/* Legenden-Quiz: Belohnung ab 30 Tagen Flamme (Fragen in flamme.js), steht nicht in der Themenauswahl */
+if(window.FanthronLegend)QSETS.qleg=window.FanthronLegend;
+const QLEG={id:'qleg',name:'Legenden-Quiz',sub:'Besonders schwer',ic:'gold',acc:'#7d8a94',sets:['qleg']};
+/* Fehlertrainer (lernen.js): Runde aus falsch beantworteten Fragen, zählt nicht für Themen-Stände */
+const QTRAIN={id:'qtrain',name:'Fehlertrainer',ic:'goal',acc:'#b8730a',sets:[]};
+const qFind=id=>id==='qleg'?QLEG:id==='qtrain'?QTRAIN:QTOPICS.find(t=>t.id===id);
 const qClubName=id=>{for(const t of QTOPICS)for(const c of t.clubs||[])if(c.id===id)return c;return null};
 const QCLUBS=QTOPICS.find(t=>t.id==='qvr').clubs;
-const qBest=id=>{const s=qStat(id);return s.bs!=null?`Bestes Ballwissen: ${s.bs}`:''};
+/* Vereinskacheln, nach Gruppe (Bundesliga, International) */
+const QAB={qfcb:'FCB',qbvb:'BVB',qfca:'FCA',qsvw:'SVW',qsve:'SVE',qsge:'SGE',qscf:'SCF',qhsv:'HSV',qtsg:'TSG',qkoe:'KOE',qrbl:'RBL',qb04:'B04',qm05:'M05',qbmg:'BMG',qscp:'SCP',qs04:'S04',qvfb:'VFB',qfcu:'FCU',qrma:'RMA',qbar:'FCB'};
+const qClubTiles=(clubs,act,cnt)=>`<input class="find" type="search" placeholder="Verein suchen" aria-label="Verein suchen"><p class="setq" id="nofind" hidden>Diesen Verein gibt es hier noch nicht.</p>`+[...new Set(clubs.map(c=>c.g))].map(g=>`<h2 class="sec">${g}</h2><div class="tiles cls">${clubs.filter(c=>c.g===g).map(c=>tile({...c,sub:'',n:cnt(c.id)?'':QSETS[c.id].length+' Fragen',ab:QAB[c.id]||c.name.slice(0,3).toUpperCase(),act,cnt:cnt(c.id).split(' · ')[0]})).join('')}</div>`).join('');
+const qBest=id=>{const s=qStat(id);return s.bs!=null?`Bestwert ${s.bs}`:''};
 function renderQ(v){
  if(v==='qk')return `<h1>Kenne deinen Verein</h1><p class="setq">Wähle deinen Verein: zehn Fragen, von leicht bis schwer. Am Ende bekommst du dein Ballwissen von 0 bis 1000.</p>
-  <div class="tiles">${QCLUBS.map(c=>tile({...c,sub:QSETS[c.id].length+' Fragen',big:true,act:'Qkclub',cnt:qBest(c.id)})).join('')}</div>
+  ${qClubTiles(QCLUBS,'Qkclub',qBest)}
   <p class="note">Vereinsduell (Fans gegen Fans) kommt später. Bis dahin: nach der Runde einen Freund mit denselben Fragen herausfordern.</p>`;
  if(v==='qtopics')return `<h1>Quiz</h1><p class="setq">Zehn Fragen pro Runde, vier Antworten, von leicht bis schwer. Schwere Fragen bringen mehr Punkte.</p>
-  <div class="tiles">${QTOPICS.map(t=>tile({...t,sub:t.sub+' · '+qCount(t.sets)+' Fragen',big:true,act:'Qtopic',cnt:qStatLine(t.id)})).join('')}</div>`;
+  <div class="tiles">${QTOPICS.map(t=>tile({...t,n:qCount(t.sets)+' Fragen',act:'Qtopic',cnt:qStatLine(t.id)})).join('')}</div>`;
  if(v==='qclubs'){const t=qFind(NAV().topic);
   return crumb('Quiz › '+esc(t.name))+`<h1>${esc(t.name)}</h1><p class="setq">Wähle deinen Verein.</p>
-  <div class="tiles">${t.clubs.map(c=>tile({...c,sub:QSETS[c.id].length+' Fragen',big:true,act:'Qclub',cnt:qStatLine(c.id)})).join('')}</div>`}
+  ${qClubTiles(t.clubs,'Qclub',qStatLine)}`}
  if(v==='qsetup'){const t=qFind(NAV().topic),c=NAV().club?qClubName(NAV().club):null,name=c?c.name:t.name;
   const n=Math.min(QN,qCount(c?[c.id]:t.sets)),st=qStat(c?c.id:t.id);
   return crumb((NAV().k?'Kenne deinen Verein':'Quiz › '+esc(t.name))+(c?' › '+esc(c.name):''))+`<h1>${esc(name)}</h1><p class="setq">${n} Fragen. Leicht = 1 Punkt, Mittel = 2, Schwer = 3. Am Ende siehst du dein Ballwissen von 0 bis 1000. Fragen, die du schon hattest, kommen erst wieder, wenn alle durch sind.</p>
@@ -212,7 +538,7 @@ function renderQ(v){
   <p class="note">Tasten 1 bis 4 wählen eine Antwort, Enter geht weiter. Dein Stand wird nur auf diesem Gerät gespeichert.</p>`}
  return '';
 }
-const qHome=()=>NAV().k?{v:'qk'}:NAV().club?{v:'qclubs',topic:NAV().topic}:{v:'qtopics'};
+const qHome=()=>NAV().topic==='qleg'?{v:'flame'}:NAV().topic==='qtrain'?{v:'learn'}:NAV().k?{v:'qk'}:NAV().club?{v:'qclubs',topic:NAV().topic}:{v:'qtopics'};
 function qBack(){const v=NAV().v;go(v==='qsetup'?qHome():v==='qclubs'?{v:'qtopics'}:{v:'home'})}
 function qAct(a,b){
  if(a==='Qtopic'){const t=qFind(b.dataset.id);go(t.clubs?{v:'qclubs',topic:t.id}:{v:'qsetup',topic:t.id})}
@@ -226,6 +552,7 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ra
 let QR=null,qtmr=null;
 function stopQ(){clearInterval(qtmr);qtmr=null}
 function qStart(ch){
+ if(NAV().topic==='qtrain'){LN().train();return}
  if(!(ch&&ch.ids))ch=null;
  const t=qFind(NAV().topic),c=NAV().club?qClubName(NAV().club):null,sets=c?[c.id]:t.sets;
  const pool=sets.flatMap(k=>QSETS[k].map(q=>({q,set:k})));
@@ -237,11 +564,11 @@ function qStart(ch){
  pick.sort((x,y)=>x.q[1]-y.q[1]);
  qRun(t,c,pick,null)}
 function qRun(t,c,pick,ch){
- QR={ch,k:!!NAV().k,id:c?c.id:t.id,topic:t.id,name:c?c.name:t.name,acc:(c||t).acc,ic:(c||t).ic,qs:pick.map(x=>{const o=x.q[3].split('|');return{q:x.q,opts:shuf(o),right:o[0]}}),i:0,res:[],pts:0,max:pick.reduce((a,x)=>a+x.q[1],0),limit:S.qtime};
- $('qcrumb').textContent=NAV().k?'Zur Vereinsauswahl':'Zur Themenauswahl'; $('start').hidden=true;$('game').hidden=true;$('quiz').hidden=false;document.querySelector('.party')?.remove();
+ QR={ch,tr:t.id==='qtrain',lr:[],k:!!NAV().k,id:c?c.id:t.id,topic:t.id,name:c?c.name:t.name,acc:(c||t).acc,ic:(c||t).ic,qs:pick.map(x=>{const o=x.q[3].split('|');return{q:x.q,opts:shuf(o),right:o[0]}}),i:0,res:[],pts:0,max:pick.reduce((a,x)=>a+x.q[1],0),limit:S.qtime};
+ $('qcrumb').textContent=t.id==='qleg'?'Zur Flamme':QR.tr?'Zu „Mein Wissen“':NAV().k?'Zur Vereinsauswahl':'Zur Themenauswahl'; $('start').hidden=true;$('game').hidden=true;$('quiz').hidden=false;document.querySelector('.party')?.remove();
  document.documentElement.style.setProperty('--acc',QR.acc);
- $('qbadge').innerHTML=ICON[QR.ic]+esc((QR.k?'Kenne deinen Verein · ':'Quiz · ')+QR.name);$('qback').textContent=QR.k?'Anderer Verein':'Anderes Thema';
- if(ch){$('qfb').innerHTML='';const b=document.createElement('p');b.className='qch';b.id='qchb';b.textContent=`Herausforderung: Schlag ${ch.n}/${pick.length} (Ballwissen ${ch.s}) mit denselben Fragen!`;document.getElementById('qchb')?.remove();$('qplay').prepend(b)}else document.getElementById('qchb')?.remove();$('qend').classList.remove('on','win');$('qplay').hidden=false;
+ $('qbadge').innerHTML=ICON[QR.ic]+esc((QR.k?'Kenne deinen Verein · ':'Quiz · ')+QR.name);$('qback').textContent=t.id==='qleg'?'Zur Flamme':QR.tr?'Mein Wissen':QR.k?'Anderer Verein':'Anderes Thema';
+ if(ch){$('qfb').innerHTML='';const b=document.createElement('p');b.className='qch';b.id='qchb';b.textContent=`Herausforderung: Schlag ${ch.n}/${pick.length} (Ballwissen ${ch.s}) mit denselben Fragen!`;document.getElementById('qchb')?.remove();$('qplay').prepend(b)}else document.getElementById('qchb')?.remove();$('qend').classList.remove('on','win');$('qend').classList.toggle('train',QR.tr);$('qplay').hidden=false;
  qShow();scrollTo({top:0});
 }
 function qShow(){
@@ -261,10 +588,11 @@ function qAnswer(k){
  const x=r.qs[r.i],ok=k>=0&&x.opts[k]===x.right;r.res.push(ok);if(ok)r.pts+=x.q[1];
  $('qopts').querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(x.opts[j]===x.right)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
  $('qfb').className='qfb '+(ok?'good':'bad');
- $('qfb').innerHTML=`<b>${ok?'Richtig!':k<0?'Zeit abgelaufen.':'Leider falsch.'}</b> ${ok?'':`Richtig ist: ${esc(x.right)}. `}${esc(x.q[4])}<small>Quelle: ${esc(x.q[5])}</small>`;
+ const lr=LN()?.answer(x.q[0],ok)||'';r.lr.push(lr);
+ $('qfb').innerHTML=`<b>${ok?'Richtig!':k<0?'Zeit abgelaufen.':'Leider falsch.'}</b> ${ok?'':`Richtig ist: ${esc(x.right)}. `}${esc(x.q[4])}<small>Quelle: ${esc(x.q[5])}</small>${LN()?.fact(x.q[0])||''}${LN()?.line(lr)||''}`;
  /* Stand speichern */
  if(!S.qseen.includes(x.q[0]))S.qseen.push(x.q[0]);
- [r.id,r.topic].filter((v,i,a)=>a.indexOf(v)===i).forEach(id=>{const s=qStat(id);s.a++;if(ok){s.c++;s.p+=x.q[1]}S.qs[id]=s});
+ if(!r.tr)[r.id,r.topic].filter((v,i,a)=>a.indexOf(v)===i).forEach(id=>{const s=qStat(id);s.a++;if(ok){s.c++;s.p+=x.q[1]}S.qs[id]=s});
  save(S);
  document.getElementById('qrep').hidden=false;$('qnext').hidden=false;$('qnext').textContent=r.i+1<r.qs.length?'Weiter':'Ergebnis ansehen';$('qnext').focus({preventScroll:true});
  $('qprog').querySelectorAll('.qd')[r.i].className='qd '+(ok?'ok':'no');
@@ -272,11 +600,13 @@ function qAnswer(k){
 function qEnd(){
  const r=QR,n=r.res.filter(Boolean).length,N=r.qs.length,all=n===N;stopQ();
  const sc=bw(r),ti=tier(sc);r.sc=sc;
- [r.id,r.topic].filter((v,i,a)=>a.indexOf(v)===i).forEach(id=>{const s=qStat(id);s.best=Math.max(s.best,r.pts);s.bs=Math.max(s.bs??0,sc);S.qs[id]=s});save(S);
+ if(!r.tr)[r.id,r.topic].filter((v,i,a)=>a.indexOf(v)===i).forEach(id=>{const s=qStat(id);s.best=Math.max(s.best,r.pts);s.bs=Math.max(s.bs??0,sc);S.qs[id]=s});save(S);
  $('qplay').hidden=true;$('qtimer').hidden=true;
  $('qendT').textContent=all?'Perfekt – Thron gesichert!':n>=7?`${n} von ${N} – stark!`:n>=4?`${n} von ${N} – solide.`:`${n} von ${N}`;
  const st=qStat(r.id);
  $('qendS').textContent=`${r.pts} von ${r.max} Punkten.`+(st.a?` Dein Stand in „${r.name}“: ${Math.round(100*st.c/st.a)} % richtig aus ${st.a} Fragen, bestes Ballwissen ${st.bs}.`:'');
+ if(r.tr)$('qendS').textContent=LN().endLine(r.lr);
+ $('qagain').textContent=r.tr?'Weiter üben':'Neue Runde';$('qagain').hidden=r.tr&&!LN().due().length;{const b=document.getElementById('qfix'),d=LN()?.due().length||0;b.hidden=r.tr||!d;b.textContent=`🎯 ${d} im Fehlertrainer`}
  let m=document.getElementById('bwm');if(!m){m=document.createElement('div');m.id='bwm';$('qendS').after(m)}
  m.className='bw';m.innerHTML=`<div class="bwl">Dein Ballwissen</div><div class="bwn"><span id="bwv">0</span><small> / 1000</small></div>
   <div class="bwt">${esc(ti[1])}</div><div class="bwq">${esc(ti[2])}</div><div class="bwbar"><i></i></div>
@@ -294,6 +624,7 @@ $('qopts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)qA
 $('qnext').addEventListener('click',()=>{if(!QR)return;if(QR.i+1<QR.qs.length){QR.i++;qShow()}else qEnd()});
 document.addEventListener('keydown',e=>{if($('quiz').hidden||!QR||$('qplay').hidden||document.querySelector('.sheet'))return;
  if(!QR.answered&&/^[1-4]$/.test(e.key)&&+e.key<=QR.qs[QR.i].opts.length){e.preventDefault();qAnswer(+e.key-1)}});
+{const b=document.createElement('button');b.className='btn ghost';b.id='qfix';b.type='button';b.hidden=true;$('qagain').before(b);b.addEventListener('click',()=>LN().train())}
 $('qagain').addEventListener('click',()=>qStart());
 $('qback').addEventListener('click',()=>go(qHome()));
 $('qquit').addEventListener('click',()=>{stopQ();go(qHome())});
@@ -324,9 +655,9 @@ async function makeQuizImage(){
  try{await document.fonts.load('900 80px Archivo');await document.fonts.load('600 40px Inter')}catch{}
  const r=QR,W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
  const N=r.qs.length,n=r.res.filter(Boolean).length,all=n===N;
- let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d2a19');g.addColorStop(1,'#04110a');c.fillStyle=g;c.fillRect(0,0,W,H);
+ let g=c.createLinearGradient(0,0,0,H);{const k=window.FanthronLook?.g||['#0d2a19','#04110a'];g.addColorStop(0,k[0]);g.addColorStop(1,k[1])}c.fillStyle=g;c.fillRect(0,0,W,H);
  g=c.createRadialGradient(W/2,-200,50,W/2,-200,1300);g.addColorStop(0,'rgba(255,251,224,.35)');g.addColorStop(1,'rgba(255,251,224,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
- c.fillStyle=r.acc;c.fillRect(0,0,W,18);
+ c.fillStyle=r.acc;c.fillRect(0,0,W,18);window.FanthronLook?.crown(c,W);
  c.font='900 64px Archivo, Impact, sans-serif';const a='FAN',b='THRON',wa=c.measureText(a).width,wb=c.measureText(b).width;
  c.textAlign='left';c.fillStyle='#fff';c.fillText(a,W/2-(wa+wb)/2,150);c.fillStyle='#f4ff5f';c.fillText(b,W/2-(wa+wb)/2+wa,150);
  c.textAlign='center';c.fillStyle='rgba(255,255,255,.75)';c.font='600 40px Inter, sans-serif';c.fillText(r.k?'Kenne deinen Verein':'Quiz',W/2,215);
@@ -338,8 +669,8 @@ async function makeQuizImage(){
   c.fillStyle='#fff';c.font='900 64px Archivo, sans-serif';c.fillText(ok?'✓':'✗',x+sz/2,y+sz/2+22)});
  {const sc=r.sc??bw(r),ti=tier(sc),bx=140,bw2=W-280,by=1430;
  c.fillStyle='rgba(255,255,255,.75)';c.font='700 40px Inter, sans-serif';c.fillText('BALLWISSEN',W/2,1250);
- c.fillStyle='#f4ff5f';c.font='900 150px Archivo, Impact, sans-serif';c.fillText(String(sc),W/2-60,1395);
- c.fillStyle='rgba(255,255,255,.6)';c.font='800 52px Archivo, sans-serif';c.textAlign='left';c.fillText('/1000',W/2-60+c.measureText(String(sc)).width/2+30,1395);c.textAlign='center';
+ c.fillStyle='#f4ff5f';c.font='900 150px Archivo, Impact, sans-serif';const sw=c.measureText(String(sc)).width;c.fillText(String(sc),W/2-60,1395);
+ c.fillStyle='rgba(255,255,255,.6)';c.font='800 52px Archivo, sans-serif';c.textAlign='left';c.fillText('/1000',W/2-60+sw/2+20,1395);c.textAlign='center';
  c.font='900 150px Archivo, Impact, sans-serif';
  rr(c,bx,by,bw2,34,17);c.fillStyle='rgba(255,255,255,.15)';c.fill();
  if(sc>0){const gg=c.createLinearGradient(bx,0,bx+bw2,0);gg.addColorStop(0,'#1f9a4f');gg.addColorStop(.6,'#f4c400');gg.addColorStop(1,'#ff4d4d');rr(c,bx,by,Math.max(34,bw2*sc/1000),34,17);c.fillStyle=gg;c.fill()}
@@ -356,5 +687,5 @@ $('qimg').addEventListener('click',async()=>{const cv=await makeQuizImage();
  document.addEventListener('keydown',function k(e){if(e.key==='Escape'){d.remove();document.removeEventListener('keydown',k)}});
  document.body.appendChild(d);d.querySelector('[data-x]').focus();});
 
-return {renderQ,qAct,qBack,stopQ,checkHash};
+return {renderQ,qAct,qBack,stopQ,checkHash,sets:QSETS,clubs:QCLUBS,tier,train:p=>qRun(QTRAIN,null,p,null)};
 };

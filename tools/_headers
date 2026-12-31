@@ -10,9 +10,17 @@
   Cache-Control: no-cache
 /index.html
   Cache-Control: no-cache
+/flamme.js
+  Cache-Control: no-cache
+/lernen.js
+  Cache-Control: no-cache
 /quiz.js
   Cache-Control: no-cache
 /team.js
+  Cache-Control: no-cache
+/album.js
+  Cache-Control: no-cache
+/compare.js
   Cache-Control: no-cache
 /sw.js
   Cache-Control: no-cache

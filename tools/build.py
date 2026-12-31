@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Baut die echte Website (public/) aus dem Prototyp-Export (artifact/) und den Rechtstexten (legal/).
 
-Aufruf:  python3 tools/build.py
+Aufruf:  python3 tools/build.py            (echte Seite)
+         python3 tools/build.py --preview  (Branch-Vorschau mit Testknöpfen, nie nach main)
 
 Was passiert:
 - Alle Dateien aus artifact/ werden 1:1 nach public/ kopiert.
@@ -106,6 +107,10 @@ def main() -> None:
     # Statistik sendet erst, wenn die Datenschutzerklärung (Abschnitt 4a) online ist
     if with_legal:
         s = must_replace(s, "STATS_URL=''", "STATS_URL='/api/stats'", "STATS_URL")
+        cmp = OUT / "compare.js"
+        cmp.write_text(must_replace(cmp.read_text(encoding="utf-8"), "CMP_URL=''", "CMP_URL='/api/daily'", "CMP_URL"), encoding="utf-8")
+    if "--preview" in sys.argv:
+        s = must_replace(s, "</body>", (ROOT / "tools" / "preview.html").read_text(encoding="utf-8") + "</body>", "</body>")
     idx.write_text(s, encoding="utf-8")
 
     shutil.copy(ROOT / "tools" / "_headers", OUT / "_headers")
