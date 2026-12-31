@@ -14,6 +14,10 @@
   Cache-Control: no-cache
 /team.js
   Cache-Control: no-cache
+/album.js
+  Cache-Control: no-cache
+/compare.js
+  Cache-Control: no-cache
 /sw.js
   Cache-Control: no-cache
 /manifest.json
