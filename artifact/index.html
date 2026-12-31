@@ -50,7 +50,10 @@
    PICTURE: die Tafel selbst mit fünf Zeilen, Werte sichtbar, Namen verdeckt.
    COLOUR+TYPE: Rasengrün-Nacht, Flutlicht-Gelb als Akzent, Rot für Fehler; Archivo breit + Inter.
    LAYOUT: eine Spalte; Startseite mit Auswahl, dann Tafel, Eingabe, Ergebnis. */
-:root{color-scheme:light dark;--bg:light-dark(#eef3ec,#07150d);--panel:light-dark(#0d2a19,#0b2216);--ink:light-dark(#0b1a11,#e9f2ea);--soft:light-dark(#4a5d50,#93a99a);--lite:#f4ff5f;--red:#ff4d4d;--line:light-dark(#cfdccf,#1d3a28)}
+:root{color-scheme:light dark;--bg:light-dark(#eef3ec,#07150d);--panel:light-dark(#0d2a19,#0b2216);--ink:light-dark(#0b1a11,#e9f2ea);--soft:light-dark(#4a5d50,#93a99a);--lite:#f4ff5f;--red:#ff4d4d;--line:light-dark(#cfdccf,#1d3a28);--card:light-dark(#fff,#0f2a1b)}
+/* Farbdesigns: Belohnung ab 14 Tagen Flamme (flamme.js) */
+:root[data-design=nacht]{--bg:light-dark(#edf1f8,#070d1c);--panel:light-dark(#10264f,#0d1c3b);--ink:light-dark(#0c1526,#e8eef9);--soft:light-dark(#4b5870,#97a5c0);--line:light-dark(#ccd6e6,#21335a);--card:light-dark(#fff,#101f40)}
+:root[data-design=abend]{--bg:light-dark(#f8efee,#180810);--panel:light-dark(#4a1530,#35102a);--ink:light-dark(#260d17,#f8e9ee);--soft:light-dark(#6f505b,#c29ca9);--line:light-dark(#e6cfd2,#4d2137);--card:light-dark(#fff,#2c1020)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -59,7 +62,7 @@ button,input{font:inherit}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>/* Tag-/Nachtmodus: gespeicherte Wahl sofort setzen, sonst Geräteeinstellung */try{const t=localStorage.getItem('fanthron.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+<script>/* Tag-/Nachtmodus: gespeicherte Wahl sofort setzen, sonst Geräteeinstellung */try{const t=localStorage.getItem('fanthron.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;const d=localStorage.getItem('fanthron.design');if(d)document.documentElement.dataset.design=d}catch{}</script>
 </head>
 <body>
 <style>
@@ -101,7 +104,7 @@ h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:14px 0 8px;font-weight
 .backb:focus-visible,.tile:focus-visible,.linkb:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
 .sec{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:22px;margin:26px 0 10px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
-.tile{position:relative;display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:92px;padding:16px;border-radius:16px;border:2px solid var(--line);border-left:8px solid var(--tacc,#1f7a3f);background:light-dark(#fff,#0f2a1b);color:var(--ink);cursor:pointer;font:inherit}
+.tile{position:relative;display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:92px;padding:16px;border-radius:16px;border:2px solid var(--line);border-left:8px solid var(--tacc,#1f7a3f);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
 .tile:hover:not(:disabled){border-color:var(--ink);border-left-color:var(--tacc,#1f7a3f)}
 .tile .ti{flex:none;width:44px;height:44px;border-radius:12px;background:var(--tacc,#1f7a3f);display:grid;place-items:center}
 .tile .ti svg{width:28px;height:28px}
@@ -125,14 +128,14 @@ h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:14px 0 8px;font-weight
 .dhow{margin:-4px 0 0;font-size:15px;color:#ffffffd0}
 .repb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 2px;background:none;border:0;color:var(--soft);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
 .repb[hidden]{display:none}.repb:hover{color:var(--ink)}.repb:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
-.sheet .box textarea{display:block;width:100%;min-height:96px;margin:8px 0 12px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:light-dark(#fff,#0f2a1b);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+.sheet .box textarea{display:block;width:100%;min-height:96px;margin:8px 0 12px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
 .sheet .box textarea:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
 .sheet .box h2{font-size:24px;margin:0 0 6px;text-align:left}.sheet .rq{text-align:left}
 .sheet .acts a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .linkb{background:none;border:0;padding:10px 0 0;color:#ffffffc0;text-decoration:underline;cursor:pointer;font-size:14px;min-height:44px}
 .setq{color:var(--soft);margin:0 0 6px;max-width:60ch}
 .pickw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
-.pickw select{flex:1;min-width:220px;max-width:420px;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--ink);background:light-dark(#fff,#0f2a1b);color:var(--ink);font-size:16px;font-weight:600}
+.pickw select{flex:1;min-width:220px;max-width:420px;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:16px;font-weight:600}
 .pickw select:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
 .cnt{font-size:13px;color:var(--soft)}
 /* Untere Leiste. --tabh = belegte Höhe unten; während einer laufenden Runde 0 und Leiste weg (Platz, kein Vertippen). */
@@ -140,7 +143,7 @@ body{--tabh:calc(64px + env(safe-area-inset-bottom));--tabv:visible;padding-bott
 body:is([data-v=xplay],[data-v=xdplay],[data-v=xpplay]){--tabh:0px;--tabv:hidden}
 body:has(#game:not([hidden]) #end:not(.on)){--tabh:0px;--tabv:hidden}
 body:has(#quiz:not([hidden]) #qend:not(.on)){--tabh:0px;--tabv:hidden}
-.tabs{position:fixed;inset:auto 0 0;z-index:22;visibility:var(--tabv);background:light-dark(#fff,#0b2216);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.tabs{position:fixed;inset:auto 0 0;z-index:22;visibility:var(--tabv);background:light-dark(#fff,var(--panel));border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .tabs>div{display:grid;grid-template-columns:repeat(5,1fr);max-width:720px;height:63px;margin:0 auto}
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;border:0;background:none;color:var(--soft);font-size:11px;font-weight:600;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tabs span{display:grid;place-items:center;width:48px;height:30px;border-radius:999px}
@@ -227,7 +230,7 @@ html:has(.menu[open]){overflow:hidden}
 @keyframes glow{0%{transform:scale(1);background:#1f7a3f}30%{transform:scale(1.045);background:#f4ff5f;box-shadow:0 0 28px #f4ff5fcc}100%{transform:scale(1);background:#1f7a3f;box-shadow:0 0 0 #0000}}
 @keyframes glowtx{0%,100%{color:#fff}30%{color:#0b1a11}}
 .ctl{display:flex;gap:8px;margin-top:16px}
-.ctl input{flex:1;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:light-dark(#fff,#0f2a1b);color:var(--ink);font-size:16px}
+.ctl input{flex:1;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 .btn{min-height:48px;padding:10px 18px;border-radius:12px;border:0;background:#f4c400;color:#111;font-weight:700;cursor:pointer}
 .btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
 .status{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
@@ -277,7 +280,7 @@ html:has(.menu[open]){overflow:hidden}
 .qcard h2{font-family:Inter,system-ui,sans-serif;font-stretch:100%;font-size:clamp(20px,4.6vw,25px);line-height:1.3;font-weight:600;margin:10px 0 0;text-wrap:pretty}
 .opts{display:grid;gap:10px;margin-top:14px}
 @media(min-width:600px){.opts{grid-template-columns:1fr 1fr}}
-.opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:60px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:light-dark(#fff,#0f2a1b);color:var(--ink);font:inherit;font-weight:600;font-size:17px;cursor:pointer}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:60px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:17px;cursor:pointer}
 .opt:hover:not(:disabled){border-color:var(--ink)}
 .opt:focus-visible{outline:3px solid #f4c400;outline-offset:2px}
 .opt .ok2{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--line);font-family:Archivo,sans-serif;font-weight:900;font-size:15px}
@@ -308,6 +311,7 @@ html:has(.menu[open]){overflow:hidden}
 </section>
 </div>
 <nav class="tabs" id="tabs" aria-label="Bereiche"><div></div></nav>
+<script src="flamme.js"></script>
 <script src="quiz.js"></script>
 <script src="team.js"></script>
 
@@ -554,12 +558,9 @@ const SK='fanthron.v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(SK))||{}}catch{return{}}};
 const save=s=>{try{localStorage.setItem(SK,JSON.stringify(s))}catch{}};
 let S=load();S.streak=S.streak||0;S.best=S.best||0;S.days=S.days||{};S.time=S.time??0;S.pick=S.pick||'day';if(S.pick!=='day'&&!LISTS.some(l=>l.id===S.pick))S.pick='day';
-const curStreak=()=>(S.last===today()||S.last===yesterday())?S.streak:0;
-/* Flamme in der Kopfzeile: farbig, wenn heute die Tagesliste gespielt wurde, sonst grau */
-function fireUpd(bump){const st=curStreak(),on=S.last===today(),f=$('fire');if(!f)return;$('fireN').textContent=st;f.classList.toggle('off',!on);
- f.setAttribute('aria-label',`${st} ${st===1?'Tag':'Tage'} Serie`+(on?', heute geschafft':', heute noch nicht gespielt'));
- f.title=on?`${st} ${st===1?'Tag':'Tage'} Serie – heute geschafft!`:'Spiel heute die Tagesliste, um deine Serie zu halten.';
- if(bump){f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump')}}
+const curStreak=()=>FL.cur();
+/* Flamme in der Kopfzeile, Belohnungen, Frage des Tages: flamme.js */
+const fireUpd=bump=>FL.head(bump);
 
 const ICON={ball:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 7l3.8 2.8-1.5 4.4H9.7L8.2 9.8z" fill="#111"/><path d="M12 2v5M15.8 9.8l4.7-1.5M14.3 14.2l2.9 4M9.7 14.2l-2.9 4M8.2 9.8L3.5 8.3" stroke="#111" stroke-width="1.2"/></svg>',
  goal:'<svg viewBox="0 0 24 24"><path d="M2.5 19V6h19v13" fill="none" stroke="#fff" stroke-width="2"/><path d="M5 8.5h14M5 11.5h14M5 14.5h14M8 6v13M12 6v13M16 6v13" stroke="#ffffff88" stroke-width=".9"/><circle cx="17.5" cy="17" r="3" fill="#fff" stroke="#111" stroke-width=".8"/></svg>',
@@ -588,7 +589,7 @@ const TOPICS=[
    {id:'rma',name:'Real Madrid',sub:'Torjäger',ic:'ball',acc:'#4b4f9a',ids:['rm']},
    {id:'bvb',name:'Borussia Dortmund',sub:'In Arbeit',ic:'goal',acc:'#c9a400'},
    {id:'bar',name:'FC Barcelona',sub:'In Arbeit',ic:'ball',acc:'#a50044'}]}];
-const byId=id=>LISTS.find(l=>l.id===id);
+const BONUS=window.FanthronBonus;const byId=id=>LISTS.find(l=>l.id===id)||(BONUS&&BONUS.id===id?BONUS:undefined);
 let nav={v:'home'};
 const crumb=(txt)=>`<div class="crumb"><button class="backb" type="button" data-act="back">← Zurück</button><span>${txt}</span></div>`;
 const tile=(o)=>`<button class="tile${o.big?' big':''}" type="button" ${o.act?`data-act="${o.act}" data-id="${o.id}"`:'disabled'} style="--tacc:${o.acc||'#1f7a3f'}"><span class="ti">${ICON[o.ic]||ICON.ball}</span><span><b>${esc(o.name)}</b><small>${esc(o.sub)}</small></span>${o.act?'':'<span class="soon">Bald</span>'}${o.cnt?`<span class="cnt2">${esc(o.cnt)}</span>`:''}</button>`;
@@ -599,13 +600,13 @@ function render(){
  $('game').hidden=true;$('quiz').hidden=true;QZ.stopQ();$('start').hidden=false;
  fireUpd();const v=nav.v;let h='';
  if(v==='home'){
-  const st=curStreak(),dl=dailyList(),played=S.days[today()];
-  h=`<h1 class="hh">Wie gut kennst du Fußball?</h1>
+  const dl=dailyList(),played=S.days[today()];
+  h=`<h1 class="hh">Wie gut kennst du Fußball?</h1>${FL.homeTop()}
   <div class="day"><div class="k">Tagesliste · ${new Date().toLocaleDateString('de-DE')} · für alle gleich</div><div class="t">${esc(dl.tab)}</div>
   ${played?'':'<p class="dhow">Errate die Top 5. Drei Fehlversuche, Tipps helfen dir.</p>'}
   <button class="play" type="button" data-act="daily">${played?'Nochmal üben':'▶ Jetzt spielen'}</button>
-  <div class="row2"><div><span class="num">${st?'🔥 ':''}${st}</span><small>${st===1?'Tag':'Tage'} Serie</small></div><div><span class="num">${S.best}</span><small>Beste Serie</small></div><div><small>${played?`Heute: ${played.n}/${played.N} geschafft – nochmal zählt als Übung`:'Heute noch nicht gespielt'}</small><small>${setLine()}</small></div></div>
-  <button class="linkb" type="button" data-act="dailySetup">Zeit und Tipps einstellen</button></div>`;
+  <div><small>${played?`Heute: ${played.n}/${played.N} geschafft – nochmal zählt als Übung`:'Heute noch nicht gespielt'} · ${setLine()}</small></div>
+  <button class="linkb" type="button" data-act="dailySetup">Zeit und Tipps einstellen</button></div>${FL.homeBottom()}`;
  }else if(v==='topics'){
   h=`<h1>Ranking</h1><p class="setq">Wähle ein Thema. Jede Liste: fünf Namen erraten, drei Fehlversuche.</p>
   <div class="tiles">${TOPICS.map(t=>tile({...t,sub:t.sub+' · '+t.ids.length+' Listen',big:true,act:'topic'})).join('')}</div>`;
@@ -631,6 +632,7 @@ function render(){
   <button class="play" type="button" data-act="play">Spielen</button>
   <p class="note">${nav.daily?(S.days[today()]?'Die Tagesliste hast du heute schon gespielt. Diese Runde zählt nur als Übung.':'Zählt für deine Serie. Die Tagesliste wechselt um Mitternacht.'):'Freies Spiel – zählt nicht für die Serie. Deine Einstellungen werden gemerkt.'}</p>`;
  }
+ if(v==='flame')h=FL.page();
  if(v[0]==='q')h=QZ.renderQ(v);
  if(v[0]==='x')h=MX.renderT(v);
  $('start').innerHTML=h;scrollTo({top:0});
@@ -640,6 +642,7 @@ let popping=false,reuse=false;const pushH=()=>{if(reuse){reuse=false;return}if(!
 function go(n){nav=n;pushH();render()}
 function play(daily,l){S.pick=daily?'day':l.id;save(S);start(daily?dailyList():l,daily&&!S.days[today()])}
 $('start').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
+ if(a[0]==='F'){FL.act(a,b);return}
  if(a[0]==='Q'){QZ.qAct(a,b);return}
  if(a[0]==='X'){MX.tAct(a,b);return}
  if(a==='back'&&nav.v[0]==='x'){MX.tBack();return}
@@ -655,7 +658,7 @@ $('start').addEventListener('click',e=>{const b=e.target.closest('[data-act]');i
  else if(a==='hints'){S.hints=b.dataset.h==='1';save(S);render()}
  else if(a==='play')play(!!nav.daily,nav.daily?null:byId(nav.list));});
 /* Untere Leiste und Seitenmenü */
-const section=()=>{const v=nav.v;return v[0]==='x'?'team':v==='qk'||v[0]==='q'&&nav.k?'club':v[0]==='q'?'quiz':v==='home'||nav.daily?'home':'ranking'};
+const section=()=>{const v=nav.v;return v==='flame'||nav.topic==='qleg'?'home':v[0]==='x'?'team':v==='qk'||v[0]==='q'&&nav.k?'club':v[0]==='q'?'quiz':v==='home'||nav.daily?'home':'ranking'};
 $('tabs').firstChild.innerHTML=MODES.filter(m=>m.tab).map(m=>`<button type="button" data-sec="${m.id}"><span>${m.svg}</span>${m.tab}</button>`).join('');
 $('mmodes').innerHTML=MODES.map(m=>`<button class="mi" type="button" ${m.v?`data-sec="${m.id}"`:'disabled'}><span class="me">${m.svg}</span><span>${m.name}</span>${m.v?'':'<span class="soon">Bald</span>'}</button>`).join('');
 function updTabs(){const s=section();document.querySelectorAll('[data-sec]').forEach(b=>b.dataset.sec===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
@@ -678,8 +681,8 @@ menu.addEventListener('click',e=>{if(e.target===menu){if(e.clientX>menu.getBound
  else{closeMenu();if(m==='stats')FanthronStats.info();else report({kind:'Allgemein',id:'seite',title:'Fanthron-Seite'})}});
 const home=()=>go({v:'home'});
 $('home').addEventListener('click',home);
-$('fire').addEventListener('click',home);
-const gUp=()=>go(S.pick==='day'?{v:'home'}:(nav.v==='setup'||nav.v==='lists')&&nav.topic?{v:'lists',topic:nav.topic,club:nav.club,f:nav.f}:{v:'topics'});
+$('fire').addEventListener('click',()=>go({v:'flame'}));
+const gUp=()=>go(S.pick==='day'?{v:'home'}:BONUS&&S.pick===BONUS.id?{v:'flame'}:(nav.v==='setup'||nav.v==='lists')&&nav.topic?{v:'lists',topic:nav.topic,club:nav.club,f:nav.f}:{v:'topics'});
 $('back').addEventListener('click',gUp);
 $('gback').addEventListener('click',gUp);
 /* Spiel- und Quiz-Bildschirm bekommen beim Öffnen einen eigenen Verlaufseintrag */
@@ -700,7 +703,7 @@ function tickT(){left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
 function start(l,isRanked,ch){L=l;ranked=isRanked;RCH=ch||null;$('rch')?.remove();$('rep').hidden=true;if(RCH){const b=document.createElement('p');b.className='qch';b.id='rch';b.textContent=`Herausforderung: Schlag ${RCH.n}/${RCH.N}!`;$('board').before(b)}useHints=S.hints;found=new Set();hints=new Set();lives=MAXL;tried=[];done=false;limit=S.time;
  $('start').hidden=true;$('game').hidden=false;document.querySelector('.party')?.remove();
  document.documentElement.style.setProperty('--acc',L.acc);
- $('badge').innerHTML=ICON[L.ic]+esc((S.pick==='day'?'Tagesliste · ':'')+L.tab);$('gcrumb').textContent=S.pick==='day'?'Zur Startseite':'Zur Listenauswahl';
+ $('badge').innerHTML=ICON[L.ic]+esc((S.pick==='day'?'Tagesliste · ':'')+L.tab);$('gcrumb').textContent=S.pick==='day'?'Zur Startseite':L===BONUS?'Zur Flamme':'Zur Listenauswahl';
  $('q').textContent=L.q;$('src').textContent=L.src;$('end').classList.remove('on','win');$('board').classList.remove('win');
  $('msg').textContent='';$('msg').className='msg';$('guess').disabled=false;$('give').disabled=false;$('guess').value='';
  stopTimer();$('timer').hidden=!limit;if(limit){deadline=Date.now()+limit*1000;tickT();tmr=setInterval(tickT,250)}
@@ -715,14 +718,15 @@ function draw(pop){
 function giveHint(){const i=L.p.findIndex((_,k)=>!found.has(k)&&!hints.has(k));if(i>=0)hints.add(i);return i}
 function finish(){if(done)return;done=true;stopTimer();$('timer').classList.remove('low');$('guess').disabled=true;$('give').disabled=true;draw();
  const n=found.size,N=L.p.length,all=n===N;
- if(ranked){const t=today();if(!S.days[t]){S.streak=(S.last===yesterday()||S.last===t)?S.streak+1:1;S.last=t;S.best=Math.max(S.best,S.streak);S.days[t]={n,N,id:L.id};save(S);fireUpd(true)}}
+ const fr=ranked?FL.done({n,N,id:L.id}):null;if(fr)fireUpd(true);
  $('endT').textContent=all?'Perfekt – Thron gesichert!':n>=3?`${n} von ${N} – stark!`:`${n} von ${N}`;
  let s=all?'Du kennst die Liste komplett.':'Die fehlenden Namen sind jetzt auf der Tafel aufgedeckt.';
  if(limit&&all)s+=` Noch ${left} Sekunden übrig.`;
- if(ranked)s+=` Serie: 🔥 ${S.streak} ${S.streak===1?'Tag':'Tage'}.`;else if(S.pick==='day')s+=' Übungsrunde, zählt nicht für die Serie.';
+ if(ranked)s+=` Serie: 🔥 ${S.streak} ${S.streak===1?'Tag':'Tage'}.`+(fr?FL.endLine(fr):'');else if(S.pick==='day')s+=' Übungsrunde, zählt nicht für die Serie.';
  if(RCH)s+=n>RCH.n?` Herausforderung gewonnen: ${n} gegen ${RCH.n}!`:n===RCH.n?` Herausforderung: unentschieden, ${n} zu ${n}.`:` Herausforderung verloren: ${n} gegen ${RCH.n}.`;
  $('rch')?.remove();$('endS').textContent=s;
- $('end').classList.add('on');$('end').classList.toggle('win',all);$('rep').hidden=false;if(all)party();}
+ $('end').classList.add('on');$('end').classList.toggle('win',all);$('rep').hidden=false;if(all)party();
+ if(fr&&fr.ms)setTimeout(()=>{if($('game').hidden||done)FL.celebrate(fr.ms)},all&&!reduced()?4900:1200);}
 $('form').addEventListener('submit',e=>{e.preventDefault();if(done)return;const g=$('guess').value;if(!norm(g))return;
  const r=best(g);const i=r.i;$('guess').value='';
  if(r.amb){$('msg').textContent='Nicht eindeutig – bitte genauer schreiben.';$('msg').className='msg';return}
@@ -760,9 +764,9 @@ async function makeImage(){
  try{await document.fonts.load('900 80px Archivo');await document.fonts.load('600 40px Inter')}catch{}
  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
  const N=L.p.length,n=found.size,all=n===N;
- let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d2a19');g.addColorStop(1,'#04110a');c.fillStyle=g;c.fillRect(0,0,W,H);
+ let g=c.createLinearGradient(0,0,0,H);{const k=window.FanthronLook?.g||['#0d2a19','#04110a'];g.addColorStop(0,k[0]);g.addColorStop(1,k[1])}c.fillStyle=g;c.fillRect(0,0,W,H);
  g=c.createRadialGradient(W/2,-200,50,W/2,-200,1300);g.addColorStop(0,'rgba(255,251,224,.35)');g.addColorStop(1,'rgba(255,251,224,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
- c.fillStyle=L.acc;c.fillRect(0,0,W,18);
+ c.fillStyle=L.acc;c.fillRect(0,0,W,18);window.FanthronLook?.crown(c,W);
  c.textAlign='center';c.textBaseline='alphabetic';
  c.font='900 64px Archivo, Impact, sans-serif';const a='FAN',b='THRON',wa=c.measureText(a).width,wb=c.measureText(b).width;
  c.textAlign='left';c.fillStyle='#fff';c.fillText(a,W/2-(wa+wb)/2,150);c.fillStyle='#f4ff5f';c.fillText(b,W/2-(wa+wb)/2+wa,150);
@@ -822,11 +826,13 @@ function party(sub){
  h+=`<div class="crown">${CROWN}<b>Thron<br>gesichert!</b><span>${sub?esc(sub):`${L.p.length} von ${L.p.length} · ${esc(L.tab)}`}</span></div>`;
  d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),4800);}
 
+/* Flamme, Belohnungen und Frage des Tages aus flamme.js */
+const FL=FanthronFlame({S,save,esc,$,go,crumb,today,yesterday,dkey,dayNum,report,play,qsets:()=>QZ.sets});
 /* Quiz-Modus aus quiz.js */
 const QZ=window.FanthronQuiz?FanthronQuiz({S,save,esc,go,crumb,tile,ICON,pad,rr,party,$,render,report,nav:()=>nav}):{renderQ:()=>'<p class="setq">Quiz konnte nicht geladen werden.</p>',qAct(){},qBack(){go({v:'home'})},stopQ(){}};
 /* Modus „Wer baut die bessere Mannschaft?“ aus team.js */
 const MX=window.FanthronTeam?FanthronTeam({S,save,esc,go,crumb,ICON,rr,party,$,report,nav:()=>nav}):{renderT:()=>'<p class="setq">Modus konnte nicht geladen werden.</p>',tAct(){},tBack(){go({v:'home'})},stopT(){}};
-render();(QZ.checkHash&&QZ.checkHash())||checkTop5();
+render();(QZ.checkHash&&QZ.checkHash())||checkTop5()||FL.checkHash();
 }
 </script>
 <style>

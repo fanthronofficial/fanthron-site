@@ -7,6 +7,8 @@ Statische Website auf Cloudflare Pages. Kein Build-Schritt bei Cloudflare: `publ
 | Ordner | Inhalt |
 |---|---|
 | `artifact/` | 1:1-Export des Prototyps (Claude-Artifact „Fanthron – Top 5 erraten“). Nicht von Hand ändern. |
+| `artifact/flamme.js` | Flamme mit Belohnungen, Frage des Tages (Plan ab 2.1.2027), Bonusliste, Legenden-Fragen. |
+| `tools/preview.html` | Testknöpfe für Branch-Vorschauen (`build.py --preview`), nie nach `main` bauen. |
 | `legal/` | Impressum und Datenschutz. Werden erst veröffentlicht, wenn keine `[Platzhalter]` mehr drin sind. |
 | `tools/build.py` | Baut `public/` aus `artifact/` + `legal/` (Titel, Footer mit Disclaimer, Impressum-/Datenschutz-Links, Statistik-Adresse). |
 | `tools/_headers` | Cache- und Sicherheits-Header, `noindex` für *.pages.dev. |

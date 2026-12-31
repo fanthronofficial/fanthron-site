@@ -1,0 +1,9 @@
+<!-- Nur Vorschau (build.py --preview), nie auf fanthron.de: Flammen-Stände zum Ausprobieren -->
+<div id="pv" style="position:relative;max-width:720px;margin:0 auto;padding:12px 16px 24px;font-size:14px"><b>Nur in der Vorschau: Flamme testen</b><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div></div>
+<script>
+{const pv=document.getElementById('pv');if(/(^|\.)fanthron\.(de|com)$/.test(location.hostname))pv.remove();else{
+ const K='fanthron.v1',k=n=>{const d=new Date();d.setDate(d.getDate()-n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+ const set=(st,last,fz)=>{const S=JSON.parse(localStorage.getItem(K)||'{}');S.streak=S.best=st;S.fz=fz;S.frz=[];S.fmsg=null;S.days={};S.pick='day';for(let i=last;i<last+Math.min(st,30);i++)S.days[k(i)]={n:4,N:5,id:'cl'};S.last=st?k(last):undefined;if(!st)S.fd={};localStorage.setItem(K,JSON.stringify(S));location.reload()};
+ const B=[['Neu anfangen',0,0,0],['2 Tage, heute offen',2,1,0],['6 Tage, heute offen',6,1,1],['7 Tage',7,0,2],['14 Tage',14,0,2],['30 Tage',30,0,2],['100 Tage',100,0,2],['365 Tage',365,0,2],['Gestern verpasst, mit Auszeit',5,2,1],['Gestern verpasst, ohne Auszeit',5,2,0]];
+ B.forEach(b=>{const e=document.createElement('button');e.className='btn ghost';e.type='button';e.textContent=b[0];e.style.cssText='min-height:40px;padding:6px 12px;font-size:14px';e.onclick=()=>set(b[1],b[2],b[3]);pv.lastElementChild.append(e)})}}
+</script>
