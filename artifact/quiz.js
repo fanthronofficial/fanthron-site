@@ -517,14 +517,15 @@ const qFind=id=>id==='qleg'?QLEG:id==='qtrain'?QTRAIN:QTOPICS.find(t=>t.id===id)
 const qClubName=id=>{for(const t of QTOPICS)for(const c of t.clubs||[])if(c.id===id)return c;return null};
 const QCLUBS=QTOPICS.find(t=>t.id==='qvr').clubs;
 /* Vereinskacheln, nach Gruppe (Bundesliga, International) */
-const qClubTiles=(clubs,act,cnt)=>[...new Set(clubs.map(c=>c.g))].map(g=>`<h2 class="lbl">${g}</h2><div class="tiles">${clubs.filter(c=>c.g===g).map(c=>tile({...c,sub:QSETS[c.id].length+' Fragen',act,cnt:cnt(c.id)})).join('')}</div>`).join('');
-const qBest=id=>{const s=qStat(id);return s.bs!=null?`Bestes Ballwissen: ${s.bs}`:''};
+const QAB={qfcb:'FCB',qbvb:'BVB',qfca:'FCA',qsvw:'SVW',qsve:'SVE',qsge:'SGE',qscf:'SCF',qhsv:'HSV',qtsg:'TSG',qkoe:'KOE',qrbl:'RBL',qb04:'B04',qm05:'M05',qbmg:'BMG',qscp:'SCP',qs04:'S04',qvfb:'VFB',qfcu:'FCU',qrma:'RMA',qbar:'FCB'};
+const qClubTiles=(clubs,act,cnt)=>`<input class="find" type="search" placeholder="Verein suchen" aria-label="Verein suchen"><p class="setq" id="nofind" hidden>Diesen Verein gibt es hier noch nicht.</p>`+[...new Set(clubs.map(c=>c.g))].map(g=>`<h2 class="sec">${g}</h2><div class="tiles cls">${clubs.filter(c=>c.g===g).map(c=>tile({...c,sub:'',n:cnt(c.id)?'':QSETS[c.id].length+' Fragen',ab:QAB[c.id]||c.name.slice(0,3).toUpperCase(),act,cnt:cnt(c.id).split(' · ')[0]})).join('')}</div>`).join('');
+const qBest=id=>{const s=qStat(id);return s.bs!=null?`Bestwert ${s.bs}`:''};
 function renderQ(v){
  if(v==='qk')return `<h1>Kenne deinen Verein</h1><p class="setq">Wähle deinen Verein: zehn Fragen, von leicht bis schwer. Am Ende bekommst du dein Ballwissen von 0 bis 1000.</p>
   ${qClubTiles(QCLUBS,'Qkclub',qBest)}
   <p class="note">Vereinsduell (Fans gegen Fans) kommt später. Bis dahin: nach der Runde einen Freund mit denselben Fragen herausfordern.</p>`;
  if(v==='qtopics')return `<h1>Quiz</h1><p class="setq">Zehn Fragen pro Runde, vier Antworten, von leicht bis schwer. Schwere Fragen bringen mehr Punkte.</p>
-  <div class="tiles">${QTOPICS.map(t=>tile({...t,sub:t.sub+' · '+qCount(t.sets)+' Fragen',big:true,act:'Qtopic',cnt:qStatLine(t.id)})).join('')}</div>`;
+  <div class="tiles">${QTOPICS.map(t=>tile({...t,n:qCount(t.sets)+' Fragen',act:'Qtopic',cnt:qStatLine(t.id)})).join('')}</div>`;
  if(v==='qclubs'){const t=qFind(NAV().topic);
   return crumb('Quiz › '+esc(t.name))+`<h1>${esc(t.name)}</h1><p class="setq">Wähle deinen Verein.</p>
   ${qClubTiles(t.clubs,'Qclub',qStatLine)}`}
