@@ -1,7 +1,7 @@
 /* Fanthron – Quiz-Modus. Fragen oben in QSETS, Ablauf darunter.
    Wird von index.html mit FanthronQuiz({...}) gestartet. */
 window.FanthronQuiz=function(X){
-const {S,save,esc,go,crumb,tile,ICON,pad,rr,party,$,render}=X;const report=X.report||(()=>{});const NAV=X.nav;
+const {S,save,esc,go,crumb,tile,ICON,pad,rr,party,$,render}=X;const report=X.report||(()=>{});const NAV=X.nav;const LN=()=>X.learn&&X.learn();
 /* ---------- Quiz: Fragen ----------
    [id, Stufe 1–3, Frage, 'richtig|falsch|falsch|falsch', Erklärung, Quelle]. Antworten werden beim Spielen gemischt. */
 const QSETS={
@@ -511,7 +511,9 @@ const qStatLine=id=>{const s=qStat(id);return s.a?`${Math.round(100*s.c/s.a)} % 
 /* Legenden-Quiz: Belohnung ab 30 Tagen Flamme (Fragen in flamme.js), steht nicht in der Themenauswahl */
 if(window.FanthronLegend)QSETS.qleg=window.FanthronLegend;
 const QLEG={id:'qleg',name:'Legenden-Quiz',sub:'Besonders schwer',ic:'gold',acc:'#7d8a94',sets:['qleg']};
-const qFind=id=>id==='qleg'?QLEG:QTOPICS.find(t=>t.id===id);
+/* Fehlertrainer (lernen.js): Runde aus falsch beantworteten Fragen, zählt nicht für Themen-Stände */
+const QTRAIN={id:'qtrain',name:'Fehlertrainer',ic:'goal',acc:'#b8730a',sets:[]};
+const qFind=id=>id==='qleg'?QLEG:id==='qtrain'?QTRAIN:QTOPICS.find(t=>t.id===id);
 const qClubName=id=>{for(const t of QTOPICS)for(const c of t.clubs||[])if(c.id===id)return c;return null};
 const QCLUBS=QTOPICS.find(t=>t.id==='qvr').clubs;
 /* Vereinskacheln, nach Gruppe (Bundesliga, International) */
@@ -535,7 +537,7 @@ function renderQ(v){
   <p class="note">Tasten 1 bis 4 wählen eine Antwort, Enter geht weiter. Dein Stand wird nur auf diesem Gerät gespeichert.</p>`}
  return '';
 }
-const qHome=()=>NAV().topic==='qleg'?{v:'flame'}:NAV().k?{v:'qk'}:NAV().club?{v:'qclubs',topic:NAV().topic}:{v:'qtopics'};
+const qHome=()=>NAV().topic==='qleg'?{v:'flame'}:NAV().topic==='qtrain'?{v:'learn'}:NAV().k?{v:'qk'}:NAV().club?{v:'qclubs',topic:NAV().topic}:{v:'qtopics'};
 function qBack(){const v=NAV().v;go(v==='qsetup'?qHome():v==='qclubs'?{v:'qtopics'}:{v:'home'})}
 function qAct(a,b){
  if(a==='Qtopic'){const t=qFind(b.dataset.id);go(t.clubs?{v:'qclubs',topic:t.id}:{v:'qsetup',topic:t.id})}
@@ -549,6 +551,7 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ra
 let QR=null,qtmr=null;
 function stopQ(){clearInterval(qtmr);qtmr=null}
 function qStart(ch){
+ if(NAV().topic==='qtrain'){LN().train();return}
  if(!(ch&&ch.ids))ch=null;
  const t=qFind(NAV().topic),c=NAV().club?qClubName(NAV().club):null,sets=c?[c.id]:t.sets;
  const pool=sets.flatMap(k=>QSETS[k].map(q=>({q,set:k})));
@@ -560,11 +563,11 @@ function qStart(ch){
  pick.sort((x,y)=>x.q[1]-y.q[1]);
  qRun(t,c,pick,null)}
 function qRun(t,c,pick,ch){
- QR={ch,k:!!NAV().k,id:c?c.id:t.id,topic:t.id,name:c?c.name:t.name,acc:(c||t).acc,ic:(c||t).ic,qs:pick.map(x=>{const o=x.q[3].split('|');return{q:x.q,opts:shuf(o),right:o[0]}}),i:0,res:[],pts:0,max:pick.reduce((a,x)=>a+x.q[1],0),limit:S.qtime};
- $('qcrumb').textContent=t.id==='qleg'?'Zur Flamme':NAV().k?'Zur Vereinsauswahl':'Zur Themenauswahl'; $('start').hidden=true;$('game').hidden=true;$('quiz').hidden=false;document.querySelector('.party')?.remove();
+ QR={ch,tr:t.id==='qtrain',lr:[],k:!!NAV().k,id:c?c.id:t.id,topic:t.id,name:c?c.name:t.name,acc:(c||t).acc,ic:(c||t).ic,qs:pick.map(x=>{const o=x.q[3].split('|');return{q:x.q,opts:shuf(o),right:o[0]}}),i:0,res:[],pts:0,max:pick.reduce((a,x)=>a+x.q[1],0),limit:S.qtime};
+ $('qcrumb').textContent=t.id==='qleg'?'Zur Flamme':QR.tr?'Zu „Mein Wissen“':NAV().k?'Zur Vereinsauswahl':'Zur Themenauswahl'; $('start').hidden=true;$('game').hidden=true;$('quiz').hidden=false;document.querySelector('.party')?.remove();
  document.documentElement.style.setProperty('--acc',QR.acc);
- $('qbadge').innerHTML=ICON[QR.ic]+esc((QR.k?'Kenne deinen Verein · ':'Quiz · ')+QR.name);$('qback').textContent=t.id==='qleg'?'Zur Flamme':QR.k?'Anderer Verein':'Anderes Thema';
- if(ch){$('qfb').innerHTML='';const b=document.createElement('p');b.className='qch';b.id='qchb';b.textContent=`Herausforderung: Schlag ${ch.n}/${pick.length} (Ballwissen ${ch.s}) mit denselben Fragen!`;document.getElementById('qchb')?.remove();$('qplay').prepend(b)}else document.getElementById('qchb')?.remove();$('qend').classList.remove('on','win');$('qplay').hidden=false;
+ $('qbadge').innerHTML=ICON[QR.ic]+esc((QR.k?'Kenne deinen Verein · ':'Quiz · ')+QR.name);$('qback').textContent=t.id==='qleg'?'Zur Flamme':QR.tr?'Mein Wissen':QR.k?'Anderer Verein':'Anderes Thema';
+ if(ch){$('qfb').innerHTML='';const b=document.createElement('p');b.className='qch';b.id='qchb';b.textContent=`Herausforderung: Schlag ${ch.n}/${pick.length} (Ballwissen ${ch.s}) mit denselben Fragen!`;document.getElementById('qchb')?.remove();$('qplay').prepend(b)}else document.getElementById('qchb')?.remove();$('qend').classList.remove('on','win');$('qend').classList.toggle('train',QR.tr);$('qplay').hidden=false;
  qShow();scrollTo({top:0});
 }
 function qShow(){
@@ -584,10 +587,11 @@ function qAnswer(k){
  const x=r.qs[r.i],ok=k>=0&&x.opts[k]===x.right;r.res.push(ok);if(ok)r.pts+=x.q[1];
  $('qopts').querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(x.opts[j]===x.right)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
  $('qfb').className='qfb '+(ok?'good':'bad');
- $('qfb').innerHTML=`<b>${ok?'Richtig!':k<0?'Zeit abgelaufen.':'Leider falsch.'}</b> ${ok?'':`Richtig ist: ${esc(x.right)}. `}${esc(x.q[4])}<small>Quelle: ${esc(x.q[5])}</small>`;
+ const lr=LN()?.answer(x.q[0],ok)||'';r.lr.push(lr);
+ $('qfb').innerHTML=`<b>${ok?'Richtig!':k<0?'Zeit abgelaufen.':'Leider falsch.'}</b> ${ok?'':`Richtig ist: ${esc(x.right)}. `}${esc(x.q[4])}<small>Quelle: ${esc(x.q[5])}</small>${LN()?.fact(x.q[0])||''}${LN()?.line(lr)||''}`;
  /* Stand speichern */
  if(!S.qseen.includes(x.q[0]))S.qseen.push(x.q[0]);
- [r.id,r.topic].filter((v,i,a)=>a.indexOf(v)===i).forEach(id=>{const s=qStat(id);s.a++;if(ok){s.c++;s.p+=x.q[1]}S.qs[id]=s});
+ if(!r.tr)[r.id,r.topic].filter((v,i,a)=>a.indexOf(v)===i).forEach(id=>{const s=qStat(id);s.a++;if(ok){s.c++;s.p+=x.q[1]}S.qs[id]=s});
  save(S);
  document.getElementById('qrep').hidden=false;$('qnext').hidden=false;$('qnext').textContent=r.i+1<r.qs.length?'Weiter':'Ergebnis ansehen';$('qnext').focus({preventScroll:true});
  $('qprog').querySelectorAll('.qd')[r.i].className='qd '+(ok?'ok':'no');
@@ -595,11 +599,13 @@ function qAnswer(k){
 function qEnd(){
  const r=QR,n=r.res.filter(Boolean).length,N=r.qs.length,all=n===N;stopQ();
  const sc=bw(r),ti=tier(sc);r.sc=sc;
- [r.id,r.topic].filter((v,i,a)=>a.indexOf(v)===i).forEach(id=>{const s=qStat(id);s.best=Math.max(s.best,r.pts);s.bs=Math.max(s.bs??0,sc);S.qs[id]=s});save(S);
+ if(!r.tr)[r.id,r.topic].filter((v,i,a)=>a.indexOf(v)===i).forEach(id=>{const s=qStat(id);s.best=Math.max(s.best,r.pts);s.bs=Math.max(s.bs??0,sc);S.qs[id]=s});save(S);
  $('qplay').hidden=true;$('qtimer').hidden=true;
  $('qendT').textContent=all?'Perfekt – Thron gesichert!':n>=7?`${n} von ${N} – stark!`:n>=4?`${n} von ${N} – solide.`:`${n} von ${N}`;
  const st=qStat(r.id);
  $('qendS').textContent=`${r.pts} von ${r.max} Punkten.`+(st.a?` Dein Stand in „${r.name}“: ${Math.round(100*st.c/st.a)} % richtig aus ${st.a} Fragen, bestes Ballwissen ${st.bs}.`:'');
+ if(r.tr)$('qendS').textContent=LN().endLine(r.lr);
+ $('qagain').textContent=r.tr?'Weiter üben':'Neue Runde';$('qagain').hidden=r.tr&&!LN().due().length;{const b=document.getElementById('qfix'),d=LN()?.due().length||0;b.hidden=r.tr||!d;b.textContent=`🎯 ${d} im Fehlertrainer`}
  let m=document.getElementById('bwm');if(!m){m=document.createElement('div');m.id='bwm';$('qendS').after(m)}
  m.className='bw';m.innerHTML=`<div class="bwl">Dein Ballwissen</div><div class="bwn"><span id="bwv">0</span><small> / 1000</small></div>
   <div class="bwt">${esc(ti[1])}</div><div class="bwq">${esc(ti[2])}</div><div class="bwbar"><i></i></div>
@@ -617,6 +623,7 @@ $('qopts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)qA
 $('qnext').addEventListener('click',()=>{if(!QR)return;if(QR.i+1<QR.qs.length){QR.i++;qShow()}else qEnd()});
 document.addEventListener('keydown',e=>{if($('quiz').hidden||!QR||$('qplay').hidden||document.querySelector('.sheet'))return;
  if(!QR.answered&&/^[1-4]$/.test(e.key)&&+e.key<=QR.qs[QR.i].opts.length){e.preventDefault();qAnswer(+e.key-1)}});
+{const b=document.createElement('button');b.className='btn ghost';b.id='qfix';b.type='button';b.hidden=true;$('qagain').before(b);b.addEventListener('click',()=>LN().train())}
 $('qagain').addEventListener('click',()=>qStart());
 $('qback').addEventListener('click',()=>go(qHome()));
 $('qquit').addEventListener('click',()=>{stopQ();go(qHome())});
@@ -679,5 +686,5 @@ $('qimg').addEventListener('click',async()=>{const cv=await makeQuizImage();
  document.addEventListener('keydown',function k(e){if(e.key==='Escape'){d.remove();document.removeEventListener('keydown',k)}});
  document.body.appendChild(d);d.querySelector('[data-x]').focus();});
 
-return {renderQ,qAct,qBack,stopQ,checkHash,sets:QSETS};
+return {renderQ,qAct,qBack,stopQ,checkHash,sets:QSETS,clubs:QCLUBS,tier,train:p=>qRun(QTRAIN,null,p,null)};
 };
