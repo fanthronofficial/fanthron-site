@@ -508,7 +508,10 @@ S.qtime=S.qtime??15;S.qs=S.qs||{};S.qseen=S.qseen||[];
 /* Lokaler Wissensstand pro Thema: beantwortet, richtig, Punkte, Bestwert (nur auf diesem Gerät) */
 const qStat=id=>S.qs[id]||{a:0,c:0,p:0,best:0};
 const qStatLine=id=>{const s=qStat(id);return s.a?`${Math.round(100*s.c/s.a)} % richtig · ${s.a} beantwortet`:''};
-const qFind=id=>QTOPICS.find(t=>t.id===id);
+/* Legenden-Quiz: Belohnung ab 30 Tagen Flamme (Fragen in flamme.js), steht nicht in der Themenauswahl */
+if(window.FanthronLegend)QSETS.qleg=window.FanthronLegend;
+const QLEG={id:'qleg',name:'Legenden-Quiz',sub:'Besonders schwer',ic:'gold',acc:'#7d8a94',sets:['qleg']};
+const qFind=id=>id==='qleg'?QLEG:QTOPICS.find(t=>t.id===id);
 const qClubName=id=>{for(const t of QTOPICS)for(const c of t.clubs||[])if(c.id===id)return c;return null};
 const QCLUBS=QTOPICS.find(t=>t.id==='qvr').clubs;
 /* Vereinskacheln, nach Gruppe (Bundesliga, International) */
@@ -532,7 +535,7 @@ function renderQ(v){
   <p class="note">Tasten 1 bis 4 wählen eine Antwort, Enter geht weiter. Dein Stand wird nur auf diesem Gerät gespeichert.</p>`}
  return '';
 }
-const qHome=()=>NAV().k?{v:'qk'}:NAV().club?{v:'qclubs',topic:NAV().topic}:{v:'qtopics'};
+const qHome=()=>NAV().topic==='qleg'?{v:'flame'}:NAV().k?{v:'qk'}:NAV().club?{v:'qclubs',topic:NAV().topic}:{v:'qtopics'};
 function qBack(){const v=NAV().v;go(v==='qsetup'?qHome():v==='qclubs'?{v:'qtopics'}:{v:'home'})}
 function qAct(a,b){
  if(a==='Qtopic'){const t=qFind(b.dataset.id);go(t.clubs?{v:'qclubs',topic:t.id}:{v:'qsetup',topic:t.id})}
@@ -558,9 +561,9 @@ function qStart(ch){
  qRun(t,c,pick,null)}
 function qRun(t,c,pick,ch){
  QR={ch,k:!!NAV().k,id:c?c.id:t.id,topic:t.id,name:c?c.name:t.name,acc:(c||t).acc,ic:(c||t).ic,qs:pick.map(x=>{const o=x.q[3].split('|');return{q:x.q,opts:shuf(o),right:o[0]}}),i:0,res:[],pts:0,max:pick.reduce((a,x)=>a+x.q[1],0),limit:S.qtime};
- $('qcrumb').textContent=NAV().k?'Zur Vereinsauswahl':'Zur Themenauswahl'; $('start').hidden=true;$('game').hidden=true;$('quiz').hidden=false;document.querySelector('.party')?.remove();
+ $('qcrumb').textContent=t.id==='qleg'?'Zur Flamme':NAV().k?'Zur Vereinsauswahl':'Zur Themenauswahl'; $('start').hidden=true;$('game').hidden=true;$('quiz').hidden=false;document.querySelector('.party')?.remove();
  document.documentElement.style.setProperty('--acc',QR.acc);
- $('qbadge').innerHTML=ICON[QR.ic]+esc((QR.k?'Kenne deinen Verein · ':'Quiz · ')+QR.name);$('qback').textContent=QR.k?'Anderer Verein':'Anderes Thema';
+ $('qbadge').innerHTML=ICON[QR.ic]+esc((QR.k?'Kenne deinen Verein · ':'Quiz · ')+QR.name);$('qback').textContent=t.id==='qleg'?'Zur Flamme':QR.k?'Anderer Verein':'Anderes Thema';
  if(ch){$('qfb').innerHTML='';const b=document.createElement('p');b.className='qch';b.id='qchb';b.textContent=`Herausforderung: Schlag ${ch.n}/${pick.length} (Ballwissen ${ch.s}) mit denselben Fragen!`;document.getElementById('qchb')?.remove();$('qplay').prepend(b)}else document.getElementById('qchb')?.remove();$('qend').classList.remove('on','win');$('qplay').hidden=false;
  qShow();scrollTo({top:0});
 }
@@ -644,9 +647,9 @@ async function makeQuizImage(){
  try{await document.fonts.load('900 80px Archivo');await document.fonts.load('600 40px Inter')}catch{}
  const r=QR,W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
  const N=r.qs.length,n=r.res.filter(Boolean).length,all=n===N;
- let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d2a19');g.addColorStop(1,'#04110a');c.fillStyle=g;c.fillRect(0,0,W,H);
+ let g=c.createLinearGradient(0,0,0,H);{const k=window.FanthronLook?.g||['#0d2a19','#04110a'];g.addColorStop(0,k[0]);g.addColorStop(1,k[1])}c.fillStyle=g;c.fillRect(0,0,W,H);
  g=c.createRadialGradient(W/2,-200,50,W/2,-200,1300);g.addColorStop(0,'rgba(255,251,224,.35)');g.addColorStop(1,'rgba(255,251,224,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
- c.fillStyle=r.acc;c.fillRect(0,0,W,18);
+ c.fillStyle=r.acc;c.fillRect(0,0,W,18);window.FanthronLook?.crown(c,W);
  c.font='900 64px Archivo, Impact, sans-serif';const a='FAN',b='THRON',wa=c.measureText(a).width,wb=c.measureText(b).width;
  c.textAlign='left';c.fillStyle='#fff';c.fillText(a,W/2-(wa+wb)/2,150);c.fillStyle='#f4ff5f';c.fillText(b,W/2-(wa+wb)/2+wa,150);
  c.textAlign='center';c.fillStyle='rgba(255,255,255,.75)';c.font='600 40px Inter, sans-serif';c.fillText(r.k?'Kenne deinen Verein':'Quiz',W/2,215);
@@ -658,8 +661,8 @@ async function makeQuizImage(){
   c.fillStyle='#fff';c.font='900 64px Archivo, sans-serif';c.fillText(ok?'✓':'✗',x+sz/2,y+sz/2+22)});
  {const sc=r.sc??bw(r),ti=tier(sc),bx=140,bw2=W-280,by=1430;
  c.fillStyle='rgba(255,255,255,.75)';c.font='700 40px Inter, sans-serif';c.fillText('BALLWISSEN',W/2,1250);
- c.fillStyle='#f4ff5f';c.font='900 150px Archivo, Impact, sans-serif';c.fillText(String(sc),W/2-60,1395);
- c.fillStyle='rgba(255,255,255,.6)';c.font='800 52px Archivo, sans-serif';c.textAlign='left';c.fillText('/1000',W/2-60+c.measureText(String(sc)).width/2+30,1395);c.textAlign='center';
+ c.fillStyle='#f4ff5f';c.font='900 150px Archivo, Impact, sans-serif';const sw=c.measureText(String(sc)).width;c.fillText(String(sc),W/2-60,1395);
+ c.fillStyle='rgba(255,255,255,.6)';c.font='800 52px Archivo, sans-serif';c.textAlign='left';c.fillText('/1000',W/2-60+sw/2+20,1395);c.textAlign='center';
  c.font='900 150px Archivo, Impact, sans-serif';
  rr(c,bx,by,bw2,34,17);c.fillStyle='rgba(255,255,255,.15)';c.fill();
  if(sc>0){const gg=c.createLinearGradient(bx,0,bx+bw2,0);gg.addColorStop(0,'#1f9a4f');gg.addColorStop(.6,'#f4c400');gg.addColorStop(1,'#ff4d4d');rr(c,bx,by,Math.max(34,bw2*sc/1000),34,17);c.fillStyle=gg;c.fill()}
@@ -676,5 +679,5 @@ $('qimg').addEventListener('click',async()=>{const cv=await makeQuizImage();
  document.addEventListener('keydown',function k(e){if(e.key==='Escape'){d.remove();document.removeEventListener('keydown',k)}});
  document.body.appendChild(d);d.querySelector('[data-x]').focus();});
 
-return {renderQ,qAct,qBack,stopQ,checkHash};
+return {renderQ,qAct,qBack,stopQ,checkHash,sets:QSETS};
 };
