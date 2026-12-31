@@ -161,6 +161,10 @@ body:has(#quiz:not([hidden]) #qend:not(.on)){--tabh:0px;--tabv:hidden}
 @media(max-width:360px){.topr{gap:4px!important}.top .themeb{width:36px;height:40px;border:0}.top .brand{font-size:15px}.top .fire{padding:4px 7px;font-size:16px}.top .fire .fl{font-size:16px}}
 @media(max-width:340px){.top .menub{width:34px}.top .brand{font-size:14px;font-stretch:100%}.topr{gap:1px!important}.top .sbtn{min-width:36px;padding:0 6px}.top .fire{padding:4px 6px;gap:2px;font-size:15px}}
 /* Seitenmenü */
+/* Handy: fünf Knöpfe passen in eine Zeile, auch bei dreistelliger Flamme */
+@media(max-width:480px){.top{flex-wrap:nowrap}.top .topr{gap:2px!important}.top .topr :is(.themeb,.sbtn){width:38px;min-width:38px;height:40px;padding:0;border-color:transparent;justify-content:center}.top .topr .fire{margin-left:4px}}
+@media(max-width:374px){.top .topr :is(.themeb,.sbtn){width:34px;min-width:34px}}
+@media(max-width:345px){.top .topr #themeb{display:none}}
 .menub{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:-8px;padding:0;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer}
 .menub svg{width:26px;height:26px}
 .menub:focus-visible,.mi:focus-visible{outline:3px solid #f4c400;outline-offset:-3px}
@@ -180,11 +184,11 @@ html:has(.menu[open]){overflow:hidden}
 .me{flex:none;width:28px;height:28px;display:grid;place-items:center;font-size:20px;line-height:1}.me svg{width:24px;height:24px}
 </style>
 <div class="wrap">
-<div class="top"><button class="menub" id="menub" type="button" aria-label="Menü öffnen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="brand" id="home" type="button" aria-label="Zur Startseite">FAN<b>THRON</b></button><div class="topr"><button class="themeb" id="themeb" type="button"></button><button class="fire off" id="fire" type="button"><span class="fl" aria-hidden="true">🔥</span><span id="fireN">0</span></button><span class="proto">Prototyp</span></div></div>
+<div class="top"><button class="menub" id="menub" type="button" aria-label="Menü öffnen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="brand" id="home" type="button" aria-label="Zur Startseite">FAN<b>THRON</b></button><div class="topr"><button class="themeb" id="themeb" type="button"></button><button class="themeb know" id="know" type="button" aria-label="Mein Wissen">🧠</button><button class="fire off" id="fire" type="button"><span class="fl" aria-hidden="true">🔥</span><span id="fireN">0</span></button><span class="proto">Prototyp</span></div></div>
 <dialog class="menu" id="menu" aria-label="Menü">
 <div class="mhead"><button class="menub" id="menux" type="button" aria-label="Menü schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><span class="brand">FAN<b>THRON</b></span></div>
 <nav aria-label="Menü"><h2>Spielen</h2><div id="mmodes"></div>
-<button class="mi" type="button" data-sec="learn"><span class="me" aria-hidden="true">📈</span><span>Mein Wissen</span></button>
+<button class="mi" type="button" data-sec="learn"><span class="me" aria-hidden="true">🧠</span><span>Mein Wissen</span></button>
 <button class="mi" type="button" data-m="album"><span class="me" aria-hidden="true">🏅</span><span>Sammelalbum</span></button>
 <h2>Einstellungen</h2>
 <button class="mi" type="button" data-m="setup"><span class="me" aria-hidden="true">⏱️</span><span>Zeit und Tipps</span></button>
@@ -607,7 +611,7 @@ function render(){
  if(nav.v[0]!=='x')MX.stopT();document.body.dataset.v=nav.v;updTabs();
  stopTimer();document.querySelector('.party')?.remove();
  $('game').hidden=true;$('quiz').hidden=true;QZ.stopQ();$('start').hidden=false;
- fireUpd();const v=nav.v;let h='';
+ fireUpd();(LX||LF).head();const v=nav.v;let h='';
  if(v==='home'){
   const dl=dailyList(),played=S.days[today()];
   h=`<h1 class="hh">Wie gut kennst du Fußball?</h1>${FL.homeTop()}
@@ -615,7 +619,7 @@ function render(){
   ${played?'':'<p class="dhow">Errate die Top 5. Drei Fehlversuche, Tipps helfen dir.</p>'}
   <button class="play" type="button" data-act="daily">${played?'Nochmal üben':'▶ Jetzt spielen'}</button>
   <div><small>${played?`Heute: ${played.n}/${played.N} geschafft – nochmal zählt als Übung`:'Heute noch nicht gespielt'} · ${setLine()}</small></div>
-  <button class="linkb" type="button" data-act="dailySetup">Zeit und Tipps einstellen</button></div>${(LX||LF).strip()}${FL.homeBottom()}${GX.card()}`;
+  <button class="linkb" type="button" data-act="dailySetup">Zeit und Tipps einstellen</button></div>${FL.homeBottom()}${GX.card()}`;
  }else if(v==='topics'){
   h=`<h1>Ranking</h1><p class="setq">Wähle ein Thema. Jede Liste: fünf Namen erraten, drei Fehlversuche.</p>
   <div class="tiles">${TOPICS.map(t=>tile({...t,sub:t.sub+' · '+t.ids.length+' Listen',big:true,act:'topic'})).join('')}</div>`;
@@ -698,6 +702,7 @@ menu.addEventListener('click',e=>{if(e.target===menu){if(e.clientX>menu.getBound
 const home=()=>go({v:'home'});
 $('home').addEventListener('click',home);
 $('fire').addEventListener('click',()=>go({v:'flame'}));
+$('know').addEventListener('click',()=>go({v:'learn'}));
 const gUp=()=>go(S.pick==='day'?{v:'home'}:BONUS&&S.pick===BONUS.id?{v:'flame'}:(nav.v==='setup'||nav.v==='lists')&&nav.topic?{v:'lists',topic:nav.topic,club:nav.club,f:nav.f}:{v:'topics'});
 $('back').addEventListener('click',gUp);
 $('gback').addEventListener('click',gUp);
@@ -848,7 +853,7 @@ function party(sub){
 /* Flamme, Belohnungen und Frage des Tages aus flamme.js */
 const FL=FanthronFlame({S,save,esc,$,go,crumb,today,yesterday,dkey,dayNum,report,play,qsets:()=>QZ.sets});
 /* „Wusstest du?“, Fehlertrainer, Wissensprofil aus lernen.js */
-const LX=window.FanthronLearn?FanthronLearn({S,save,esc,go,crumb,$,rr,dayNum,quiz:()=>QZ}):null,LF={strip:()=>'',page:()=>'<p class="setq">Mein Wissen konnte nicht geladen werden.</p>',fact:()=>'',act(){}};
+const LX=window.FanthronLearn?FanthronLearn({S,save,esc,go,crumb,$,rr,dayNum,quiz:()=>QZ}):null,LF={head(){},page:()=>'<p class="setq">Mein Wissen konnte nicht geladen werden.</p>',fact:()=>'',act(){}};
 /* Quiz-Modus aus quiz.js */
 const QZ=window.FanthronQuiz?FanthronQuiz({S,save,esc,go,crumb,tile,ICON,pad,rr,party,$,render,report,nav:()=>nav,learn:()=>LX}):{renderQ:()=>'<p class="setq">Quiz konnte nicht geladen werden.</p>',qAct(){},qBack(){go({v:'home'})},stopQ(){}};
 /* Modus „Wer baut die bessere Mannschaft?“ aus team.js */

@@ -524,7 +524,7 @@ function renderQ(v){
   ${qClubTiles(QCLUBS,'Qkclub',qBest)}
   <p class="note">Vereinsduell (Fans gegen Fans) kommt später. Bis dahin: nach der Runde einen Freund mit denselben Fragen herausfordern.</p>`;
  if(v==='qtopics')return `<h1>Quiz</h1><p class="setq">Zehn Fragen pro Runde, vier Antworten, von leicht bis schwer. Schwere Fragen bringen mehr Punkte.</p>
-  ${LN()?.strip(true)||''}<div class="tiles">${QTOPICS.map(t=>tile({...t,sub:t.sub+' · '+qCount(t.sets)+' Fragen',big:true,act:'Qtopic',cnt:qStatLine(t.id)})).join('')}</div>`;
+  <div class="tiles">${QTOPICS.map(t=>tile({...t,sub:t.sub+' · '+qCount(t.sets)+' Fragen',big:true,act:'Qtopic',cnt:qStatLine(t.id)})).join('')}</div>`;
  if(v==='qclubs'){const t=qFind(NAV().topic);
   return crumb('Quiz › '+esc(t.name))+`<h1>${esc(t.name)}</h1><p class="setq">Wähle deinen Verein.</p>
   ${qClubTiles(t.clubs,'Qclub',qStatLine)}`}

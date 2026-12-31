@@ -70,7 +70,7 @@ function answer(id,ok){
  S.qa[id]=ok?1:0;const f=S.fx[id],d=dayNum();let r='';
  if(!ok){S.fx[id]={n:0,due:d};r='new'}
  else if(f){if(!f.n){S.fx[id]={n:1,due:d+PAUSE};r='once'}else if(f.due<=d){delete S.fx[id];S.fg++;r='done'}}
- return r}
+ head();return r}
 const known=()=>Object.keys(S.fx).filter(id=>ix().has(id));
 const due=()=>known().filter(id=>S.fx[id].due<=dayNum()).sort((a,b)=>S.fx[a].due-S.fx[b].due||S.fx[a].n-S.fx[b].n);
 const pick=()=>due().slice(0,ROUND).map(id=>ix().get(id));
@@ -108,9 +108,10 @@ function page(){
  <h2 class="lbl">Vereine</h2>${P.clubs.length?`<div class="lbs">${P.clubs.map(bar).join('')}</div>`:'<p class="setq">Spiel „Kenne deinen Verein“, dann erscheint hier dein Verein.</p>'}
  ${lo?`<p class="setq" style="margin-top:14px">Hier holst du am meisten auf: <b>${esc(lo.name)}</b>. Tippe auf den Balken, um zu üben.</p>`:''}
  <p class="note">Es zählt immer deine letzte Antwort auf eine Frage, schwere Fragen zählen beim Ballwissen mehr. Antworten von früher sind nicht dabei. Alles bleibt auf diesem Gerät.</p>`}
-/* Hinweis auf Startseite und Quiz-Übersicht */
-function strip(always){const P=profile(),d=due().length;if(!always&&!P.n&&!d)return '';
- return `<button class="fstrip" type="button" data-act="${d?'Ltrain':'Lopen'}"><span class="fbig" aria-hidden="true">${d?'🎯':'📈'}</span><span class="ftx"><b>${d?`${fr(d)} im Fehlertrainer`:'Mein Wissen'}</b><small>${d?'Jetzt wiederholen, bis sie sitzen.':P.sc!=null?`Ballwissen ${P.sc} · ${esc(P.tier[1])}`:P.n?`Noch ${fr(MINT-P.n)} bis zu deinem Ballwissen`:'Sieh, wo du stark bist und was du noch üben kannst.'}</small></span><span class="fgo" aria-hidden="true">›</span></button>`}
+/* Knopf in der Kopfleiste, auf jeder Seite: rote Zahl = Fragen, die im Fehlertrainer fällig sind; ab 600 px auch das Ballwissen */
+function head(){const b=$('know');if(!b)return;const d=due().length,P=profile();
+ b.innerHTML=`<span aria-hidden="true">🧠</span>${P.sc!=null?`<span class="kn" aria-hidden="true">${P.sc}</span>`:''}${d?`<span class="kd" aria-hidden="true">${d>9?'9+':d}</span>`:''}`;
+ b.setAttribute('aria-label','Mein Wissen'+(P.sc!=null?`, Ballwissen ${P.sc} von 1000`:'')+(d?`, ${fr(d)} im Fehlertrainer`:''));b.title='Mein Wissen'}
 
 /* ---------- Teilen-Bild 1080×1920 ---------- */
 async function image(){
@@ -146,8 +147,7 @@ async function share(){
 
 function train(){if(!due().length){go({v:'learn'});return}go({v:'learn',topic:'qtrain'});quiz().train(pick())}
 function act(a,b){
- if(a==='Lopen')go({v:'learn'});
- else if(a==='Ltrain')train();
+ if(a==='Ltrain')train();
  else if(a==='Limg')share();
  else if(a==='Lq'){const id=b.dataset.id;go(AREAS.some(x=>x.id===id)?{v:'qsetup',topic:id}:{v:'qsetup',topic:'qvr',club:id,k:true})}}
 /* Text am Ende einer Trainer-Runde */
@@ -158,6 +158,9 @@ const st=document.createElement('style');st.textContent=`
 .wd{margin-top:12px;padding:12px 14px;border-radius:14px;background:light-dark(#fff6cf,#2c2a10);color:var(--ink);border:1px solid light-dark(#e6cf6a,#5d571f)}
 .qfb.qfb .wd b{color:var(--ink)}#qnext{order:-1;flex:1 1 100%}.wd p{margin:4px 0 0;font-size:16px;line-height:1.45;text-wrap:pretty}.wd small{display:block;margin-top:6px;font-size:12px;color:var(--soft)}
 .fxl{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--soft)}
+.know{position:relative}.know .kn{display:none}.kd{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#c8102e;color:#fff;border:2px solid var(--bg);font:800 11px/16px Inter,sans-serif;text-align:center}
+@media(min-width:600px){.know:has(.kn){display:inline-flex;align-items:center;gap:6px;width:auto;padding:0 12px}.know .kn{display:inline;font:900 17px Archivo,sans-serif}}
+@media(max-width:480px){.kd{top:-3px;right:-3px}}
 .lsc{margin-bottom:14px}.wd+.fxl{margin-top:10px}.lsc .bwq{margin-top:8px}
 .ltr{margin:18px 0 0;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--card)}.ltr h2{margin:0;font-size:20px}.ltr p{margin:6px 0 10px}.ltr small{display:block;margin-top:8px;color:var(--soft)}
 .lbs{display:grid;gap:10px}
@@ -167,5 +170,5 @@ const st=document.createElement('style');st.textContent=`
 .lbb{display:block;height:10px;margin:6px 0;border-radius:5px;background:var(--line);overflow:hidden}.lbb i{display:block;height:100%;border-radius:5px;background:var(--tacc)}
 .lb small{color:var(--soft);font-size:13px}
 #qend.train :is(#qimg,#qcopy,#qduel,#bwm){display:none}`;document.head.appendChild(st);
-return {fact,answer,line,page,strip,act,train,endLine,due,name:id=>F[id]?.[0]};
+return {fact,answer,line,page,head,act,train,endLine,due};
 };
