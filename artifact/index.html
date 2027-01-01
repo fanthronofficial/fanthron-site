@@ -301,6 +301,7 @@ html:has(.menu[open]){overflow:hidden}
 <section id="quiz" hidden>
 <style>
 .qprog{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.qtop{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;min-height:60px;margin:0 -16px 6px;padding:6px 16px;background:var(--bg)}.qtop .qprog{flex:1;min-width:0;margin:0;gap:5px}.qtop .qn{flex:1 0 100%;margin:0;line-height:1.3}.qtop .btn{flex:none;padding-inline:20px}.qtop .qd{flex:1 1 6px;width:auto;max-width:22px}
 .qd{width:22px;height:8px;border-radius:4px;background:var(--line)}
 .qd.now{background:var(--ink)}.qd.ok{background:#1f9a4f}.qd.no{background:var(--red)}
 .qn{font-size:14px;color:var(--soft);margin-left:6px}
@@ -326,11 +327,11 @@ html:has(.menu[open]){overflow:hidden}
 <div class="crumb"><button class="backb" id="qtopb" type="button">← Zurück</button><span id="qcrumb">Zur Themenauswahl</span></div>
 <div class="cat"><span class="badge" id="qbadge"></span><span class="timer" id="qtimer" hidden></span></div>
 <div id="qplay">
-<div class="qprog" id="qprog"></div>
+<div class="qtop"><div class="qprog" id="qprog"></div><button class="btn" id="qnext" type="button" hidden>Weiter</button></div>
 <div class="qcard"><span class="qlvl" id="qlvl"></span><h2 id="qtext" aria-live="polite"></h2></div>
 <div class="opts" id="qopts" role="group" aria-label="Antworten"></div>
 <div class="qfb" id="qfb" role="status"></div>
-<div class="qbar"><button class="btn ghost" id="qquit" type="button">Abbrechen</button><button class="btn" id="qnext" type="button" hidden>Weiter</button></div>
+<div class="qbar"><button class="btn ghost" id="qquit" type="button">Abbrechen</button></div>
 </div>
 <div class="end" id="qend">
 <h2 id="qendT"></h2>

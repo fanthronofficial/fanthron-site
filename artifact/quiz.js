@@ -594,7 +594,7 @@ function qAnswer(k){
  if(!S.qseen.includes(x.q[0]))S.qseen.push(x.q[0]);
  if(!r.tr)[r.id,r.topic].filter((v,i,a)=>a.indexOf(v)===i).forEach(id=>{const s=qStat(id);s.a++;if(ok){s.c++;s.p+=x.q[1]}S.qs[id]=s});
  save(S);
- document.getElementById('qrep').hidden=false;$('qnext').hidden=false;$('qnext').textContent=r.i+1<r.qs.length?'Weiter':'Ergebnis ansehen';$('qnext').focus({preventScroll:true});
+ document.getElementById('qrep').hidden=false;$('qnext').hidden=false;$('qnext').textContent=r.i+1<r.qs.length?'Weiter →':'Ergebnis →';$('qnext').focus({preventScroll:true});
  $('qprog').querySelectorAll('.qd')[r.i].className='qd '+(ok?'ok':'no');
 }
 function qEnd(){
@@ -621,7 +621,7 @@ function qEnd(){
  if(all)party(`${N} von ${N} · Quiz ${r.name}`);
 }
 $('qopts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)qAnswer(+b.dataset.k)});
-$('qnext').addEventListener('click',()=>{if(!QR)return;if(QR.i+1<QR.qs.length){QR.i++;qShow()}else qEnd()});
+$('qnext').addEventListener('click',()=>{if(!QR)return;if(QR.i+1<QR.qs.length){QR.i++;qShow();/* nach langem Text zurück zur nächsten Frage */const y=$('qplay').getBoundingClientRect().top;if(y<0)scrollBy(0,y)}else qEnd()});
 document.addEventListener('keydown',e=>{if($('quiz').hidden||!QR||$('qplay').hidden||document.querySelector('.sheet'))return;
  if(!QR.answered&&/^[1-4]$/.test(e.key)&&+e.key<=QR.qs[QR.i].opts.length){e.preventDefault();qAnswer(+e.key-1)}});
 {const b=document.createElement('button');b.className='btn ghost';b.id='qfix';b.type='button';b.hidden=true;$('qagain').before(b);b.addEventListener('click',()=>LN().train())}
