@@ -87,7 +87,9 @@ const FZMAX=2;
 S.frz=S.frz||[];S.fd=S.fd||{};
 if(S.fz==null)S.fz=S.streak>=3?1:0;/* wer schon vor dem Update 3 Tage hatte, bekommt die erste Auszeit */
 const crownDay=()=>[365,100,30,7].find(d=>S.best>=d)||0;
-const crown=(d,cls='')=>`<svg class="${cls}" viewBox="0 0 64 44" aria-hidden="true"><path d="M4 40 8 10l14 14L32 4l10 20 14-14 4 30z" fill="${COL[d][0]}" stroke="#0b2216" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="30" r="4" fill="${d===365?'#ff4d4d':'#0b2216'}"/></svg>`;
+/* Gezeichnete Kronen aus abzeichen.js. thr=true: ab 365 Tagen der Thron, in der kleinen Kopfzeile bleibt es die Krone. */
+const MT={7:'b',30:'s',100:'g',365:'t'};
+const crown=(d,cls='',thr=true)=>d===365&&thr?FanthronArt.throne(cls):FanthronArt.crown(MT[d],cls);
 /* Verpasste Tage abrechnen: genug Auszeiten → Serie bleibt, sonst beginnt sie neu. Zählt höchstens einmal pro Lücke. */
 function settle(){
  if(!S.last||!S.streak)return;const miss=num(today())-num(S.last)-1;if(miss<=0)return;
@@ -109,11 +111,12 @@ const DZ=[['gras','Rasen',['#0d2a19','#04110a']],['nacht','Mitternacht',['#10264
 const dz=()=>S.best>=14&&DZ.find(d=>d[0]===S.dz)||DZ[0];
 function applyDz(){const d=dz();document.documentElement.dataset.design=d[0];window.FanthronLook={g:d[2],crown:drawCrown};try{localStorage.setItem('fanthron.design',d[0])}catch{}}
 /* Krone auf den Teilbildern (über dem Schriftzug) */
-function drawCrown(c,W){const k=crownDay();if(!k)return;c.save();c.translate(W/2-42,34);c.scale(1.3,1.3);const p=new Path2D('M4 40 8 10l14 14L32 4l10 20 14-14 4 30z');c.fillStyle=COL[k][0];c.fill(p);c.restore()}
+let crImg=null,crFor=0;const loadCr=()=>{const k=crownDay();if(k&&k!==crFor){crFor=k;FanthronArt.img(FanthronArt.crown(MT[k])).then(i=>crImg=i)}};
+function drawCrown(c,W){if(crownDay()&&crImg)c.drawImage(crImg,W/2-52,20,104,76)}
 
 /* ---------- Kopfzeile ---------- */
 function head(bump){const st=cur(),on=S.last===today(),f=$('fire');if(!f)return;$('fireN').textContent=st;f.classList.toggle('off',!on);
- const k=crownDay(),fl=f.querySelector('.fl');fl.innerHTML='🔥'+(k?crown(k,'fcr'):'');
+ const k=crownDay(),fl=f.querySelector('.fl');fl.innerHTML='🔥'+(k?crown(k,'fcr',false):'');loadCr();
  f.setAttribute('aria-label',`Flamme: ${T(st)} Serie`+(on?', heute geschafft':', heute noch nicht gespielt')+(k?`, ${COL[k][1]}`:'')+'. Belohnungen ansehen');
  f.title=on?`${T(st)} Serie – heute geschafft!`:'Spiel heute die Tagesliste, um deine Flamme zu halten.';
  if(bump){f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump')}}
@@ -178,7 +181,7 @@ function checkHash(){if(location.hash!=='#frage')return false;try{history.replac
  const f=()=>$('fq')?.scrollIntoView({block:'start'});f();document.fonts?.ready.then(f);return true}
 
 const st=document.createElement('style');st.textContent=`
-.fire .fl{position:relative}.fcr{position:absolute;width:15px;top:-7px;left:50%;transform:translateX(-50%) rotate(-8deg)}
+.fire .fl{position:relative}.fcr{position:absolute;width:19px;top:-10px;left:50%;transform:translateX(-50%) rotate(-8deg)}
 .fire.off .fcr{filter:none}
 .fmsg{display:flex;gap:12px;align-items:center;margin:14px 0 0;padding:10px 6px 10px 14px;border-radius:14px;border:2px solid var(--line)}
 .fmsg p{margin:0;flex:1;font-size:15px;line-height:1.4}.fmsg>span{font-size:24px}
@@ -192,7 +195,7 @@ const st=document.createElement('style');st.textContent=`
 .fq .opt.right{background:#1f7a3f}.fq .opt.wrong{background:light-dark(#ffe3e3,#4a1414)}
 .fqs{margin:10px 0 0;font-size:14px;color:var(--soft)}.fqa{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:12px}
 .fhero{position:relative;text-align:center}.fhero p{margin:2px 0 0;color:#ffffffd0}.fhero .fok{margin-top:14px;color:var(--lite);font-weight:600}
-.fhc{display:block;width:64px;margin:0 auto -4px}.fnum{display:flex;justify-content:center;align-items:center;gap:8px;font-size:56px;line-height:1.1}
+.fhc{display:block;width:104px;margin:0 auto -4px}.fnum{display:flex;justify-content:center;align-items:center;gap:8px;font-size:56px;line-height:1.1}
 .fnum b{font-family:Archivo,Impact,sans-serif;font-stretch:112%;font-weight:900;font-size:76px;line-height:1;color:var(--lite);font-variant-numeric:tabular-nums}
 .fweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:380px;margin:16px auto 0;padding:0;list-style:none;font-size:13px;color:#ffffffa0}
 .fweek i{display:grid;place-items:center;width:34px;height:34px;margin:4px auto 0;border-radius:50%;background:#ffffff14;font-style:normal;font-size:17px}
@@ -201,7 +204,7 @@ const st=document.createElement('style');st.textContent=`
 .fz2 div{flex:1}.fz2 small{display:block;font-size:14px;line-height:1.45;color:var(--soft)}.fz2 span{font-size:26px;white-space:nowrap}.fz2 i{font-style:normal}.fz2 i.off{display:inline-block}
 .frew{margin:0;padding:0;list-style:none}.frew li{display:flex;gap:14px;align-items:flex-start;padding:14px 2px;border-top:1px solid var(--line)}.frew li:first-child{border-top:0}
 .frew li>div{flex:1}.frew b{display:block;line-height:1.3}.frew small{display:block;font-size:14px;color:var(--soft)}.frew .btn,.frew .chips{margin-top:10px}
-.fic{flex:none;width:40px;font-size:26px;line-height:1.2;text-align:center}.fic svg{width:36px;display:block;margin:2px auto}.frew li:not(.u) .fic{filter:grayscale(1);opacity:.5}
+.fic{flex:none;width:52px;font-size:26px;line-height:1.2;text-align:center}.fic svg{width:50px;display:block;margin:2px auto}.frew li:not(.u) .fic{filter:grayscale(1);opacity:.5}
 .fst{flex:none;font-size:14px;font-weight:700;color:var(--soft);white-space:nowrap}.frew .u>.fst{color:light-dark(#1f7a3f,#6fdc85);font-size:18px}
 .fdot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px;border:1px solid #ffffff60}
 .fcel h2{text-align:center!important;font-size:30px!important}.fcel p{font-size:16px;color:var(--ink)}
