@@ -350,6 +350,7 @@ html:has(.menu[open]){overflow:hidden}
 </section>
 </div>
 <nav class="tabs" id="tabs" aria-label="Bereiche"><div></div></nav>
+<script src="abzeichen.js"></script>
 <script src="flamme.js"></script>
 <script src="lernen.js"></script>
 <script src="quiz.js"></script>
@@ -381,7 +382,7 @@ html:has(.menu[open]){overflow:hidden}
 .crown{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;width:min(92vw,560px)}
 .crown b{display:block;font-family:Archivo,Impact,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(40px,11vw,84px);line-height:.95;color:#f4ff5f;text-transform:uppercase;letter-spacing:.5px;text-shadow:0 0 24px #f4ff5faa,0 6px 0 #0b2216,0 10px 30px #000c;animation:slam 2.6s cubic-bezier(.2,1.4,.3,1) forwards}
 .crown span{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:#0b2216e6;color:#fff;font-weight:700;font-size:15px;animation:sub 2.6s ease forwards}
-.crown svg{width:clamp(56px,14vw,88px);height:auto;display:block;margin:0 auto 6px;animation:slam 2.6s cubic-bezier(.2,1.4,.3,1) forwards;filter:drop-shadow(0 0 16px #f4ff5faa)}
+.crown svg{width:clamp(84px,22vw,130px);height:auto;display:block;margin:0 auto 6px;animation:slam 2.6s cubic-bezier(.2,1.4,.3,1) forwards;filter:drop-shadow(0 0 16px #f4ff5faa)}
 @keyframes slam{0%{opacity:0;transform:scale(2.4)}14%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(.9) translateY(-4vh)}}
 @keyframes sub{0%,14%{opacity:0;transform:translateY(10px)}26%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
 </style>
@@ -610,7 +611,7 @@ const ICON={ball:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="
  goal:'<svg viewBox="0 0 24 24"><path d="M2.5 19V6h19v13" fill="none" stroke="#fff" stroke-width="2"/><path d="M5 8.5h14M5 11.5h14M5 14.5h14M8 6v13M12 6v13M16 6v13" stroke="#ffffff88" stroke-width=".9"/><circle cx="17.5" cy="17" r="3" fill="#fff" stroke="#111" stroke-width=".8"/></svg>',
  cup:'<svg viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#fff"/><path d="M7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M11 13h2v4h-2zM8 19h8v2H8z" fill="#fff"/></svg>',
  gold:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f4c400"/><path d="M12 7l3.8 2.8-1.5 4.4H9.7L8.2 9.8z" fill="#7a5800"/><path d="M12 2v5M15.8 9.8l4.7-1.5M14.3 14.2l2.9 4M9.7 14.2l-2.9 4M8.2 9.8L3.5 8.3" stroke="#7a5800" stroke-width="1.2"/></svg>'};
-const CROWN='<svg viewBox="0 0 64 44"><path d="M4 40 8 10l14 14L32 4l10 20 14-14 4 30z" fill="#f4ff5f" stroke="#0b2216" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="30" r="4" fill="#0b2216"/></svg>';
+const CROWN=FanthronArt.crown('g');
 
 /* ---------- Navigation: Startseite → Ranking → Thema → Liste → Einstellungen ---------- */
 S.hints=S.hints??true;
@@ -906,10 +907,10 @@ const QZ=window.FanthronQuiz?FanthronQuiz({S,save,esc,go,crumb,tile,ICON,pad,rr,
 /* Modus „Wer baut die bessere Mannschaft?“ aus team.js */
 const MX=window.FanthronTeam?FanthronTeam({S,tile,save,esc,go,crumb,ICON,rr,party,$,report,nav:()=>nav}):{renderT:()=>'<p class="setq">Modus konnte nicht geladen werden.</p>',tAct(){},tBack(){go({v:'home'})},stopT(){}};
 /* Sammelalbum (album.js) und Tagesvergleich (compare.js) */
-const AL=window.FanthronAlbum?FanthronAlbum({S,tile,save,esc,go,crumb,$,nav:()=>nav,LISTS,isTeam,TOPICS,rank}):{end(){},after(){},tile:()=>'',render:()=>'<p class="setq">Album konnte nicht geladen werden.</p>'};
+const AL=window.FanthronAlbum?FanthronAlbum({S,tile,save,esc,go,crumb,$,nav:()=>nav,LISTS,isTeam,TOPICS,rank,secret:()=>GX}):{end(){},after(){},tile:()=>'',render:()=>'<p class="setq">Album konnte nicht geladen werden.</p>'};
 const CMP=window.FanthronCompare?FanthronCompare({S,save,esc,$,today}):{end(){},home(){},brag:()=>''};
 /* „Geheimspieler der Woche“ aus secret.js */
-const GX=window.FanthronSecret?FanthronSecret({S,tile,save,esc,go,crumb,party,$,report,render,norm,lev,tol,SITE}):{renderG:()=>'<p class="setq">Geheimspieler konnte nicht geladen werden.</p>',gAct(){},card:()=>'',checkHash:()=>false};
+const GX=window.FanthronSecret?FanthronSecret({S,tile,save,esc,go,crumb,party,$,report,render,norm,lev,tol,SITE,rr,album:()=>AL}):{renderG:()=>'<p class="setq">Geheimspieler konnte nicht geladen werden.</p>',gAct(){},card:()=>'',cards:()=>[],checkHash:()=>false};
 render();(QZ.checkHash&&QZ.checkHash())||GX.checkHash()||checkTop5()||FL.checkHash();
 }
 </script>
