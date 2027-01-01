@@ -647,7 +647,7 @@ function render(){
  fireUpd();(LX||LF).head();const v=nav.v;let h='';
  if(v==='home'){
   const dl=dailyList(),played=S.days[today()];
-  h=`<h1 class="sr">Wie gut kennst du Fußball?</h1>${FL.homeTop()}
+  h=`<h1 class="sr">Wie gut kennst du Fußball?</h1>${FL.homeTop()}${QZ.evCard?QZ.evCard():''}
   <div class="day"><div class="k">${played?`✓ Tagesliste: ${played.n} von ${played.N} geschafft`:'Tagesliste von heute · für alle gleich'}</div><div class="t">${esc(played?'Als Nächstes: '+nextList().tab:dl.tab)}</div>
   ${played?'':'<p class="dhow">Errate die Top 5. Drei Fehlversuche, Tipps helfen dir.</p>'}
   <button class="play" type="button" data-act="${played?'next':'daily'}">▶ ${played?'Weiter':'Jetzt spielen'}</button>
