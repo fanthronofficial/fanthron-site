@@ -196,7 +196,7 @@ const line=r=>r==='new'?'<p class="fxl">🎯 Kommt in deinen Fehlertrainer.</p>'
 function waitTxt(){const w=known();if(!w.length)return '';const d=Math.min(...w.map(id=>S.fx[id].due))-dayNum();return d<=0?'':d===1?'morgen':`in ${d} Tagen`}
 
 /* ---------- Wissensprofil: zählt je Frage die letzte Antwort ---------- */
-const AREAS=[{id:'qcl',name:'Champions League',acc:'#1f5fd1'},{id:'qde',name:'Bundesliga & DFB',acc:'#d0202b'},{id:'qwc',name:"WM, EM & Ballon d'Or",acc:'#0f7a5a'}];
+const AREAS=[{id:'qcl',name:'Champions League',acc:'#1f5fd1'},{id:'qde',name:'Bundesliga & DFB',acc:'#d0202b'},{id:'qwc',name:"WM, EM & Ballon d'Or",acc:'#0f7a5a'},{id:'q26',name:'Fußballjahr 2026',acc:'#7a1f8f'}];
 const MINA=5,MINT=20;
 function profile(){
  const Z=quiz(),all=[...AREAS,...Z.clubs.map(c=>({...c,club:true}))].map(a=>{const qs=Z.sets[a.id],dn=qs.filter(q=>q[0] in S.qa),ok=dn.filter(q=>S.qa[q[0]]);

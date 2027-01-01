@@ -438,6 +438,28 @@ const QSETS={
  ['sve12',3,'Welcher Trainer führte Elversberg 2023 in die 2. Bundesliga?','Horst Steffen|Vincent Wagner|Michael Wiesinger|Roland Seitz','2025 wechselte er zu Werder Bremen.','dfb.de, Interview Woltemade / Wikipedia (engl.), SV Elversberg'],
  ['sve13',3,'Wie heißt der Präsident der SV Elversberg?','Dominik Holzer|Dietmar Hopp|Bernd Huf|Nils-Ole Book','Sein Vater Frank war vor ihm Präsident. (Stand 2026)','bundesliga.com, Aufstieg Elversberg / Wikipedia (engl.), SV Elversberg'],
  ],
+ q26:[ // Fußballjahr 2026 (Neujahrs-Event, jede Frage mit zwei Quellen geprüft am 1.1.2027)
+  ['j01',1,'Wer wurde 2026 Weltmeister?','Spanien|Argentinien|Frankreich|England','Spanien schlug Argentinien im Finale mit 1:0 nach Verlängerung. Es ist der zweite WM-Titel nach 2010.','Al Jazeera, Finalbericht 19.7.2026; Wikipedia, FIFA World Cup 2026'],
+  ['j02',1,'Welcher Verein gewann 2026 die Champions League?','Paris Saint-Germain|FC Arsenal|FC Bayern|Real Madrid','Paris besiegte Arsenal im Finale mit 4:3 im Elfmeterschießen und verteidigte den Titel.','UEFA.com, Jahresrückblick 2026; Wikipedia, Finale 2026'],
+  ['j03',1,'Wer gewann den Ballon d’Or 2026?','Harry Kane|Kylian Mbappé|Lamine Yamal|Rodri','Kane ist der erste englische Sieger seit Michael Owen 2001. Mbappé wurde Zweiter, Yamal Dritter.','UEFA.com, Jahresrückblick 2026; ITV News, 26.10.2026'],
+  ['j04',1,'Wer wurde 2026 neuer Bundestrainer?','Jürgen Klopp|Thomas Tuchel|Xabi Alonso|Jürgen Klinsmann','Klopp wurde im Juli 2026 vorgestellt und folgte auf Julian Nagelsmann.','DFB.de, Vorstellung von Jürgen Klopp; bundesliga.com'],
+  ['j05',1,'Gegen wen schied Deutschland bei der WM 2026 aus?','Paraguay|Spanien|Marokko|Japan','Im Sechzehntelfinale stand es 1:1 nach Verlängerung, Paraguay gewann 4:3 im Elfmeterschießen.','DFB-Datencenter, 29.6.2026; ZDFheute'],
+  ['j06',1,'Wie viele Mannschaften spielten bei der WM 2026 mit?','48|32|40|64','Zum ersten Mal waren es 48 statt 32 Teams. Gespielt wurde in den USA, Mexiko und Kanada.','Wikipedia, FIFA World Cup 2026; Al Jazeera'],
+  ['j07',1,'Wer gewann 2026 den DFB-Pokal?','FC Bayern|VfB Stuttgart|Bayer Leverkusen|Borussia Dortmund','Bayern schlug den Titelverteidiger Stuttgart in Berlin mit 3:0. Alle drei Tore schoss Harry Kane.','Wikipedia, DFB-Pokal-Finale 2026; FC Bayern, Kanes Rekordsaison'],
+  ['j08',2,'Wer schoss das Siegtor im WM-Finale 2026?','Ferran Torres|Lamine Yamal|Mikel Oyarzabal|Nico Williams','Der eingewechselte Torres traf in der 106. Minute zum 1:0.','Al Jazeera, 20.7.2026; MyJoyOnline, Finalbericht'],
+  ['j09',2,'Wer wurde Torschützenkönig der WM 2026?','Kylian Mbappé|Lionel Messi|Erling Haaland|Harry Kane','Mbappé traf zehnmal, Messi kam auf acht Tore. Schon 2022 war Mbappé bester Torschütze.','Al Jazeera, WM-Auszeichnungen 20.7.2026; Wikipedia'],
+  ['j10',2,'Wer wurde als bester Spieler der WM 2026 ausgezeichnet?','Rodri|Lionel Messi|Kylian Mbappé|Jude Bellingham','Rodri bekam den Goldenen Ball, Messi den Silbernen und Mbappé den Bronzenen.','Al Jazeera, WM-Auszeichnungen 20.7.2026; Wikipedia'],
+  ['j11',2,'In welcher Stadt fand das Finale der Champions League 2026 statt?','Budapest|München|London|Istanbul','Gespielt wurde am 30. Mai in der Puskás Aréna.','UEFA.com, Jahresrückblick 2026; Euronews, 30.5.2026'],
+  ['j12',2,'Gegen wen verlor der SC Freiburg 2026 das Finale der Europa League?','Aston Villa|Tottenham Hotspur|AS Rom|Real Betis','Freiburg unterlag in Istanbul mit 0:3.','UEFA.com, Finalbericht 20.5.2026; ZDFheute'],
+  ['j13',2,'Welcher Verein wurde 2026 englischer Meister?','FC Arsenal|Manchester City|FC Liverpool|FC Chelsea','Für Arsenal war es der erste Meistertitel seit 2004.','PremierLeague.com; NBC Sports'],
+  ['j14',2,'Welcher Verein stieg 2026 zum ersten Mal in die Bundesliga auf?','SV Elversberg|SC Paderborn|Hannover 96|SV Darmstadt 98','Elversberg schaffte den Aufstieg zusammen mit Schalke und Paderborn, die beide schon früher in der Bundesliga waren.','ZDFheute; bundesliga.com'],
+  ['j15',2,'Welcher Verein stieg 2026 zum ersten Mal aus der Bundesliga ab?','VfL Wolfsburg|Werder Bremen|1. FC Köln|FC Augsburg','Nach 29 Jahren in der Bundesliga verlor Wolfsburg die Relegation gegen Paderborn.','ZDFheute; Wikipedia, Bundesliga 2025/26'],
+  ['j16',2,'Gegen wen machte der FC Barcelona im Mai 2026 die spanische Meisterschaft klar?','Real Madrid|Atlético Madrid|Espanyol Barcelona|FC Villarreal','Barça gewann den Clásico mit 2:0 und holte den 29. Meistertitel.','RTÉ, 10.5.2026; Sports Illustrated'],
+  ['j17',3,'Wie viele Tore schoss der FC Bayern in der Bundesliga-Saison 2025/26?','122|101|109|115','Das ist Rekord. Die alte Bestmarke von 101 Toren stammte aus der Saison 1971/72.','bundesliga.com, Zahlen der Saison 2025/26; Wikipedia'],
+  ['j18',3,'Wie viele Bundesliga-Tore schoss Harry Kane in der Saison 2025/26?','36|31|41|44','Damit wurde er zum dritten Mal in Folge Torschützenkönig. Der Rekord von Lewandowski (41) blieb bestehen.','FC Bayern, Mai 2026; bundesliga.com, Zahlen der Saison 2025/26'],
+  ['j19',3,'Wie endete das Spiel um Platz drei bei der WM 2026 zwischen England und Frankreich?','6:4|2:1|3:0|5:2','England gewann ein Spiel mit zehn Toren und wurde Dritter.','ITV News, 18.7.2026; Al Jazeera'],
+  ['j20',3,'Welcher Verein gewann 2026 die Conference League?','Crystal Palace|Rayo Vallecano|AC Florenz|RC Straßburg','Palace schlug Rayo Vallecano in Leipzig mit 1:0, das Tor schoss Jean-Philippe Mateta.','UEFA.com, Finalbericht 27.5.2026; Sky Sports'],
+ ],
  qscp:[ // SC Paderborn 07
  ['scp01',1,'Wer schoss 2014 für Paderborn ein Tor aus über 80 Metern?','Moritz Stoppelkamp|Elias Kachunga|Uwe Hünemeier|Alban Meha','Es ist das weiteste Tor der Bundesliga-Geschichte.','bundesliga.com, Vereinsporträt Paderborn / Wikipedia (engl.), SC Paderborn'],
  ['scp02',1,'Wie heißt das Stadion des SC Paderborn?','Home Deluxe Arena|SchücoArena|Vonovia Ruhrstadion|Merkur Spiel-Arena','Früher hieß es Benteler-Arena. (Stand 2026)','teutoburgerwald.de, Home Deluxe Arena / Wikipedia (engl.), Stadion Paderborn'],
@@ -457,6 +479,7 @@ const QSETS={
 
 /* ---------- Quiz: Ablauf ---------- */
 const QTOPICS=[
+ {id:'q26',name:'Fußballjahr 2026',sub:'Was 2026 passiert ist',ic:'gold',em:'🎆',acc:'#7a1f8f',sets:['q26']},
  {id:'qcl',name:'Champions League',sub:'Finals, Rekorde, Legenden',ic:'ball',acc:'#1f5fd1',sets:['qcl']},
  {id:'qde',name:'Bundesliga & DFB',sub:'Meister, Rekorde, Pokal',ic:'goal',acc:'#d0202b',sets:['qde']},
  {id:'qwc',name:"WM, EM & Ballon d'Or",sub:'Turniere und Weltfußballer',ic:'gold',acc:'#0f7a5a',sets:['qwc']},
@@ -546,6 +569,7 @@ function qAct(a,b){
  else if(a==='Qkclub')go({v:'qsetup',topic:'qvr',club:b.dataset.id,k:true});
  else if(a==='Qtime'){S.qtime=+b.dataset.t;save(S);render()}
  else if(a==='Qplay')qStart();
+ else if(a==='Qevent')evStart();
 }
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* Runde: ungesehene Fragen zuerst, gemischt; danach nach Schwierigkeit sortiert (leicht → schwer) */
@@ -640,8 +664,39 @@ const qLink=()=>{const r=QR;return SITE+'#duell='+encodeURIComponent([r.id,r.qs.
   const t=`Ich habe ${n}/${r.qs.length} im Fanthron-Quiz „${r.name}“ (Ballwissen ${r.sc}). Schlag meine ${n}/${r.qs.length} – gleiche Fragen: ${qLink()}`;
   try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(t);b.textContent='Link kopiert!'}catch{b.textContent='Kopieren nicht möglich'}setTimeout(()=>b.textContent='Freund herausfordern',1800)})}
+/* ---------- Event: großer Hinweis beim Start und Banner auf der Startseite, nur von–bis. Danach bleibt das Thema normal im Quiz. ---------- */
+const EV={id:'q26',from:'2027-01-01',to:'2027-01-10',end:'10. Januar',hash:'#2026'};
+const evDay=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const evOn=()=>evDay()>=EV.from&&evDay()<=EV.to;
+const evStart=()=>{go({v:'qsetup',topic:EV.id});qStart()};
+function evCard(){if(!evOn())return '';const s=qStat(EV.id);
+ return `<button class="evb" type="button" data-act="Qevent"><span class="eve" aria-hidden="true">🎆</span><span class="evt"><small>Neujahrs-Quiz · bis ${EV.to.slice(8)}.1.</small><b>Fußballjahr 2026</b><small>${s.bs!=null?`Dein bestes Ballwissen: ${s.bs} von 1000`:'Was weißt du noch?'}</small></span><span class="go">${s.bs!=null?'Nochmal':'Spielen'}</span></button>`}
+/* Höchstens einmal am Tag und nur, bis das Quiz einmal zu Ende gespielt ist */
+function evPop(){if(!evOn()||S.evd===evDay()||qStat(EV.id).bs!=null)return;S.evd=evDay();save(S);
+ const d=document.createElement('div');d.className='sheet';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','evT');
+ d.innerHTML=`<div class="box evp"><div class="evf" aria-hidden="true">🎆</div><p class="evk">Neujahrs-Event bis ${EV.end}</p><h2 id="evT">Das Fußballjahr 2026</h2>
+ <p class="evq">Wer schoss das Siegtor im WM-Finale? Wer stieg zum ersten Mal ab? Zehn Fragen zeigen, was du noch weißt.</p>
+ <button class="play" type="button" data-p>Jetzt spielen</button><button class="linkb" type="button" data-x>Später</button></div>`;
+ const close=()=>{d.remove();document.removeEventListener('keydown',k)};
+ function k(e){if(e.key==='Escape')close();else if(e.key==='Tab'){const b=[...d.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length].focus()}}
+ d.addEventListener('click',e=>{if(e.target.closest('[data-p]')){close();evStart()}else if(e.target===d||e.target.closest('[data-x]'))close()});
+ document.addEventListener('keydown',k);document.body.appendChild(d);d.querySelector('[data-p]').focus({preventScroll:true})}
+{const st=document.createElement('style');st.textContent=`
+.evb{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 0;padding:14px;border:2px solid #f4c400;border-radius:18px;background:linear-gradient(120deg,#1a0b3d,#5b1670);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.evb:hover{filter:brightness(1.12)}.evb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.evb .eve{flex:none;font-size:34px;line-height:1}.evb .evt{flex:1;min-width:0}.evb small{display:block;font-size:13px;line-height:1.35;color:#ffffffd0}
+.evb b{display:block;font-family:Archivo,sans-serif;font-stretch:108%;font-weight:900;font-size:18px;line-height:1.15;margin:1px 0}
+.evb .go{flex:none;padding:8px 14px;border-radius:999px;background:#f4c400;color:#111;font-weight:700;font-size:14px}
+.sheet .box.evp{padding:26px 20px 14px;border:2px solid #f4c400;background:radial-gradient(90% 50% at 50% 0,#a3369a99,transparent),linear-gradient(180deg,#1a0b3d,#3c0f55);color:#fff}
+.evp .evf{font-size:72px;line-height:1}.sheet .box.evp p{color:#ffffffe0}.sheet .box.evp .evk{margin:12px 0 6px;font-size:14px;font-weight:700;color:#ffe680}
+.sheet .box.evp h2{margin:0;text-align:center;font-size:clamp(32px,9vw,40px);line-height:1.05;font-weight:900}.sheet .box.evp .evq{margin:12px 0 0;font-size:16px;line-height:1.45;text-wrap:pretty}
+.evp .play{margin-top:20px}.evp .play:focus-visible{outline-color:#fff}.evp .linkb{margin-top:4px;padding:10px 20px;font-size:15px}
+@media(prefers-reduced-motion:no-preference){.sheet .box.evp{animation:evin .35s cubic-bezier(.2,1.2,.4,1)}@keyframes evin{from{opacity:0;transform:scale(.92)}}}`;document.head.appendChild(st)}
 function checkHash(h){
- h=h??location.hash;const m=/^#duell=(.+)$/.exec(h||'');if(!m)return false;
+ h=h??location.hash;
+ if(!h){evPop();return false}
+ if(h===EV.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch{}evStart();return true}
+ const m=/^#duell=(.+)$/.exec(h||'');if(!m)return false;
  let p;try{p=decodeURIComponent(m[1]).split('~')}catch{return false}
  const [id,ids,n,sc]=p;if(!id||!ids)return false;
  const club=qClubName(id),t=club?qFind('qvr'):qFind(id);if(!t)return false;
@@ -687,5 +742,5 @@ $('qimg').addEventListener('click',async()=>{const cv=await makeQuizImage();
  document.addEventListener('keydown',function k(e){if(e.key==='Escape'){d.remove();document.removeEventListener('keydown',k)}});
  document.body.appendChild(d);d.querySelector('[data-x]').focus();});
 
-return {renderQ,qAct,qBack,stopQ,checkHash,sets:QSETS,clubs:QCLUBS,tier,train:p=>qRun(QTRAIN,null,p,null)};
+return {evCard,renderQ,qAct,qBack,stopQ,checkHash,sets:QSETS,clubs:QCLUBS,tier,train:p=>qRun(QTRAIN,null,p,null)};
 };
