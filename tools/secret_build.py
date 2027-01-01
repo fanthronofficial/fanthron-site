@@ -23,8 +23,7 @@ out = []
 for i, r in enumerate(rows):
     assert date.fromisoformat(r["w"]) == start + timedelta(weeks=i), f"Lücke bei {r['w']}"
     assert len(r["h"]) == 6 and len(r["s"]) >= 2, r["n"]
-    assert r.get("e") and r.get("l"), f"Emoji (e) und Kartenspruch (l) fehlen: {r['n']}"
-    raw = json.dumps([r["n"], r["a"], r["h"], r["s"], r["e"], r["l"]], ensure_ascii=False).encode()
+    raw = json.dumps([r["n"], r["a"], r["h"], r["s"]], ensure_ascii=False).encode()
     out.append(base64.b64encode(bytes(b ^ KEY[k % len(KEY)] for k, b in enumerate(raw))).decode())
 OUT.write_text(
     "/* Erzeugt mit tools/secret_build.py – nicht von Hand ändern. Eine Zeile = eine Woche. */\n"

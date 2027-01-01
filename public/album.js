@@ -87,7 +87,7 @@ const SAY={
  'brehme':['🥶','Elf Meter, null Nerven.'],
  'eusebio':['🐆','Der Panther ist los.']
 };
-window.FanthronAlbum=({S,tile,save,esc,go,crumb,$,nav,LISTS,isTeam,TOPICS,rank,secret})=>{
+window.FanthronAlbum=({S,tile,save,esc,go,crumb,$,nav,LISTS,isTeam,TOPICS,rank})=>{
 /* Sonderkarten: [id, Name, Unterzeile, Fakt, Bedingung, Prüfung]. Je zwei Quellen, geprüft am 31.12.2026:
    Beckenbauer: fifa.com, dfb.de · Maradona: fifa.com, web.de · Jaschin: si.com, Wikipedia · Iniesta: guinnessworldrecords.com, evangelisch.de
    Götze: tt.com, si.com · Brehme: dfb.de, fifa.com · Maldini: uefa.com, acmilan.com · Eusébio: espn.com, uefa.com */
@@ -129,12 +129,6 @@ function end(L,found){$('albEnd')?.remove();const neu=[],rec=[];
  document.querySelector('#end .acts').before(d)}
 /* Quiz ohne Fehler erkennen, ohne quiz.js zu ändern */
 {const q=$('qend');let was=false;new MutationObserver(()=>{const w=q.classList.contains('on')&&q.classList.contains('win')&&document.querySelectorAll('#qprog .qd').length>=10;if(w&&!was){A[nav().k?'k':'q']=1;save(S);setTimeout(check,document.querySelector('.party')?3000:300)}was=w}).observe(q,{attributes:true,attributeFilter:['class']})}
-/* Karten vom „Geheimspieler der Woche“ (secret.js). Eigener Zähler: verpasste Wochen sollen das Album nicht unvollständig machen.
-   100 Punkte = Gold, 80/60 = Silber, sonst Bronze. Namen kommen erst hierher, wenn sie erraten oder aufgelöst sind. */
-const secs=()=>secret?.().cards?.()||[];
-const secN=()=>secs().filter(x=>x.tier).length;
-const cardG=x=>x.tier?`<button class="ac ${x.tier}" type="button" data-act="Asec" data-w="${x.w}"><span class="ae" aria-hidden="true">${x.e}</span><small>🕵️ Geheimspieler</small><b lang="de">${esc(x.n)}</b><small class="as">${esc(x.l)}</small><span class="av">${x.pts}<i>Punkte</i></span><small class="al">Erraten am ${x.day}</small></button>`
- :`<button class="ac off" type="button" data-act="Gopen"><span class="aq" aria-hidden="true">🕵️</span><small>${x.n?'Verpasst:':'Gerade gesucht:'}</small><small class="al">${x.n?esc(x.n):'Wer bin ich?'}</small></button>`;
 /* Ansicht */
 const pct=()=>Math.round(100*count()/TOTAL);
 const cardP=c=>{if(!has(c)){const l=c.recs[0].l;return`<button class="ac off" type="button" data-act="Alist" data-id="${l.id}" aria-label="Karte fehlt noch. Steckt in: ${esc(l.tab)}"><span class="aq" aria-hidden="true">?</span><small>Steckt in:</small><small class="al">${esc(l.tab)}</small></button>`}
@@ -144,15 +138,14 @@ const cardS=x=>A.s[x[0]]?`<button class="ac x" type="button" data-act="Aspec" da
 function render(){const f=nav().f||'all',ok=(h)=>f==='all'||(f==='has')===!!h;
  const sec=(k,items,n)=>items.length?`<h2 class="sec">${TN[k]} <span class="cnt">${n}</span></h2><div class="ag">${items.join('')}</div>`:'';
  const fb=(k,t)=>`<button class="tab" type="button" data-act="Afilt" data-f="${k}" aria-pressed="${f===k}">${t}</button>`;
- const gs=secs(),gl=gs.filter(x=>ok(x.tier));
- const body=(gl.length?`<h2 class="sec">Geheimspieler <span class="cnt">${secN()} gesammelt</span></h2><div class="ag">${gl.map(cardG).join('')}</div>`:'')+sec('x',SP.filter(x=>ok(A.s[x[0]])).map(cardS),`${SP.filter(x=>A.s[x[0]]).length}/${SP.length}`)+
+ const secs=sec('x',SP.filter(x=>ok(A.s[x[0]])).map(cardS),`${SP.filter(x=>A.s[x[0]]).length}/${SP.length}`)+
   ['g','s','b'].map(k=>{const all=CARDS.filter(c=>c.tier===k);return sec(k,[...all.filter(has),...all.filter(c=>!has(c))].filter(c=>ok(has(c))).map(cardP),`${all.filter(has).length}/${all.length}`)}).join('');
  return crumb('Startseite › Sammelalbum')+`<h1>Sammelalbum</h1><p class="setq">Errate im Ranking einen Namen und du bekommst seine Karte. Die kleinen Kreise zeigen, wie viele Rekorde des Spielers du schon gefunden hast.</p>
  <div class="abar" role="img" aria-label="${count()} von ${TOTAL} Karten"><i style="width:${pct()}%"></i></div><p class="note"><b>${count()} von ${TOTAL}</b> Karten gesammelt</p>
  <div class="chips" role="group" aria-label="Karten filtern">${fb('all','Alle')}${fb('has','Gesammelt')}${fb('miss','Fehlt noch')}</div>
- ${body||'<p class="setq">Hier ist noch nichts. Spiel eine Liste im Ranking, dann füllt sich dein Album.</p>'}
+ ${secs||'<p class="setq">Hier ist noch nichts. Spiel eine Liste im Ranking, dann füllt sich dein Album.</p>'}
  <p class="note">Dein Album ist nur auf diesem Gerät gespeichert.</p>`}
-const tileH=()=>{check();return tile({em:'🏅',nm:'Sammel&shy;album',name:'Sammelalbum',sub:`${count()} von ${TOTAL} Karten${secN()?` + ${secN()} geheime`:''}`,acc:'#0f6b4f',act:'Aopen'})};
+const tileH=()=>{check();return tile({em:'🏅',nm:'Sammel&shy;album',name:'Sammelalbum',sub:`${count()} von ${TOTAL} Karten`,acc:'#0f6b4f',act:'Aopen'})};
 function after(){check()}
 function sheet(cls,h){document.querySelector('.sheet')?.remove();const last=document.activeElement,d=document.createElement('div');d.className='sheet';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','acT');
  d.innerHTML=`<div class="box abox ${cls}">${h}<div class="acts"><button class="btn ghost" type="button" data-x>Schließen</button></div></div>`;
@@ -165,8 +158,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='Alist'){const id=b.dataset.id,t=TOPICS.find(x=>x.ids.includes(id)),c=t.clubs&&t.clubs.find(x=>x.ids&&x.ids.includes(id));go({v:'setup',topic:t.id,club:c?.id,list:id,al:1})}
  else if(a==='Acard'){const c=CARDS.find(x=>x.name===b.dataset.n),g=got(c),m=c.recs.length-g.length;
   sheet(c.tier,`<p>${TN[c.tier]}-Karte · ${esc(c.sub)}</p><div class="aeb" aria-hidden="true">${say(c.name)[0]}</div><h2 id="acT">${esc(c.name)}</h2>${line(c.name,'aq2')}<ul class="arl">${g.map(r=>`<li><b>Platz ${r.r}</b><span>${esc(r.l.tab)}</span><b>${r.v} ${esc(r.l.unit)}</b></li>`).join('')}</ul><p>${m?`Noch ${m} ${m===1?'Rekord':'Rekorde'} in anderen Listen versteckt.`:'Alle Rekorde gefunden!'}</p>`)}
- else if(a==='Asec'){const x=secs().find(y=>y.w===+b.dataset.w);if(!x?.tier)return;
-  sheet(x.tier,`<p>${TN[x.tier]}-Karte · Geheimspieler der Woche</p><div class="aeb" aria-hidden="true">${x.e}</div><h2 id="acT">${esc(x.n)}</h2><p class="aq2">${esc(x.l)}</p><p class="aft">Erraten am ${x.day} mit ${x.pts} Punkten.</p>${x.tier==='g'?'<p>Gold gibt es nur für alle, die ihn schon am Montag erkennen.</p>':''}`)}
  else if(a==='Aspec'){const x=SP.find(y=>y[0]===b.dataset.id);sheet('x',`<p>Sonderkarte · ${esc(x[2])}</p><div class="aeb" aria-hidden="true">${say(x[0])[0]}</div><h2 id="acT">${esc(x[1])}</h2>${line(x[0],'aq2')}<p class="aft">${esc(x[3])}</p><p>Freigeschaltet: ${esc(x[4])}</p>`)}});
 const st=document.createElement('style');st.textContent=`
 .ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
@@ -187,4 +178,4 @@ button.ac{cursor:pointer}button.ac:focus-visible,.albt:focus-visible{outline:3px
 .albe{margin-top:16px;padding-top:14px;border-top:2px solid var(--line)}.albe p{margin:2px 0 10px}
 
 .albt{position:fixed;z-index:24;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;width:min(calc(100% - 24px),420px);padding:12px 16px;border-radius:14px;border:2px solid #f4ff5f;background:#0b2216;color:#fff;font:inherit;font-size:15px;text-align:left;cursor:pointer;box-shadow:0 14px 40px -10px #000c}.albt b{display:block;color:#f4ff5f}.albt>span:first-child{font-size:26px}`;document.head.append(st);
-return{end,render,after,tile:tileH,secret:w=>{const x=secs().find(y=>y.w===w);return x?.tier?cardG(x):''}}};
+return{end,render,after,tile:tileH}};
